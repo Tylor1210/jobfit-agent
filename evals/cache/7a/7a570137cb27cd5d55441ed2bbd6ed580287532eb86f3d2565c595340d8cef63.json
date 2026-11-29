@@ -1,0 +1,154 @@
+{
+ "schema": "ResumeOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 18497,
+ "usage": {
+  "input_tokens": 4233,
+  "output_tokens": 4935,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 1752
+ },
+ "prompt_head": "Job: Forward Deployed Engineer (Fort Lauderdale/Miami) at TribalScale\n<requirements>\n- (required) Professional experience building and deploying production-grad",
+ "output": {
+  "summary": "AI agent engineer with 4+ years of building full-stack platforms and production agent workflows. Built a LangGraph agent with human approval steps, RAG on pgvector, and an eval suite that gates CI on unsupported claims. Shipped it with FastAPI, Postgres, Langfuse tracing, and a daily cost cap. Designs integration blueprints and live demo environments to onboard high-value enterprise clients.",
+  "summary_evidence_ids": [
+   "sum.1",
+   "exp.tycodes.7",
+   "exp.tycodes.8",
+   "exp.tycodes.9",
+   "exp.linkme.3"
+  ],
+  "skill_rows": [
+   {
+    "label": "Agent Orchestration",
+    "skill_ids": [
+     "skill.langgraph",
+     "skill.claude_code",
+     "skill.human_in_the_loop",
+     "skill.tool_calling",
+     "skill.icm",
+     "skill.structured_outputs",
+     "skill.rag",
+     "skill.prompt_injection_defense"
+    ]
+   },
+   {
+    "label": "Evals and Observability",
+    "skill_ids": [
+     "skill.llm_evals",
+     "skill.langfuse",
+     "skill.cost_controls",
+     "skill.prompt_engineering"
+    ]
+   },
+   {
+    "label": "Languages and APIs",
+    "skill_ids": [
+     "skill.python",
+     "skill.typescript",
+     "skill.fastapi",
+     "skill.anthropic_api",
+     "skill.openai_api",
+     "skill.postgresql"
+    ]
+   },
+   {
+    "label": "Delivery and Onboarding",
+    "skill_ids": [
+     "skill.docker",
+     "skill.github_actions",
+     "skill.cloudflare",
+     "skill.mentoring"
+    ]
+   }
+  ],
+  "jobs": [
+   {
+    "job_id": "exp.tycodes",
+    "bullets": [
+     {
+      "text": "Built a LangGraph agent that ingests job postings daily, scores them with RAG on pgvector, and drafts documents behind a human approval step.",
+      "source_ids": [
+       "exp.tycodes.7"
+      ]
+     },
+     {
+      "text": "Enforced evidence-cited outputs with a verify loop and layered prompt injection defense. Built an eval suite with record/replay gates that block CI on zero unsupported claims.",
+      "source_ids": [
+       "exp.tycodes.8"
+      ]
+     },
+     {
+      "text": "Shipped the agent with FastAPI, a React/TypeScript dashboard, Postgres, Langfuse tracing, a daily cost cap, Docker, and GitHub Actions CI with 180+ tests and an eval gate.",
+      "source_ids": [
+       "exp.tycodes.9"
+      ]
+     },
+     {
+      "text": "Built a staged Python ICM pipeline that finds local businesses, tests whether Google AI answers name them, and scores AI visibility, with draft-only outreach behind human approval.",
+      "source_ids": [
+       "exp.tycodes.10"
+      ]
+     },
+     {
+      "text": "Built tycodes.app, an AI demo generator with a 6-stage agent pipeline that turns business URLs into shoppable 3D demos in ~1 min on Cloudflare Workers.",
+      "source_ids": [
+       "exp.tycodes.1"
+      ]
+     },
+     {
+      "text": "Engineered tycodes.dev on edge infrastructure with Vite, React, TypeScript, and Tailwind on Cloudflare Workers, with a Hono Worker running Firecrawl and OpenAI for automated audits.",
+      "source_ids": [
+       "exp.tycodes.5"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "exp.linkme",
+    "bullets": [
+     {
+      "text": "Designed integration blueprints and live demo environments to onboard high-value enterprise clients onto the core platform.",
+      "source_ids": [
+       "exp.linkme.3"
+      ]
+     },
+     {
+      "text": "Architected and deployed linkme-intops, an operations CRM module in React and TypeScript on Cloudflare Workers for staff managing high-value subscription accounts.",
+      "source_ids": [
+       "exp.linkme.1"
+      ]
+     },
+     {
+      "text": "Engineered custom data ingestion modules and analytics pipelines for VIP workflows, reducing service delivery times by over 30%.",
+      "source_ids": [
+       "exp.linkme.2"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "exp.fairman",
+    "bullets": [
+     {
+      "text": "Constructed database-layer automated data validation pipelines that eliminated 98% of transactional and invoicing errors.",
+      "source_ids": [
+       "exp.fairman.2"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "exp.71lbs",
+    "bullets": [
+     {
+      "text": "Mentored and onboarded incoming representatives to attain 15%+ conversion rate benchmarks.",
+      "source_ids": [
+       "exp.71lbs.2"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

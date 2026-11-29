@@ -1,0 +1,161 @@
+{
+ "schema": "ResumeOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 7110,
+ "usage": {
+  "input_tokens": 5583,
+  "output_tokens": 2040,
+  "cache_read_tokens": 1752,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Job: Solutions Architect at Smartsheet\n<requirements>\n- (required) 3 years relevant work experience or equivalent combination of relevant work experience and ed",
+ "output": {
+  "summary": "Systems architect with 4+ years of full-stack and AI agent engineering. Shipped LangGraph agents with RAG on pgvector, human approval steps, and LLM evals, deployed on Cloudflare and Docker. Built a CRM module and integration blueprints for enterprise client onboarding, plus automated data validation pipelines. Combines hands-on building with customer-facing experience and operational rigor from military service.",
+  "summary_evidence_ids": [
+   "sum.1",
+   "exp.tycodes.7",
+   "exp.tycodes.9",
+   "exp.linkme.1",
+   "exp.linkme.3",
+   "exp.fairman.2",
+   "exp.71lbs.2"
+  ],
+  "skill_rows": [
+   {
+    "label": "AI Agents & LLMs",
+    "skill_ids": [
+     "skill.langgraph",
+     "skill.rag",
+     "skill.llm_evals",
+     "skill.prompt_engineering",
+     "skill.tool_calling",
+     "skill.anthropic_api",
+     "skill.openai_api",
+     "skill.langfuse",
+     "skill.claude_code"
+    ]
+   },
+   {
+    "label": "Full-Stack Development",
+    "skill_ids": [
+     "skill.python",
+     "skill.nodejs",
+     "skill.fastapi",
+     "skill.typescript",
+     "skill.react",
+     "skill.postgresql",
+     "skill.cloudflare",
+     "skill.docker",
+     "skill.github_actions"
+    ]
+   },
+   {
+    "label": "Integration & Data",
+    "skill_ids": [
+     "skill.crm",
+     "skill.etl",
+     "skill.google_sheets_api",
+     "skill.google_places_api",
+     "skill.hono",
+     "skill.firecrawl",
+     "skill.pydantic",
+     "skill.zod"
+    ]
+   }
+  ],
+  "jobs": [
+   {
+    "job_id": "exp.tycodes",
+    "bullets": [
+     {
+      "text": "Built a LangGraph agent that scores job postings against an evidence base using RAG on pgvector, with a human approval step before drafts ship.",
+      "source_ids": [
+       "exp.tycodes.7"
+      ]
+     },
+     {
+      "text": "Shipped the agent with FastAPI, a React and TypeScript dashboard, Postgres, Langfuse tracing, a daily cost cap, Docker, and GitHub Actions CI with 180+ tests.",
+      "source_ids": [
+       "exp.tycodes.9"
+      ]
+     },
+     {
+      "text": "Built a staged Python pipeline that finds local businesses via Google Places and scores AI visibility, with a Google Sheets CRM and human-approved outreach.",
+      "source_ids": [
+       "exp.tycodes.10"
+      ]
+     },
+     {
+      "text": "Enforced evidence-cited outputs with a verify loop and layered prompt injection defense, gating CI on zero unsupported claims.",
+      "source_ids": [
+       "exp.tycodes.8"
+      ]
+     },
+     {
+      "text": "Engineered tycodes.dev on Cloudflare Workers with Vite, React, TypeScript, and Tailwind, running a Hono Worker that calls Firecrawl and OpenAI for automated audits.",
+      "source_ids": [
+       "exp.tycodes.5"
+      ]
+     },
+     {
+      "text": "Built tycodes.app, converting business URLs into 3D scroll demos in about 1 minute on Cloudflare Workers, Workflows, R2, and D1, with automated pricing and claim checks.",
+      "source_ids": [
+       "exp.tycodes.1"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "exp.linkme",
+    "bullets": [
+     {
+      "text": "Architected and deployed linkme-intops, an operations CRM module in React and TypeScript on Cloudflare Workers for staff managing high-value subscription accounts.",
+      "source_ids": [
+       "exp.linkme.1"
+      ]
+     },
+     {
+      "text": "Designed integration blueprints and live demo environments to onboard high-value enterprise clients onto the core platform.",
+      "source_ids": [
+       "exp.linkme.3"
+      ]
+     },
+     {
+      "text": "Engineered custom data ingestion modules and analytics pipelines for VIP workflows, reducing service delivery times by over 30%.",
+      "source_ids": [
+       "exp.linkme.2"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "exp.fairman",
+    "bullets": [
+     {
+      "text": "Led end-to-end modernization from legacy desktop systems to cloud-native web infrastructure, reducing manual data processing overhead by 68%.",
+      "source_ids": [
+       "exp.fairman.1"
+      ]
+     },
+     {
+      "text": "Constructed database-layer automated data validation pipelines that eliminated 98% of transactional and invoicing errors.",
+      "source_ids": [
+       "exp.fairman.2"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "exp.71lbs",
+    "bullets": [
+     {
+      "text": "Mentored and onboarded incoming representatives to attain 15%+ conversion rate benchmarks.",
+      "source_ids": [
+       "exp.71lbs.2"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

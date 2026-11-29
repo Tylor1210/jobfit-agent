@@ -1,0 +1,40 @@
+{
+ "schema": "ClaimCheckOut",
+ "model": "claude-sonnet-5-5",
+ "latency_ms": 3019,
+ "usage": {
+  "input_tokens": 3167,
+  "output_tokens": 362,
+  "cache_read_tokens": 808,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "[0] CLAIM: Engineered tycodes.dev on Cloudflare Workers with Vite, React, TypeScript, and Tailwind, running a Hono Worker that calls Firecrawl and OpenAI for au",
+ "output": {
+  "checks": [
+   {
+    "item": 0,
+    "supported": true,
+    "claim": "",
+    "reason": "Matches the tycodes.dev evidence: Vite, React, TS, Tailwind on Cloudflare Workers with a Hono Worker running Firecrawl and OpenAI for automated audit and pricing models."
+   },
+   {
+    "item": 1,
+    "supported": true,
+    "claim": "",
+    "reason": "Restates the tycodes.app evidence: ~1 min, Cloudflare Workers, Workflows, R2, D1, and automated verification of pricing and claims."
+   },
+   {
+    "item": 2,
+    "supported": true,
+    "claim": "",
+    "reason": "The summary, 4+ years, Job Fit Agent details, and the FastAPI, React/TS, Postgres, Langfuse, cost cap, and 180+ tests in CI stack are all in the evidence."
+   },
+   {
+    "item": 3,
+    "supported": true,
+    "claim": "",
+    "reason": "Every point (linkme-intops, React/TS on Workers, ingestion and analytics pipelines, over 30% faster delivery, integration blueprints and demo environments) restates the Linkme evidence."
+   }
+  ]
+ }
+}

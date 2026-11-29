@@ -115,11 +115,12 @@ experience:
           prompt injection defense; an eval suite with record/replay gates CI on zero unsupported
           claims in final drafts and on passing both injection test cases.
         skills: [skill.llm_evals, skill.prompt_injection_defense, skill.structured_outputs, skill.github_actions]
+      # Test count updated 2026-11-28 from the repo itself (186 collected), not Resume1110 (70).
       - id: exp.tycodes.9
         text: >-
           Shipped the agent with FastAPI, a React/TypeScript dashboard, Postgres, Langfuse
           tracing, a daily cost cap, Docker, and GitHub Actions CI covering linting, strict
-          typing, 70 tests, and the eval gate.
+          typing, 180+ tests, and the eval gate.
         skills: [skill.fastapi, skill.react, skill.typescript, skill.postgresql, skill.langfuse, skill.cost_controls, skill.docker, skill.github_actions, skill.pytest]
       - id: exp.tycodes.10
         text: >-

@@ -1,0 +1,152 @@
+{
+ "schema": "FitOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 12588,
+ "usage": {
+  "input_tokens": 6023,
+  "output_tokens": 3105,
+  "cache_read_tokens": 1047,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Role: Staff Software Engineer, AI Engineering at Tebra\n<requirements>\n[r1] (required, years_experience) 8+ years professional software engineering experience bu",
+ "output": {
+  "assessments": [
+   {
+    "req_id": "r1",
+    "status": "partial",
+    "evidence_ids": [
+     "sum.1",
+     "exp.tycodes.5"
+    ],
+    "note": "Shows about 4 years of experience building scalable cloud systems, short of the 8+ years asked."
+   },
+   {
+    "req_id": "r2",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.python",
+     "exp.tycodes.4",
+     "exp.tycodes.10"
+    ],
+    "note": "Strong Python and FastAPI backend work; no Java or Spring Boot evidence."
+   },
+   {
+    "req_id": "r3",
+    "status": "met",
+    "evidence_ids": [
+     "sum.1",
+     "exp.tycodes.1",
+     "exp.tycodes.5"
+    ],
+    "note": "Shows 4+ years building production AI agent workflows and AI-enabled applications."
+   },
+   {
+    "req_id": "r4",
+    "status": "met",
+    "evidence_ids": [
+     "skill.langgraph",
+     "exp.tycodes.7"
+    ],
+    "note": "Built Job Fit Agent as a LangGraph agent with RAG on pgvector."
+   },
+   {
+    "req_id": "r5",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.rag",
+     "skill.prompt_engineering",
+     "sum.1"
+    ],
+    "note": "RAG and prompt engineering shown; tool calling and human-in-the-loop patterns not evidenced."
+   },
+   {
+    "req_id": "r6",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.etl",
+     "exp.fairman.2",
+     "exp.linkme.1"
+    ],
+    "note": "Data pipelines and validation shown; no Kafka or event-driven messaging evidence."
+   },
+   {
+    "req_id": "r7",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.langfuse"
+    ],
+    "note": "Langfuse observability shown; eval pipelines, cost monitoring, and fallbacks not evidenced."
+   },
+   {
+    "req_id": "r8",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.fairman.1",
+     "exp.fairman.2"
+    ],
+    "note": "Led modernization and architecture as lead, but influence without formal authority is not explicit."
+   },
+   {
+    "req_id": "r9",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence of cross-functional communication across Engineering, Product, Design, and Operations."
+   },
+   {
+    "req_id": "r10",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.wrangler",
+     "exp.linkme.1"
+    ],
+    "note": "Cloudflare Workers experience shown; no AWS, Azure, or GCP evidence."
+   },
+   {
+    "req_id": "r11",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.langgraph",
+     "exp.tycodes.7",
+     "skill.rag"
+    ],
+    "note": "Multi-step LangGraph agents shown; memory networks and recursive reasoning not evidenced."
+   },
+   {
+    "req_id": "r12",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No healthcare IT, revenue cycle, billing, or fintech experience shown."
+   },
+   {
+    "req_id": "r13",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.rag",
+     "skill.sql"
+    ],
+    "note": "pgvector and vector search shown; knowledge graph construction not evidenced."
+   },
+   {
+    "req_id": "r14",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No PyTorch, Hugging Face, fine-tuning, or model serving evidence."
+   },
+   {
+    "req_id": "r15",
+    "status": "met",
+    "evidence_ids": [
+     "exp.tycodes.4",
+     "sum.1"
+    ],
+    "note": "Founder and Systems Architect driving AI agent adoption across own platforms."
+   }
+  ],
+  "verdict_line": "The candidate fits well on AI agent engineering but falls short on years of experience, Java and Spring Boot, and messaging systems.",
+  "top_gaps": [
+   "8+ years of professional distributed systems experience",
+   "Java and Spring Boot backend experience",
+   "Kafka and event-driven messaging experience"
+  ]
+ }
+}
