@@ -1,0 +1,46 @@
+{
+ "schema": "ClaimCheckOut",
+ "model": "claude-sonnet-5-5",
+ "latency_ms": 3358,
+ "usage": {
+  "input_tokens": 4692,
+  "output_tokens": 437,
+  "cache_read_tokens": 808,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "[0] CLAIM: Systems architect with 4+ years of full-stack and AI agent engineering. Shipped LangGraph agents with RAG on pgvector, human approval steps, and LLM ",
+ "output": {
+  "checks": [
+   {
+    "item": 0,
+    "supported": false,
+    "claim": "Operational rigor from military supply work and mentoring shapes how that work gets delivered.",
+    "reason": "Evidence mentions operational rigor from military service and mentoring reps, but never says 'military supply work'."
+   },
+   {
+    "item": 1,
+    "supported": true,
+    "claim": "",
+    "reason": "Matches the tycodes.dev evidence: Vite, React, TS, Tailwind on Cloudflare Workers with a Hono Worker running Firecrawl and OpenAI for automated audit."
+   },
+   {
+    "item": 2,
+    "supported": true,
+    "claim": "",
+    "reason": "Restates the tycodes.app evidence: URLs to 3D scroll demos in ~1 min on Cloudflare Workers, Workflows, R2, D1, with automated pricing and claim verification."
+   },
+   {
+    "item": 3,
+    "supported": true,
+    "claim": "",
+    "reason": "Role summary, Job Fit Agent description, and the stack (FastAPI, React/TS, Postgres, Langfuse, cost cap, 180+ tests in CI) all match the evidence."
+   },
+   {
+    "item": 4,
+    "supported": true,
+    "claim": "",
+    "reason": "All linkme claims (intops CRM module, ingestion/analytics pipelines with 30%+ reduction, integration blueprints and demo environments) match the evidence."
+   }
+  ]
+ }
+}

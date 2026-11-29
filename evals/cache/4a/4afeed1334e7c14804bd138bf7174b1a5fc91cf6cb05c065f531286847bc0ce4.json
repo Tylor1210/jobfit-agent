@@ -1,0 +1,43 @@
+{
+ "schema": "CoverLetterOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 3886,
+ "usage": {
+  "input_tokens": 2230,
+  "output_tokens": 974,
+  "cache_read_tokens": 1232,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Job: Configuration Specialist II at CentralReach\n<requirements>\n- (required) 1–3 years of experience in a technical configuration, implementation, or SaaS opera",
+ "output": {
+  "greeting": "Dear CentralReach Hiring Team,",
+  "paragraphs": [
+   {
+    "kind": "opening",
+    "text": "I am applying for the Configuration Specialist II role because the posting asks for someone who turns implementation requirements into working backend setups, and that is the work I already do. I am a systems architect with 4+ years of building full-stack platforms and business automation tools. I ship configuration-driven workflows end to end, and I know how to take a client need and make it run.",
+    "evidence_ids": [
+     "sum.1"
+    ]
+   },
+   {
+    "kind": "evidence",
+    "text": "The most direct example is database-layer automated data validation pipelines I built, which eliminated 98% of transactional and invoicing errors. The posting asks for translating requirements into backend configurations and workflows with strong attention to detail. Validation rules at the database layer are how I turn a requirement into something that holds up. On the account side, I architected and deployed linkme-intops, an operations CRM module built with React and TypeScript on Cloudflare Workers. It gives staff a dedicated interface for high-value subscription accounts. I also designed integration blueprints and live demo environments to onboard high-value enterprise clients onto the core platform, which covers the implementation and client-facing coordination side of this role.",
+    "evidence_ids": [
+     "exp.fairman.2",
+     "exp.linkme.1",
+     "exp.linkme.3"
+    ]
+   },
+   {
+    "kind": "gap",
+    "text": "The gap is autism/IDD care and ABA therapy. I have not worked in that domain, and I will not claim otherwise. My plan is to spend my first few weeks reading the clinical and billing workflows your Implementation team uses and sitting in on onboarding calls, so I learn the terms and the data before I change any configuration. I would also ask the Product team which account setups cause the most rework and start there.",
+    "evidence_ids": []
+   },
+   {
+    "kind": "closing",
+    "text": "If this sounds like a fit, I would like to talk through what the Implementation team needs most early on. Are you free for a call next week?",
+    "evidence_ids": []
+   }
+  ]
+ }
+}

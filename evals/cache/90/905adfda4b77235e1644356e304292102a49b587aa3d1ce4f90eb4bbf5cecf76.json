@@ -1,0 +1,115 @@
+{
+ "schema": "FitOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 11889,
+ "usage": {
+  "input_tokens": 4652,
+  "output_tokens": 2912,
+  "cache_read_tokens": 1047,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Role: Solutions Architect at Kobie\n<requirements>\n[r1] (required, years_experience) 3-5 years of experience in solutions architecture, business requirements ana",
+ "output": {
+  "assessments": [
+   {
+    "req_id": "r1",
+    "status": "met",
+    "evidence_ids": [
+     "sum.1",
+     "exp.linkme.3"
+    ],
+    "note": "About 4 years as Systems Architect, including integration blueprints and client onboarding; within the 3-5 year range."
+   },
+   {
+    "req_id": "r2",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.tycodes.7"
+    ],
+    "note": "Built agent and drafted documents, but no evidence of BRDs, SCDs, or Epic/Feature briefs."
+   },
+   {
+    "req_id": "r3",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.fairman.2"
+    ],
+    "note": "Built automated validation pipelines for invoicing errors; no evidence of COGS estimate validation."
+   },
+   {
+    "req_id": "r4",
+    "status": "partial",
+    "evidence_ids": [
+     "sum.1",
+     "exp.tycodes.9"
+    ],
+    "note": "Ships systems end to end with CI, but no Agile, Scrum, or waterfall methodology shown."
+   },
+   {
+    "req_id": "r5",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.tycodes.1"
+    ],
+    "note": "Built AI demo generator; no evidence of RFP, RFI, or proposal materials."
+   },
+   {
+    "req_id": "r6",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.linkme.1"
+    ],
+    "note": "Built operations tooling for staff; no evidence of cross-workstream dependency coordination."
+   },
+   {
+    "req_id": "r7",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.fairman.2"
+    ],
+    "note": "Validation pipelines reduced errors; no evidence of scope drift identification or corrective action plans."
+   },
+   {
+    "req_id": "r8",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence of loyalty marketing programs or mechanics in the candidate's experience."
+   },
+   {
+    "req_id": "r9",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence of delivery in retail, financial services, or travel and hospitality."
+   },
+   {
+    "req_id": "r10",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.crm",
+     "exp.linkme.1"
+    ],
+    "note": "CRM module experience is adjacent; no campaign management, CDP, or personalization tools shown."
+   },
+   {
+    "req_id": "r11",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "Travel willingness is not stated or evidenced in the candidate materials."
+   },
+   {
+    "req_id": "r12",
+    "status": "partial",
+    "evidence_ids": [
+     "contact.location"
+    ],
+    "note": "Based in South Florida, not St. Petersburg; no evidence of willingness to work hybrid on site."
+   }
+  ],
+  "verdict_line": "The candidate matches the core solutions architecture and AI agent experience, but has gaps in documentation, cost validation, and several preferred domains.",
+  "top_gaps": [
+   "Documents business requirements into BRDs, SCDs, and Epic/Feature briefs",
+   "Validates delivery cost estimates (COGS) across workstreams",
+   "Working knowledge of loyalty marketing programs and mechanics"
+  ]
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "schema": "ClaimCheckOut",
+ "model": "claude-sonnet-5-5",
+ "latency_ms": 2544,
+ "usage": {
+  "input_tokens": 2060,
+  "output_tokens": 204,
+  "cache_read_tokens": 808,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "[0] CLAIM: The posting asks for agent systems that ship with human approval steps, and I have built that. Job Fit Agent is a LangGraph agent that ingests job po",
+ "output": {
+  "checks": [
+   {
+    "item": 0,
+    "supported": true,
+    "claim": "",
+    "reason": "Every statement matches the evidence: the LangGraph Job Fit Agent with daily ingestion, RAG on pgvector, and a human approval step, plus the Linkme integration blueprints and demo environments for enterprise clients."
+   },
+   {
+    "item": 1,
+    "supported": true,
+    "claim": "",
+    "reason": "The verify loop, record/replay eval gates, the FastAPI/React/Postgres/Langfuse stack, CI contents, and tycodes-pipeline with draft-only outreach behind human approval all restate the evidence."
+   }
+  ]
+ }
+}

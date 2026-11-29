@@ -1,0 +1,46 @@
+{
+ "schema": "CoverLetterOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 7453,
+ "usage": {
+  "input_tokens": 3118,
+  "output_tokens": 1873,
+  "cache_read_tokens": 1232,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Job: Forward Deployed Engineer (Fort Lauderdale/Miami) at TribalScale\n<requirements>\n- (required) Professional experience building and deploying production-grad",
+ "output": {
+  "greeting": "Dear TribalScale Hiring Team,",
+  "paragraphs": [
+   {
+    "kind": "opening",
+    "text": "The posting asks for agent systems that ship with human approval steps, and I have built that. Job Fit Agent is a LangGraph agent that ingests job postings daily from public APIs, scores each against my evidence base with RAG on pgvector, then drafts documents behind a human approval step. I also onboarded high-value enterprise clients by designing integration blueprints and live demo environments.",
+    "evidence_ids": [
+     "exp.tycodes.7",
+     "exp.linkme.3"
+    ]
+   },
+   {
+    "kind": "evidence",
+    "text": "On evaluation, the drafting agent's verify loop enforces evidence-cited outputs, and its eval suite uses record/replay gates in CI. Those gates check for zero unsupported claims in final drafts and for passing both prompt injection test cases. The app runs on FastAPI, a React and TypeScript dashboard, Postgres, and Langfuse tracing, with GitHub Actions CI covering linting, strict typing, 180+ tests, and the eval gate. I also built tycodes-pipeline, a staged Python pipeline that tests whether Google AI answers name a business, with draft-only outreach behind human approval.",
+    "evidence_ids": [
+     "exp.tycodes.8",
+     "exp.tycodes.9",
+     "exp.tycodes.10"
+    ]
+   },
+   {
+    "kind": "gap",
+    "text": "The gap is on-site delivery. My onboarding work so far was built as integration blueprints and live demo environments, and I have not yet run an on-site client workshop. Before the first trip, I would build a demo environment on the client's own data, walk their team through the approval steps and Langfuse traces, and leave them a short eval checklist they can run without me.",
+    "evidence_ids": [
+     "exp.linkme.3"
+    ]
+   },
+   {
+    "kind": "closing",
+    "text": "Could we set up a 30-minute call this week? I can walk you through the Job Fit Agent code, the eval gate, and how I would run a first on-site workshop.",
+    "evidence_ids": []
+   }
+  ]
+ }
+}

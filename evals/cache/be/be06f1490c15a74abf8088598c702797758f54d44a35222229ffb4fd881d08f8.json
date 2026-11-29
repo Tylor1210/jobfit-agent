@@ -1,0 +1,47 @@
+{
+ "schema": "CoverLetterOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 15540,
+ "usage": {
+  "input_tokens": 1941,
+  "output_tokens": 3841,
+  "cache_read_tokens": 1232,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Job: Solutions Architect at Smartsheet\n<requirements>\n- (required) 3 years relevant work experience or equivalent combination of relevant work experience and ed",
+ "output": {
+  "greeting": "Dear Smartsheet Hiring Team,",
+  "paragraphs": [
+   {
+    "kind": "opening",
+    "text": "I'm applying for the Solutions Architect role. The posting asks for hands-on AI work, and I've been shipping that work. I'm a systems architect focused on AI automation and agent engineering, with 4+ years building full-stack platforms. I built Job Fit Agent, a LangGraph agent that scores job postings against an evidence base using RAG on pgvector and drafts documents behind a human approval step. I shipped it with FastAPI, a React and TypeScript dashboard, Postgres, Langfuse tracing, a daily cost cap, and 180+ tests in CI.",
+    "evidence_ids": [
+     "sum.1",
+     "exp.tycodes.7",
+     "exp.tycodes.9"
+    ]
+   },
+   {
+    "kind": "evidence",
+    "text": "The posting asks for SaaS and business system integration, including CRM and reporting. At linkme, I architected and deployed linkme-intops, an operations CRM module built with React and TypeScript on Cloudflare Workers. It gives staff a dedicated interface for high-value subscription accounts. I also wrote custom data ingestion modules and analytics pipelines for VIP workflows that reduced service delivery times by over 30%. Beyond that, I designed integration blueprints and live demo environments to onboard high-value enterprise clients onto the core platform.",
+    "evidence_ids": [
+     "exp.linkme.1",
+     "exp.linkme.2",
+     "exp.linkme.3"
+    ]
+   },
+   {
+    "kind": "gap",
+    "text": "The gap I have is iPaaS. I have not worked inside an iPaaS platform in an enterprise environment, so I can't claim that experience. My plan is to build one real integration in a trial iPaaS account, syncing CRM records into a reporting view, the same kind of pipeline I built with a Google Sheets CRM on tycodes-pipeline. I would bring that build to our conversation so you can judge the work directly.",
+    "evidence_ids": [
+     "exp.tycodes.10"
+    ]
+   },
+   {
+    "kind": "closing",
+    "text": "I'd like to talk through how I would design integrations for your enterprise clients. Are you available for a 30-minute call next week? Thanks for reading.",
+    "evidence_ids": []
+   }
+  ]
+ }
+}
