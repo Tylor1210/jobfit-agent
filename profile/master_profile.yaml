@@ -80,6 +80,9 @@ skills:
       - {id: skill.google_places_api, name: Google Places API, aliases: [Google Places, Google Maps API]}
       - {id: skill.etl, name: automated ETL/validation, aliases: [ETL, data pipelines, data validation]}
       - {id: skill.pytest, name: pytest, aliases: [unit testing, automated testing]}
+      # Added 2026-11-30 from Tylor directly: Sheets daily, Excel competent; Postman used, light.
+      - {id: skill.spreadsheets, name: "Excel, Google Sheets", aliases: [Excel, Microsoft Excel, Google Sheets, spreadsheets]}
+      - {id: skill.postman, name: Postman, aliases: [API testing, REST API testing]}
   # WHY: these appear only inside experience bullets, not the skills line. They are real (bullet-backed)
   # so the agent may cite them, but they are not rendered in the skills table unless a job asks for them.
   - category: Also used (from experience)

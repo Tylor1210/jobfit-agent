@@ -42,14 +42,14 @@ attacks. Full report: [evals/report.md](evals/report.md).
 | Metric | Result |
 |---|---|
 | Hallucinated claims reaching review (CI gate, target 0) | **0** |
-| Unsupported claims caught by the verify loop in first drafts | 4 |
+| Unsupported claims caught by the verify loop in first drafts | 1 |
 | Prompt injection cases passed (CI gate) | **2/2** |
-| Verdict accuracy, exact / within one band | 62% / 100% |
+| Verdict accuracy, exact / within one band | 75% / 100% |
 | Gap recall (expected gaps the scorer named) | 71% |
-| LLM time, full suite (8 fits, 3 tailoring runs) | 4.4 min |
-| Cost, full suite | $0.088 (Claude Haiku 5.5, Sonnet 5.5 for the fact check) |
+| LLM time, full suite (8 fits, 3 tailoring runs) | 4.1 min |
+| Cost, full suite | $0.076 (Claude Haiku 5.5, Sonnet 5.5 for the fact check) |
 
-<sub>Run 2026-11-29 01:41 UTC, 8 cases (2 more are waiting on posting text).</sub>
+<sub>Run 2026-11-30 18:28 UTC, 8 cases (2 more are waiting on posting text).</sub>
 
 Application tracking has its own gate ([evals/mail/report.md](evals/mail/report.md)): 53
 synthetic emails across every major ATS plus LinkedIn, and 6 quick-add lines. Thresholds:
@@ -222,8 +222,8 @@ db/migrations/  SQL, applied in order
 
 - Remote OK only returns about 600 characters of each posting. Those jobs are marked "not
   enough info" rather than scored.
-- The eval set is small, so calibration misses stay visible instead of tuned away (one moderate
-  role currently scores strong, and two strong roles score moderate).
+- The eval set is small, so calibration misses stay visible instead of tuned away (two roles I
+  labeled strong currently score moderate).
 - Scoring and drafting run on Claude Haiku 5.5, the cheapest Claude model (well under a cent
   per job scored). The fact check runs on Sonnet 5.5: Haiku contradicted its own verdicts there. It writes less well than larger models; swapping the
   smart tier to Sonnet in `config/models.yaml` is one line. Groq's free tier still works

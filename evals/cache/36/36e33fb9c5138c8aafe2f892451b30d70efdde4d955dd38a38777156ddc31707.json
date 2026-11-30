@@ -1,0 +1,49 @@
+{
+ "schema": "CoverLetterOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 14744,
+ "usage": {
+  "input_tokens": 2252,
+  "output_tokens": 3360,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 1232
+ },
+ "prompt_head": "Job: Forward Deployed Engineer (Fort Lauderdale/Miami) at TribalScale\n<requirements>\n- (required) Professional experience building and deploying production-grad",
+ "output": {
+  "greeting": "Dear TribalScale Hiring Team,",
+  "paragraphs": [
+   {
+    "kind": "opening",
+    "text": "I'm applying for the Forward Deployed Engineer role in Fort Lauderdale and Miami. The posting asks for engineers who can build agent systems with human approval steps and then explain them to customers. That is the work I do. I'm a systems architect focused on AI agents. I have shipped LangGraph systems with human approval gates, and I have built integration blueprints and live demo environments that onboard high-value enterprise clients.",
+    "evidence_ids": [
+     "exp.tycodes.7",
+     "exp.linkme.3",
+     "sum.1"
+    ]
+   },
+   {
+    "kind": "evidence",
+    "text": "The posting asks for agent loops and evaluation systems. I built Job Fit Agent, a LangGraph agent that ingests job postings daily from public APIs, scores each against an evidence base using RAG on pgvector, and drafts tailored documents behind a human approval step. For quality, I built an eval suite with record/replay gates in CI. It blocks any final draft with an unsupported claim and requires both prompt injection test cases to pass. The service runs on FastAPI, Postgres, Langfuse tracing, Docker, and GitHub Actions CI with 180+ tests. I also built tycodes.app, a 6-stage agent pipeline with automated verification of pricing and claims that turns business URLs into shoppable 3D scroll demos in about a minute. For operations, I architected linkme-intops, a React and TypeScript CRM module on Cloudflare Workers for staff managing high-value subscription accounts.",
+    "evidence_ids": [
+     "exp.tycodes.7",
+     "exp.tycodes.8",
+     "exp.tycodes.9",
+     "exp.tycodes.1",
+     "exp.linkme.1"
+    ]
+   },
+   {
+    "kind": "gap",
+    "text": "The gap is travel. The posting asks for occasional travel to client workshops or on-site delivery, and my evidence does not include on-site client delivery. I can travel to Fort Lauderdale or Miami for workshops as needed. I would bring the integration blueprint and live demo environment setup I used for enterprise onboarding, so the first visit starts with a working system.",
+    "evidence_ids": [
+     "exp.linkme.3"
+    ]
+   },
+   {
+    "kind": "closing",
+    "text": "I would like to talk about how I would set up the first client agent with its approval and eval gates. Are you available for a call this week?",
+    "evidence_ids": []
+   }
+  ]
+ }
+}
