@@ -1,0 +1,159 @@
+{
+ "schema": "ResumeOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 15801,
+ "usage": {
+  "input_tokens": 3512,
+  "output_tokens": 4456,
+  "cache_read_tokens": 1752,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Job: Configuration Specialist II at CentralReach\n<requirements>\n- (required) 1–3 years of experience in a technical configuration, implementation, or SaaS opera",
+ "output": {
+  "summary": "Systems architect with 4+ years of experience building validated automation, client onboarding tools, and AI agent systems. Built database-layer data validation pipelines that eliminated 98% of transactional and invoicing errors. Ships LangGraph agents with human approval steps, RAG on pgvector, and CI-gated evals, and has mentored new hires and built client demos. Brings operational rigor from Army National Guard supply operations to configuring customer accounts and backend workflows.",
+  "summary_evidence_ids": [
+   "sum.1",
+   "fairman.2",
+   "tycodes.7",
+   "tycodes.8",
+   "71lbs.2",
+   "linkme.5",
+   "mil.flarng.1"
+  ],
+  "skill_rows": [
+   {
+    "label": "Automation and Validation",
+    "skill_ids": [
+     "skill.etl",
+     "skill.python",
+     "skill.sql",
+     "skill.postgresql",
+     "skill.pydantic",
+     "skill.spreadsheets",
+     "skill.fastapi"
+    ]
+   },
+   {
+    "label": "AI Agent Systems",
+    "skill_ids": [
+     "skill.langgraph",
+     "skill.claude_code",
+     "skill.human_in_the_loop",
+     "skill.structured_outputs",
+     "skill.rag",
+     "skill.llm_evals",
+     "skill.prompt_injection_defense"
+    ]
+   },
+   {
+    "label": "CRM and Client Onboarding",
+    "skill_ids": [
+     "skill.crm",
+     "skill.mentoring",
+     "skill.postman",
+     "skill.github_actions",
+     "skill.typescript"
+    ]
+   }
+  ],
+  "jobs": [
+   {
+    "job_id": "exp.tycodes",
+    "bullets": [
+     {
+      "text": "Built Job Fit Agent, a LangGraph agent that ingests postings daily, scores them with RAG on pgvector, and drafts documents behind a human approval step.",
+      "source_ids": [
+       "exp.tycodes.7"
+      ]
+     },
+     {
+      "text": "Enforced evidence-cited outputs with a verify loop and layered prompt injection defense; an eval suite gates CI on zero unsupported claims.",
+      "source_ids": [
+       "exp.tycodes.8"
+      ]
+     },
+     {
+      "text": "Shipped the agent with FastAPI, a React/TypeScript dashboard, Postgres, Langfuse tracing, and GitHub Actions CI with linting, strict typing, and 180+ tests.",
+      "source_ids": [
+       "exp.tycodes.9"
+      ]
+     },
+     {
+      "text": "Built a staged Python pipeline that audits local business sites and scores AI visibility, with a Google Sheets CRM and draft-only outreach behind human approval.",
+      "source_ids": [
+       "exp.tycodes.10"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "exp.fairman",
+    "bullets": [
+     {
+      "text": "Built database-layer automated data validation pipelines that eliminated 98% of transactional and invoicing errors.",
+      "source_ids": [
+       "exp.fairman.2"
+      ]
+     },
+     {
+      "text": "Led end-to-end modernization from legacy desktop systems to cloud-native web infrastructure, reducing manual data processing overhead by 68%.",
+      "source_ids": [
+       "exp.fairman.1"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "exp.linkme",
+    "bullets": [
+     {
+      "text": "Built and maintained profiles for high-value enterprise accounts on the Linkme platform.",
+      "source_ids": [
+       "exp.linkme.4"
+      ]
+     },
+     {
+      "text": "Created product demos for outreach and live client demos.",
+      "source_ids": [
+       "exp.linkme.5"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "exp.71lbs",
+    "bullets": [
+     {
+      "text": "Mentored and onboarded incoming representatives to reach 15%+ conversion rate benchmarks.",
+      "source_ids": [
+       "exp.71lbs.2"
+      ]
+     },
+     {
+      "text": "Secured 50+ qualified meetings per month against a daily team quota of 2, setting an organizational record of 120+ booked meetings in one month.",
+      "source_ids": [
+       "exp.71lbs.1"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "mil.flarng",
+    "bullets": [
+     {
+      "text": "Managed $100M+ in federal inventory across 12 regional sites serving 8,000+ personnel daily, with 100% audit accuracy and 35% faster processing.",
+      "source_ids": [
+       "mil.flarng.1"
+      ]
+     },
+     {
+      "text": "Enforced accountability procedures to eliminate supply chain bottlenecks during high-demand deployment rotations.",
+      "source_ids": [
+       "mil.flarng.2"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

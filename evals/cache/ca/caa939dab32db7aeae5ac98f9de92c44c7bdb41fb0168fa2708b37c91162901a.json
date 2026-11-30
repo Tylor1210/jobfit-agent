@@ -1,0 +1,46 @@
+{
+ "schema": "ClaimCheckOut",
+ "model": "claude-sonnet-5-5",
+ "latency_ms": 3756,
+ "usage": {
+  "input_tokens": 2556,
+  "output_tokens": 452,
+  "cache_read_tokens": 808,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "[0] CLAIM: Systems architect with 4+ years of experience building validated automation, client onboarding tools, and AI agent systems. Built database-layer data",
+ "output": {
+  "checks": [
+   {
+    "item": 0,
+    "supported": false,
+    "claim": "Brings operational rigor from Army National Guard supply operations to configuring customer accounts and backend workflows.",
+    "reason": "Evidence supports operational rigor from military service and Army supply role, but nothing shows the candidate configured customer accounts or backend workflows as a stated experience; also 'validated automation' and 'CI-gated evals' are supported, but this application of experience to configuring accounts is an added scope claim."
+   },
+   {
+    "item": 1,
+    "supported": true,
+    "claim": "",
+    "reason": "Restates the Linkme evidence about building and maintaining enterprise account profiles."
+   },
+   {
+    "item": 2,
+    "supported": true,
+    "claim": "",
+    "reason": "Matches the 71lbs evidence on 50+ meetings per month, quota of 2 daily, and 120+ record month."
+   },
+   {
+    "item": 3,
+    "supported": true,
+    "claim": "",
+    "reason": "Matches the Army evidence on $100M+ inventory, 12 sites, 8,000+ personnel, 100% audit accuracy, and 35% faster processing."
+   },
+   {
+    "item": 4,
+    "supported": false,
+    "claim": "turning business requirements into backend configurations and workflows, and setting up customer accounts with little oversight",
+    "reason": "Evidence shows building and maintaining enterprise account profiles but nothing about translating business requirements into backend configurations or working with little oversight."
+   }
+  ]
+ }
+}

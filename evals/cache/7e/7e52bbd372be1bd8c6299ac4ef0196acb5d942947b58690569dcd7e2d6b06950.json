@@ -1,0 +1,46 @@
+{
+ "schema": "CoverLetterOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 4319,
+ "usage": {
+  "input_tokens": 2679,
+  "output_tokens": 1134,
+  "cache_read_tokens": 1232,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Job: Solutions Architect at Smartsheet\n<requirements>\n- (required) 3 years relevant work experience or equivalent combination of relevant work experience and ed",
+ "output": {
+  "greeting": "Dear Smartsheet Hiring Team,",
+  "paragraphs": [
+   {
+    "kind": "opening",
+    "text": "I'm applying for the Solutions Architect role because the posting asks for hands-on AI work that I already ship. Integrating LLMs through APIs is the part of this role I'm most ready for. I built Job Fit Agent, a LangGraph agent that ingests job postings daily from public APIs, scores each against an evidence base using RAG on pgvector, and drafts documents behind a human approval step. I build systems end to end, and I want to take that work into customer-facing architecture.",
+    "evidence_ids": [
+     "exp.tycodes.7",
+     "sum.1"
+    ]
+   },
+   {
+    "kind": "evidence",
+    "text": "The role also calls for designing scalable, performance-driven solutions. At one company I constructed database-layer automated data validation pipelines that eliminated 98% of transactional and invoicing errors. I also led end-to-end modernization from legacy desktop systems to cloud-native web infrastructure, which reduced manual data processing overhead by 68%. On the agent side, I shipped with FastAPI, Postgres, Docker, and GitHub Actions CI, with linting, strict typing, and 180+ tests.",
+    "evidence_ids": [
+     "exp.fairman.2",
+     "exp.fairman.1",
+     "exp.tycodes.9"
+    ]
+   },
+   {
+    "kind": "gap",
+    "text": "The gap I'd flag is enterprise SaaS and IPaaS integration. My enterprise work so far is building and maintaining profiles for high-value accounts on the Linkme platform, and I have not yet built an integration that connects a SaaS application to a business system. My plan is to build a small connector between a SaaS API and a Postgres reporting table, test it end to end, and show it to your team in my first month.",
+    "evidence_ids": [
+     "exp.linkme.4"
+    ]
+   },
+   {
+    "kind": "closing",
+    "text": "I'd like to talk about where this fits on your solutions team and what your customers ask for most. Would you have time for a call next week? I can walk through Job Fit Agent and the validation pipeline during the call.",
+    "evidence_ids": []
+   }
+  ]
+ }
+}

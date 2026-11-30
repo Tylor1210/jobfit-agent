@@ -1,0 +1,154 @@
+{
+ "schema": "FitOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 12064,
+ "usage": {
+  "input_tokens": 5255,
+  "output_tokens": 2780,
+  "cache_read_tokens": 1047,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Role: AI Engineer at OneStream\n<requirements>\n[r1] (required, education) Bachelor's degree or similar work experience\n    - skill.mentoring: Skill in Also used ",
+ "output": {
+  "assessments": [
+   {
+    "req_id": "r1",
+    "status": "partial",
+    "evidence_ids": [
+     "edu.bas_it",
+     "exp.tycodes.7"
+    ],
+    "note": "Bachelor's is in progress; about 4 years of professional experience may partially substitute."
+   },
+   {
+    "req_id": "r2",
+    "status": "partial",
+    "evidence_ids": [
+     "edu.bas_it",
+     "sum.1"
+    ],
+    "note": "IT degree in progress is adjacent to CS; no completed CS-related degree shown."
+   },
+   {
+    "req_id": "r3",
+    "status": "partial",
+    "evidence_ids": [
+     "sum.1",
+     "exp.tycodes.4",
+     "exp.fairman.2"
+    ],
+    "note": "Shows AI agent and NLP work and data pipelines, but no production ML deployment shown."
+   },
+   {
+    "req_id": "r4",
+    "status": "met",
+    "evidence_ids": [
+     "skill.python",
+     "exp.tycodes.4"
+    ],
+    "note": "Python used to build a multi-signal trading engine with backtesting."
+   },
+   {
+    "req_id": "r5",
+    "status": "met",
+    "evidence_ids": [
+     "skill.fastapi",
+     "exp.tycodes.9"
+    ],
+    "note": "Shipped an agent backend with FastAPI and Docker CI."
+   },
+   {
+    "req_id": "r6",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.cloudflare",
+     "skill.wrangler",
+     "edu.bas_it"
+    ],
+    "note": "Cloudflare edge and distributed-systems study shown; no Azure experience."
+   },
+   {
+    "req_id": "r7",
+    "status": "met",
+    "evidence_ids": [
+     "skill.claude_code",
+     "sum.1",
+     "exp.tycodes.4"
+    ],
+    "note": "Designs multi-agent systems and multi-signal engines end to end as systems architect."
+   },
+   {
+    "req_id": "r8",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.git",
+     "exp.tycodes.8"
+    ],
+    "note": "Git and CI with eval gates shown; code documentation quality not evidenced."
+   },
+   {
+    "req_id": "r9",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.postgresql",
+     "exp.tycodes.9",
+     "exp.fairman.2"
+    ],
+    "note": "Full stack and Postgres work shown; explicit troubleshooting and debugging not evidenced."
+   },
+   {
+    "req_id": "r10",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.linkme.5",
+     "exp.71lbs.2"
+    ],
+    "note": "Client demos and mentoring shown; no presentations to C-level executives."
+   },
+   {
+    "req_id": "r11",
+    "status": "met",
+    "evidence_ids": [
+     "exp.tycodes.4",
+     "skill.prompt_engineering"
+    ],
+    "note": "Founded own company and adopted varied AI and trading technologies independently."
+   },
+   {
+    "req_id": "r12",
+    "status": "met",
+    "evidence_ids": [
+     "cert.project_management"
+    ],
+    "note": "Project Management certification directly covers organization and project coordination."
+   },
+   {
+    "req_id": "r13",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence addresses travel requirements."
+   },
+   {
+    "req_id": "r14",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence addresses work authorization status."
+   },
+   {
+    "req_id": "r15",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.nlp_sentiment",
+     "exp.tycodes.4"
+    ],
+    "note": "NLP sentiment work shown; no time series or anomaly detection evidence."
+   }
+  ],
+  "verdict_line": "The candidate fits the core Python, FastAPI, and agent engineering needs well, with gaps in work authorization, travel, and Azure experience.",
+  "top_gaps": [
+   "Legal work authorization in the job's country is not shown",
+   "Minimal travel requirement is not addressed by the evidence",
+   "Azure cloud and production machine learning deployment experience is not shown"
+  ]
+ }
+}
