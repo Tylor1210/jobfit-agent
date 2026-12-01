@@ -1,0 +1,111 @@
+{
+ "schema": "FitOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 11188,
+ "usage": {
+  "input_tokens": 4523,
+  "output_tokens": 2614,
+  "cache_read_tokens": 1047,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Role: Solutions Architect at Kobie\n<requirements>\n[r1] (required, years_experience) 3-5 years of experience in solutions architecture, business requirements ana",
+ "output": {
+  "assessments": [
+   {
+    "req_id": "r1",
+    "status": "met",
+    "evidence_ids": [
+     "sum.1"
+    ],
+    "note": "Systems Architect summary cites 4+ years building platforms and automation; meets the 3-5 year range."
+   },
+   {
+    "req_id": "r2",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.tycodes.7"
+    ],
+    "note": "Drafts tailored documents via an agent, but no BRDs, SCDs, or Epic/Feature briefs shown."
+   },
+   {
+    "req_id": "r3",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.etl",
+     "exp.fairman.2"
+    ],
+    "note": "Built validation pipelines cutting invoicing errors, but no COGS or delivery cost estimate validation shown."
+   },
+   {
+    "req_id": "r4",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No Agile, Scrum, or waterfall methodology experience appears in the evidence."
+   },
+   {
+    "req_id": "r5",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.tycodes.1"
+    ],
+    "note": "Built an AI demo generator, but no proposals, RFP/RFI responses, or pitch work shown."
+   },
+   {
+    "req_id": "r6",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.linkme.4"
+    ],
+    "note": "Manages enterprise accounts as VIP Success Manager, but no cross-workstream dependency coordination shown."
+   },
+   {
+    "req_id": "r7",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.fairman.2"
+    ],
+    "note": "Validation pipelines reduced errors, but no scope drift or delivery risk management shown."
+   },
+   {
+    "req_id": "r8",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No loyalty marketing program or mechanics experience appears in the evidence."
+   },
+   {
+    "req_id": "r9",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "Supply experience is military; no retail, financial services, or travel delivery shown."
+   },
+   {
+    "req_id": "r10",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.crm"
+    ],
+    "note": "CRM development is adjacent, but no campaign, CDP, or personalization platforms shown."
+   },
+   {
+    "req_id": "r11",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence of travel experience or stated willingness to travel quarterly."
+   },
+   {
+    "req_id": "r12",
+    "status": "partial",
+    "evidence_ids": [
+     "contact.location"
+    ],
+    "note": "Based in South Florida; remote or hybrid fit is unstated and St. Petersburg is not addressed."
+   }
+  ],
+  "verdict_line": "Strong technical architecture and agent-building profile, with gaps in delivery methodology, requirements documentation, and some domain experience.",
+  "top_gaps": [
+   "Agile/Scrum, waterfall, or iterative delivery methodology experience",
+   "BRD, SCD, and Epic/Feature brief documentation",
+   "Retail, financial services, or travel and hospitality delivery experience"
+  ]
+ }
+}

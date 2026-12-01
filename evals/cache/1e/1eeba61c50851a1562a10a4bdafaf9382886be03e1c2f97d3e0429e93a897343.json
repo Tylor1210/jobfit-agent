@@ -1,0 +1,49 @@
+{
+ "schema": "CoverLetterOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 12049,
+ "usage": {
+  "input_tokens": 2375,
+  "output_tokens": 2674,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 1232
+ },
+ "prompt_head": "Job: Forward Deployed Engineer (Fort Lauderdale/Miami) at TribalScale\n<requirements>\n- (required) Professional experience building and deploying production-grad",
+ "output": {
+  "greeting": "Dear TribalScale Hiring Team,",
+  "paragraphs": [
+   {
+    "kind": "opening",
+    "text": "The Forward Deployed Engineer role asks for someone who can take an AI agent from a customer's problem to a working system. That is the part of this posting that fits me. I am a systems architect focused on AI agent engineering, and I have built agent systems end to end. The closest match is the Job Fit Agent. I built it in LangGraph to pull job postings daily, score each one against an evidence base, and draft documents behind a human approval step.",
+    "evidence_ids": [
+     "exp.tycodes.7",
+     "sum.1"
+    ]
+   },
+   {
+    "kind": "evidence",
+    "text": "Forward deployed work means production AI, not demos. In the Job Fit Agent, I built an eval suite with record and replay gates that gates CI on zero unsupported claims in final drafts. The app ships on FastAPI with Langfuse tracing, so I can see each step when something fails. The posting also needs sound retrieval choices. For SpecCopilot, I fused Postgres full-text search and pgvector semantic search with Reciprocal Rank Fusion, then reranked locally with a FlashRank cross-encoder.",
+    "evidence_ids": [
+     "exp.tycodes.8",
+     "exp.tycodes.9",
+     "exp.tycodes.12"
+    ]
+   },
+   {
+    "kind": "gap",
+    "text": "My real gap is cloud platforms. I have not shipped production work on AWS, Microsoft Azure, or Google Cloud. My deployments run on Cloudflare Workers, with Workflows, R2, and D1 for tycodes.app, which is not one of those three. My plan is to move one of my agent pipelines onto AWS within my first month, then document the deployment and its trade-offs so the team can review it with me.",
+    "evidence_ids": [
+     "exp.tycodes.1"
+    ]
+   },
+   {
+    "kind": "closing",
+    "text": "Could we set up a short call to talk through how I would approach a first customer deployment? I can walk you through the approval flow and eval gate in the Job Fit Agent.",
+    "evidence_ids": [
+     "exp.tycodes.7",
+     "exp.tycodes.8"
+    ]
+   }
+  ]
+ }
+}

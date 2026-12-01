@@ -1,0 +1,159 @@
+{
+ "schema": "FitOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 13088,
+ "usage": {
+  "input_tokens": 5345,
+  "output_tokens": 3058,
+  "cache_read_tokens": 1047,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Role: AI Engineer at OneStream\n<requirements>\n[r1] (required, education) Bachelor's degree or similar work experience\n    - skill.mentoring: Skill in Also used ",
+ "output": {
+  "assessments": [
+   {
+    "req_id": "r1",
+    "status": "partial",
+    "evidence_ids": [
+     "edu.bas_it",
+     "exp.tycodes.7"
+    ],
+    "note": "Bachelor's is in progress, not completed; about 4 years of experience may serve as similar experience."
+   },
+   {
+    "req_id": "r2",
+    "status": "partial",
+    "evidence_ids": [
+     "edu.bas_it",
+     "cert.software_programming_specialist"
+    ],
+    "note": "Degree is in progress and in Information Technology, not CS/DS/EE/CE; certification is adjacent."
+   },
+   {
+    "req_id": "r3",
+    "status": "partial",
+    "evidence_ids": [
+     "sum.1",
+     "exp.tycodes.4",
+     "exp.fairman.2"
+    ],
+    "note": "Production AI agent and pipeline work shows years; classic ML deployment is not explicit."
+   },
+   {
+    "req_id": "r4",
+    "status": "met",
+    "evidence_ids": [
+     "skill.python",
+     "exp.tycodes.4"
+    ],
+    "note": "Python is listed as a skill and used to build a multi-signal trading engine."
+   },
+   {
+    "req_id": "r5",
+    "status": "met",
+    "evidence_ids": [
+     "skill.fastapi",
+     "exp.tycodes.9",
+     "skill.postman"
+    ],
+    "note": "FastAPI used in shipped agent and Postman used for API testing; Flask not shown."
+   },
+   {
+    "req_id": "r6",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.cloudflare",
+     "skill.wrangler",
+     "sum.1"
+    ],
+    "note": "Cloudflare serverless and edge experience shown; no Azure or distributed cloud systems evidence."
+   },
+   {
+    "req_id": "r7",
+    "status": "met",
+    "evidence_ids": [
+     "skill.claude_code",
+     "skill.langfuse",
+     "exp.tycodes.12",
+     "sum.1"
+    ],
+    "note": "Designs multi-component agent and retrieval systems with orchestration and tracing."
+   },
+   {
+    "req_id": "r8",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.git",
+     "exp.tycodes.8",
+     "exp.tycodes.10"
+    ],
+    "note": "Git and CI gating shown; code documentation quality is not directly evidenced."
+   },
+   {
+    "req_id": "r9",
+    "status": "met",
+    "evidence_ids": [
+     "exp.fairman.2",
+     "exp.tycodes.11",
+     "skill.postgresql"
+    ],
+    "note": "Works across full stack and database layers with validation pipelines and Postgres experience."
+   },
+   {
+    "req_id": "r10",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.71lbs.2",
+     "exp.linkme.5"
+    ],
+    "note": "Client demos and mentoring shown; presenting to C-level executives not evidenced."
+   },
+   {
+    "req_id": "r11",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.prompt_engineering",
+     "skill.human_in_the_loop",
+     "exp.tycodes.12"
+    ],
+    "note": "Rapid tech adoption and self-direction suggested by founder work; trait only partly shown."
+   },
+   {
+    "req_id": "r12",
+    "status": "met",
+    "evidence_ids": [
+     "cert.project_management",
+     "skill.inventory_management"
+    ],
+    "note": "Project management certification and supply/inventory coordination work shown."
+   },
+   {
+    "req_id": "r13",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence about travel requirements or willingness."
+   },
+   {
+    "req_id": "r14",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence of work authorization status in the country."
+   },
+   {
+    "req_id": "r15",
+    "status": "met",
+    "evidence_ids": [
+     "skill.nlp_sentiment",
+     "exp.tycodes.4"
+    ],
+    "note": "NLP sentiment analysis used in a trading engine; time series work is adjacent."
+   }
+  ],
+  "verdict_line": "The candidate fits strong Python, FastAPI, and agent-systems requirements, but lacks a completed degree, Azure experience, and evidence on work authorization and travel.",
+  "top_gaps": [
+   "Completed bachelor's or CS/CE degree (currently in progress only)",
+   "Azure cloud and distributed systems experience",
+   "Work authorization and minimal travel not evidenced"
+  ]
+ }
+}

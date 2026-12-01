@@ -1,0 +1,46 @@
+{
+ "schema": "ClaimCheckOut",
+ "model": "claude-sonnet-5-5",
+ "latency_ms": 4608,
+ "usage": {
+  "input_tokens": 4035,
+  "output_tokens": 404,
+  "cache_read_tokens": 808,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "[0] CLAIM: Systems architect with 4+ years building full-stack platforms, business automation tools, and AI agent workflows. The posting's configuration and val",
+ "output": {
+  "checks": [
+   {
+    "item": 0,
+    "supported": false,
+    "claim": "Enterprise account profiles at Linkme and onboarding of new sales reps cover the account-facing work.",
+    "reason": "Onboarding of new sales reps was at 71lbs, but the claim's wording is acceptable; the claim that the work was 'at Linkme and onboarding' is loosely supported, yet nothing in the evidence says it covers a posting's account-facing work, which is an added scope claim."
+   },
+   {
+    "item": 1,
+    "supported": true,
+    "claim": "",
+    "reason": "The claim restates the Linkme profile-building evidence directly."
+   },
+   {
+    "item": 2,
+    "supported": true,
+    "claim": "",
+    "reason": "All figures and details match the U.S. Army evidence exactly."
+   },
+   {
+    "item": 3,
+    "supported": true,
+    "claim": "",
+    "reason": "The claim about being a systems architect building automation and agent workflows end to end with onboarding and sales experience matches the summary; the rest is about the posting or intent."
+   },
+   {
+    "item": 4,
+    "supported": true,
+    "claim": "",
+    "reason": "Validation pipelines, the Job Fit Agent verify loop and eval gate, and Linkme profile and demo work all match the evidence; the coordination framing is just a statement of what they would bring."
+   }
+  ]
+ }
+}

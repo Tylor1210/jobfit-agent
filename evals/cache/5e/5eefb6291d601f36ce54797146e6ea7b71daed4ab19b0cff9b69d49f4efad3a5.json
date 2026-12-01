@@ -1,0 +1,80 @@
+{
+ "schema": "FitOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 8500,
+ "usage": {
+  "input_tokens": 2620,
+  "output_tokens": 2006,
+  "cache_read_tokens": 1047,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Role: Configuration Specialist II at CentralReach\n<requirements>\n[r1] (required, years_experience) 1–3 years of experience in a technical configuration, impleme",
+ "output": {
+  "assessments": [
+   {
+    "req_id": "r1",
+    "status": "met",
+    "evidence_ids": [
+     "sum.1",
+     "exp.71lbs.2"
+    ],
+    "note": "About 4 years of technical experience, and onboarding of representatives shows relevant role work, though not explicitly configuration."
+   },
+   {
+    "req_id": "r2",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.linkme.4"
+    ],
+    "note": "Maintains enterprise account profiles with attention to detail, but no evidence of managing concurrent configuration tasks."
+   },
+   {
+    "req_id": "r3",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.tycodes.7",
+     "sum.1"
+    ],
+    "note": "Shows engineering and agent-building work, but no cross-functional or client-facing coordination with Implementation or Product teams."
+   },
+   {
+    "req_id": "r4",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.fairman.2",
+     "exp.tycodes.8"
+    ],
+    "note": "Validation pipelines and verify loops show problem-solving, but not moderately complex configuration issues resolved with limited guidance."
+   },
+   {
+    "req_id": "r5",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.fairman.2",
+     "sum.1"
+    ],
+    "note": "Backend validation pipelines and AI workflow work exist, but translating business requirements into configurations is not shown."
+   },
+   {
+    "req_id": "r6",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.linkme.4"
+    ],
+    "note": "Builds and maintains enterprise account profiles, but not provisioning across internal systems with minimal oversight."
+   },
+   {
+    "req_id": "r7",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No autism/IDD care software or ABA therapy experience appears in the evidence."
+   }
+  ],
+  "verdict_line": "The candidate meets the years requirement and has relevant technical and account-management background, but shows gaps in cross-functional client coordination, account provisioning, and the preferred ABA/IDD domain.",
+  "top_gaps": [
+   "Client-facing cross-functional coordination with Implementation, Product, and Engineering teams",
+   "Provisioning and configuring customer accounts across internal systems with minimal oversight",
+   "Experience in autism/IDD care software or ABA therapy domain"
+  ]
+ }
+}
