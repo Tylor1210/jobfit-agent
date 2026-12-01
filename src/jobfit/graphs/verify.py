@@ -66,6 +66,9 @@ class ProfileFacts:
     bullet_owner: dict[str, str]  # bullet id -> job/military id
     skill_ids: frozenset[str]
     role_ids: frozenset[str]
+    # GOTCHA: company names with digits ("71lbs") are names, not claims; stripped before the
+    # number check so "71" isn't flagged as invented.
+    numbered_names: tuple[str, ...] = ()
 
     @classmethod
     def of(cls, p: Profile) -> ProfileFacts:
@@ -75,7 +78,9 @@ class ProfileFacts:
         owner |= {b.id: m.id for m in p.military for b in m.bullets}
         roles = {j.id for j in p.experience} | {m.id for m in p.military}
         corpus = " ".join([*idx.values(), names, p.contact.location]).lower()
-        return cls(idx, corpus, owner, frozenset(s.id for s in p.all_skills()), frozenset(roles))
+        numbered = tuple(j.company for j in p.experience if any(ch.isdigit() for ch in j.company))
+        skills = frozenset(s.id for s in p.all_skills())
+        return cls(idx, corpus, owner, skills, frozenset(roles), numbered)
 
     def in_profile(self, term: str) -> bool:
         return re.search(rf"(?<![\w.]){re.escape(term.lower())}(?![\w])", self.corpus) is not None
@@ -106,7 +111,10 @@ def _claim_checks(
     # WHY: with no citation, fall back to the whole profile, so uncited lines can still restate
     # profile facts but can never introduce a number that exists nowhere.
     source = " ".join(f.index[i] for i in cited if i in f.index) if cited else f.corpus
-    missing_nums = sorted(_nums(text) - _nums(source))
+    checked = text
+    for name in f.numbered_names:
+        checked = re.sub(rf"(?<![\w.]){re.escape(name)}(?![\w])", " ", checked, flags=re.I)
+    missing_nums = sorted(_nums(checked) - _nums(source))
     if missing_nums:
         out.append(
             Issue(
