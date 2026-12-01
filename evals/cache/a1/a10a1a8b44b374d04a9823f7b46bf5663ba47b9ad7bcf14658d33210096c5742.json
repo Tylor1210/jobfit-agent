@@ -1,0 +1,150 @@
+{
+ "schema": "ResumeOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 14842,
+ "usage": {
+  "input_tokens": 3793,
+  "output_tokens": 4117,
+  "cache_read_tokens": 1752,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Job: Solutions Architect at Smartsheet\n<requirements>\n- (required) 3 years relevant work experience or equivalent combination of relevant work experience and ed",
+ "output": {
+  "summary": "Systems architect with 4+ years building full-stack platforms and AI agent workflows. Built Job Fit Agent, a LangGraph agent with RAG on pgvector and human approval, plus a Python pipeline with a Google Sheets CRM. At Fairman & Associates, built database-layer validation pipelines that eliminated 98% of transactional and invoicing errors. Pairs hands-on builds with customer-facing work in client onboarding and sales.",
+  "summary_evidence_ids": [
+   "sum.1",
+   "exp.tycodes.7",
+   "exp.tycodes.10",
+   "exp.fairman.2"
+  ],
+  "skill_rows": [
+   {
+    "label": "AI Agent Systems",
+    "skill_ids": [
+     "skill.langgraph",
+     "skill.tool_calling",
+     "skill.rag",
+     "skill.prompt_engineering",
+     "skill.llm_evals",
+     "skill.claude_code",
+     "skill.anthropic_api",
+     "skill.openai_api",
+     "skill.structured_outputs"
+    ]
+   },
+   {
+    "label": "Backend and Data",
+    "skill_ids": [
+     "skill.python",
+     "skill.nodejs",
+     "skill.fastapi",
+     "skill.postgresql",
+     "skill.etl",
+     "skill.sql",
+     "skill.crm",
+     "skill.spreadsheets",
+     "skill.docker"
+    ]
+   },
+   {
+    "label": "Frontend and Delivery",
+    "skill_ids": [
+     "skill.typescript",
+     "skill.react",
+     "skill.github_actions",
+     "skill.docker_compose",
+     "skill.git",
+     "skill.cloudflare"
+    ]
+   }
+  ],
+  "jobs": [
+   {
+    "job_id": "exp.tycodes",
+    "bullets": [
+     {
+      "text": "Built Job Fit Agent, a LangGraph agent that scores job postings against an evidence base using RAG on pgvector and drafts documents behind a human approval step.",
+      "source_ids": [
+       "exp.tycodes.7"
+      ]
+     },
+     {
+      "text": "Built tycodes-pipeline, a staged Python pipeline that audits sites and scores AI visibility, with a Google Sheets CRM and draft-only outreach behind human approval.",
+      "source_ids": [
+       "exp.tycodes.10"
+      ]
+     },
+     {
+      "text": "Shipped the agent with FastAPI, a React/TypeScript dashboard, Postgres, Langfuse tracing, and a daily cost cap, deployed with Docker and GitHub Actions CI.",
+      "source_ids": [
+       "exp.tycodes.9"
+      ]
+     },
+     {
+      "text": "Engineered tycodes.dev on edge infrastructure, a Vite and React site on Cloudflare Workers with a Hono Worker running Firecrawl and OpenAI for automated audit and pricing models.",
+      "source_ids": [
+       "exp.tycodes.5"
+      ]
+     },
+     {
+      "text": "Enforced evidence-cited outputs with a verify loop and layered prompt injection defense, gating CI with an eval suite that checks for zero unsupported claims.",
+      "source_ids": [
+       "exp.tycodes.8"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "exp.fairman",
+    "bullets": [
+     {
+      "text": "Led end-to-end modernization from legacy desktop systems to cloud-native web infrastructure, cutting manual data processing overhead by 68%.",
+      "source_ids": [
+       "exp.fairman.1"
+      ]
+     },
+     {
+      "text": "Built database-layer automated data validation pipelines that eliminated 98% of transactional and invoicing errors.",
+      "source_ids": [
+       "exp.fairman.2"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "exp.linkme",
+    "bullets": [
+     {
+      "text": "Built and maintained profiles for high-value enterprise accounts on the Linkme platform.",
+      "source_ids": [
+       "exp.linkme.4"
+      ]
+     },
+     {
+      "text": "Created product demos for outreach and live client demos.",
+      "source_ids": [
+       "exp.linkme.5"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "exp.71lbs",
+    "bullets": [
+     {
+      "text": "Mentored and onboarded incoming representatives to reach 15%+ conversion rate benchmarks.",
+      "source_ids": [
+       "exp.71lbs.2"
+      ]
+     },
+     {
+      "text": "Secured 50+ qualified meetings per month as a top performer, setting an organizational record of 120+ booked meetings in one month at 15%+ conversion.",
+      "source_ids": [
+       "exp.71lbs.1"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

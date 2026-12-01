@@ -1,0 +1,156 @@
+{
+ "schema": "ResumeOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 17965,
+ "usage": {
+  "input_tokens": 4643,
+  "output_tokens": 5119,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 1752
+ },
+ "prompt_head": "Job: Forward Deployed Engineer (Fort Lauderdale/Miami) at TribalScale\n<requirements>\n- (required) Professional experience building and deploying production-grad",
+ "output": {
+  "summary": "Systems architect with 4+ years of experience shipping AI agent systems from design to production. Built Job Fit Agent, a LangGraph agent that uses RAG on pgvector and drafts documents behind a human approval step. Added Langfuse tracing, record/replay evals, and CI gates, and mentored new sales representatives to 15%+ conversion benchmarks. Forward deployed work needs hands-on builds and clear customer communication, and that combination is what this background offers.",
+  "summary_evidence_ids": [
+   "sum.1",
+   "exp.tycodes.7",
+   "exp.tycodes.8",
+   "exp.tycodes.9",
+   "exp.71lbs.2"
+  ],
+  "skill_rows": [
+   {
+    "label": "Agent orchestration",
+    "skill_ids": [
+     "skill.langgraph",
+     "skill.claude_code",
+     "skill.tool_calling",
+     "skill.human_in_the_loop",
+     "skill.icm",
+     "skill.codex"
+    ]
+   },
+   {
+    "label": "Evals and tracing",
+    "skill_ids": [
+     "skill.llm_evals",
+     "skill.langfuse",
+     "skill.structured_outputs",
+     "skill.prompt_engineering",
+     "skill.prompt_injection_defense"
+    ]
+   },
+   {
+    "label": "Retrieval and APIs",
+    "skill_ids": [
+     "skill.rag",
+     "skill.hybrid_search",
+     "skill.anthropic_api",
+     "skill.openai_api",
+     "skill.fastapi",
+     "skill.postgresql"
+    ]
+   },
+   {
+    "label": "Languages and delivery",
+    "skill_ids": [
+     "skill.python",
+     "skill.typescript",
+     "skill.cloudflare",
+     "skill.docker",
+     "skill.github_actions",
+     "skill.crm",
+     "skill.mentoring"
+    ]
+   }
+  ],
+  "jobs": [
+   {
+    "job_id": "exp.tycodes",
+    "bullets": [
+     {
+      "text": "Built Job Fit Agent, a LangGraph agent that ingests postings daily from public APIs, scores them with RAG on pgvector, and drafts documents behind a human approval step.",
+      "source_ids": [
+       "exp.tycodes.7"
+      ]
+     },
+     {
+      "text": "Built an eval suite with record/replay gates that block CI unless final drafts have zero unsupported claims and both injection tests pass.",
+      "source_ids": [
+       "exp.tycodes.8"
+      ]
+     },
+     {
+      "text": "Shipped the agent with FastAPI, a React/TypeScript dashboard, Postgres, Langfuse tracing, a daily cost cap, Docker, and GitHub Actions CI.",
+      "source_ids": [
+       "exp.tycodes.9"
+      ]
+     },
+     {
+      "text": "Built SpecCopilot's hybrid retrieval: Postgres full-text search and pgvector semantic search fused with Reciprocal Rank Fusion, then reranked with a FlashRank cross-encoder.",
+      "source_ids": [
+       "exp.tycodes.12"
+      ]
+     },
+     {
+      "text": "Built tycodes-pipeline, a staged Python ICM pipeline that audits local business sites and scores AI visibility, with a Google Sheets CRM and draft outreach behind human approval.",
+      "source_ids": [
+       "exp.tycodes.10"
+      ]
+     },
+     {
+      "text": "Built tycodes.app, an AI demo generator that turns business URLs into 3D scroll demos in about 1 minute on Cloudflare Workers, Workflows, R2, and D1, with a 6-stage agent pipeline.",
+      "source_ids": [
+       "exp.tycodes.1"
+      ]
+     },
+     {
+      "text": "Made SpecCopilot refuse to answer when no retrieved passage clears a confidence threshold, and streamed grounded answers over Server-Sent Events.",
+      "source_ids": [
+       "exp.tycodes.13"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "exp.linkme",
+    "bullets": [
+     {
+      "text": "Built and maintained profiles for high-value enterprise accounts on the Linkme platform.",
+      "source_ids": [
+       "exp.linkme.4"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "exp.71lbs",
+    "bullets": [
+     {
+      "text": "Mentored and onboarded incoming sales representatives to reach 15%+ conversion rate benchmarks.",
+      "source_ids": [
+       "exp.71lbs.2"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "exp.fairman",
+    "bullets": [
+     {
+      "text": "Constructed database-layer automated data validation pipelines that eliminated 98% of transactional and invoicing errors.",
+      "source_ids": [
+       "exp.fairman.2"
+      ]
+     },
+     {
+      "text": "Led end-to-end modernization from legacy desktop systems to cloud-native web infrastructure, reducing manual data processing overhead by 68%.",
+      "source_ids": [
+       "exp.fairman.1"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

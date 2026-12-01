@@ -1,0 +1,50 @@
+{
+ "schema": "CoverLetterOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 4622,
+ "usage": {
+  "input_tokens": 3030,
+  "output_tokens": 1103,
+  "cache_read_tokens": 1232,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Job: Solutions Architect at Smartsheet\n<requirements>\n- (required) 3 years relevant work experience or equivalent combination of relevant work experience and ed",
+ "output": {
+  "greeting": "Dear Smartsheet Hiring Team,",
+  "paragraphs": [
+   {
+    "kind": "opening",
+    "text": "The Solutions Architect role needs AI and LLM work built into real applications through APIs. That is the work I ship. I am a Systems Architect focused on AI automation and agent engineering, with 4+ years building full-stack platforms, business automation tools, and AI agent workflows. I ship agent systems end to end.",
+    "evidence_ids": [
+     "sum.1",
+     "exp.tycodes.7"
+    ]
+   },
+   {
+    "kind": "evidence",
+    "text": "The Job Fit Agent is a LangGraph agent that ingests job postings daily from public APIs, scores each one against an evidence base using RAG on pgvector, and drafts documents behind a human approval step. I shipped it with FastAPI, a React and TypeScript dashboard, Postgres, Langfuse tracing, Docker, and GitHub Actions CI with 180+ tests and an eval gate. A mostly deterministic verify loop checks drafts for unsupported claims, and CI gates on zero unsupported claims in final drafts. For data integration with business systems, I built linkme-intops, an operations CRM module on Cloudflare Workers for high-value subscription accounts, plus custom ingestion and analytics pipelines for VIP workflows that cut service delivery times by over 30%. On the Python side, tycodes-pipeline finds local businesses via Google Places, audits their sites, and scores AI visibility into report cards, with a Google Sheets CRM and draft-only outreach behind human approval.",
+    "evidence_ids": [
+     "exp.tycodes.7",
+     "exp.tycodes.8",
+     "exp.tycodes.9",
+     "exp.tycodes.10",
+     "exp.linkme.1",
+     "exp.linkme.2"
+    ]
+   },
+   {
+    "kind": "gap",
+    "text": "The gap is SaaS and IPaaS work. I have not built on an integration platform, and my enterprise work is one CRM module and client onboarding, not a managed integration layer. To close it, I would build a connector between two SaaS tools through their public APIs, document the error handling and retry design, and hand it to an enterprise team to maintain. That is the first thing I would do in this role.",
+    "evidence_ids": [
+     "exp.linkme.1",
+     "sum.1"
+    ]
+   },
+   {
+    "kind": "closing",
+    "text": "I would like to walk through how I would design an integration for one of your enterprise customers. Could we find time for a call in the next week or two?",
+    "evidence_ids": []
+   }
+  ]
+ }
+}

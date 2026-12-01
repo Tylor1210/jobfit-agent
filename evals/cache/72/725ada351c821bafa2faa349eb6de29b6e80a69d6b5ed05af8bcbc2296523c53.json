@@ -1,0 +1,154 @@
+{
+ "schema": "FitOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 13220,
+ "usage": {
+  "input_tokens": 5377,
+  "output_tokens": 3204,
+  "cache_read_tokens": 1047,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Role: Solutions Architect at Smartsheet\n<requirements>\n[r1] (required, years_experience) 3 years relevant work experience or equivalent combination of relevant ",
+ "output": {
+  "assessments": [
+   {
+    "req_id": "r1",
+    "status": "met",
+    "evidence_ids": [
+     "exp.71lbs.2"
+    ],
+    "note": "About 4 years of professional experience exceeds the 3-year requirement; mentoring shown."
+   },
+   {
+    "req_id": "r2",
+    "status": "met",
+    "evidence_ids": [
+     "skill.python",
+     "skill.nodejs"
+    ],
+    "note": "Working experience with Python and Node.js, which meets two of the listed languages."
+   },
+   {
+    "req_id": "r3",
+    "status": "met",
+    "evidence_ids": [
+     "exp.tycodes.5",
+     "sum.1"
+    ],
+    "note": "Built and shipped a full-stack edge application with React, Hono, and Cloudflare Workers."
+   },
+   {
+    "req_id": "r4",
+    "status": "met",
+    "evidence_ids": [
+     "exp.tycodes.10",
+     "sum.1",
+     "skill.prompt_engineering"
+    ],
+    "note": "Built Python pipelines integrating Google Places and AI answers, plus prompt engineering."
+   },
+   {
+    "req_id": "r5",
+    "status": "met",
+    "evidence_ids": [
+     "exp.tycodes.7",
+     "skill.prompt_engineering",
+     "skill.tool_calling"
+    ],
+    "note": "Built a LangGraph agent with RAG and tool-calling patterns."
+   },
+   {
+    "req_id": "r6",
+    "status": "met",
+    "evidence_ids": [
+     "skill.claude_code"
+    ],
+    "note": "Lists hands-on Claude Code orchestrator and sub-agent workflow use."
+   },
+   {
+    "req_id": "r7",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.linkme.4"
+    ],
+    "note": "Enterprise account work on a platform is adjacent; no explicit SaaS or IPaaS integration shown."
+   },
+   {
+    "req_id": "r8",
+    "status": "met",
+    "evidence_ids": [
+     "sum.1",
+     "exp.fairman.1"
+    ],
+    "note": "Led cloud-native modernization and describes systems architecture work."
+   },
+   {
+    "req_id": "r9",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.fairman.2",
+     "exp.tycodes.10",
+     "skill.etl"
+    ],
+    "note": "Validation pipelines shown, but no explicit large-volume design practices."
+   },
+   {
+    "req_id": "r10",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.etl",
+     "skill.crm",
+     "exp.fairman.2"
+    ],
+    "note": "ETL and CRM shown, but no SaaS-to-business-system integration evidence."
+   },
+   {
+    "req_id": "r11",
+    "status": "met",
+    "evidence_ids": [
+     "exp.linkme.4",
+     "exp.71lbs.2"
+    ],
+    "note": "Client-facing success and sales development roles show customer-facing work."
+   },
+   {
+    "req_id": "r12",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.linkme.5",
+     "exp.linkme.4"
+    ],
+    "note": "Creates product demos for clients, but no explicit explanation to non-technical users."
+   },
+   {
+    "req_id": "r13",
+    "status": "met",
+    "evidence_ids": [
+     "exp.tycodes.4",
+     "cert.project_management"
+    ],
+    "note": "Founded and engineered a full project independently, plus project management certification."
+   },
+   {
+    "req_id": "r14",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence of travel for work in the candidate's experience."
+   },
+   {
+    "req_id": "r15",
+    "status": "partial",
+    "evidence_ids": [
+     "edu.bas_it"
+    ],
+    "note": "Bachelor of Applied Science in IT is in progress, not MIS, CIS, or CS."
+   }
+  ],
+  "verdict_line": "The candidate meets most required items with strong AI agent and full-stack evidence, with gaps in travel, SaaS/IPaaS experience, and SaaS data integration.",
+  "top_gaps": [
+   "Willing to travel periodically (up to 15%)",
+   "Experience working with SaaS/IPaaS applications in an enterprise environment",
+   "Knowledge of data integration with SaaS applications and business systems"
+  ]
+ }
+}

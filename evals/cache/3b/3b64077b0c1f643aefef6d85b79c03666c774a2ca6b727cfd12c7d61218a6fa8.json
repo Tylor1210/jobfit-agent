@@ -1,0 +1,46 @@
+{
+ "schema": "CoverLetterOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 5378,
+ "usage": {
+  "input_tokens": 2984,
+  "output_tokens": 1242,
+  "cache_read_tokens": 1232,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Job: Forward Deployed Engineer (Fort Lauderdale/Miami) at TribalScale\n<requirements>\n- (required) Professional experience building and deploying production-grad",
+ "output": {
+  "greeting": "Dear TribalScale Hiring Team,",
+  "paragraphs": [
+   {
+    "kind": "opening",
+    "text": "I'm applying for the Forward Deployed Engineer role in Fort Lauderdale and Miami. The posting asks for agents that pause for human sign-off. I built Job Fit Agent, a LangGraph agent that ingests job postings daily from public APIs, scores each one against an evidence base using RAG on pgvector, and drafts documents behind a human approval step. The approval step is the piece of your ask that I have built and can show you.",
+    "evidence_ids": [
+     "exp.tycodes.7",
+     "sum.1"
+    ]
+   },
+   {
+    "kind": "evidence",
+    "text": "The posting also asks for evaluation and tracing. I built an eval suite that gates CI on zero unsupported claims in final drafts, and the prompt injection test cases must pass before a merge. Job Fit Agent ships with Langfuse tracing, a daily cost cap, and 180+ tests running in GitHub Actions. For a client-facing example, tycodes-pipeline finds local businesses through Google Places, audits their sites, tests whether Google AI answers name them, and turns the results into report cards. Outreach stays draft-only until a person approves it.",
+    "evidence_ids": [
+     "exp.tycodes.8",
+     "exp.tycodes.9",
+     "exp.tycodes.10"
+    ]
+   },
+   {
+    "kind": "gap",
+    "text": "The gap is cloud. The posting lists AWS, Microsoft Azure, or Google Cloud, and I have not deployed production work on any of them. My deployments run on Cloudflare Workers and Docker. Cloudflare is not a substitute for those platforms, and I will not claim it is. My plan is to earn an AWS certification, then move one of my agent services onto AWS and document the setup in the repo so you can judge it directly.",
+    "evidence_ids": [
+     "exp.tycodes.5"
+    ]
+   },
+   {
+    "kind": "closing",
+    "text": "I would like to talk through how I would handle a customer deployment on your team. I can walk you through the Job Fit Agent code and the eval gate on that call. Would you be open to a short call next week?",
+    "evidence_ids": []
+   }
+  ]
+ }
+}

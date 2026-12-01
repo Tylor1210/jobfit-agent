@@ -1,0 +1,159 @@
+{
+ "schema": "FitOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 13756,
+ "usage": {
+  "input_tokens": 5406,
+  "output_tokens": 3518,
+  "cache_read_tokens": 1047,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Role: Solutions Architect at Smartsheet\n<requirements>\n[r1] (required, years_experience) 3 years relevant work experience or equivalent combination of relevant ",
+ "output": {
+  "assessments": [
+   {
+    "req_id": "r1",
+    "status": "met",
+    "evidence_ids": [
+     "sum.1",
+     "edu.bas_it"
+    ],
+    "note": "About 4 years professional technical experience meets the 3-year requirement."
+   },
+   {
+    "req_id": "r2",
+    "status": "met",
+    "evidence_ids": [
+     "skill.python",
+     "skill.nodejs"
+    ],
+    "note": "Python and Node.js are both listed as working skills, meeting the two-language requirement."
+   },
+   {
+    "req_id": "r3",
+    "status": "met",
+    "evidence_ids": [
+     "sum.1",
+     "exp.tycodes.5"
+    ],
+    "note": "Built full-stack edge applications and platforms end to end."
+   },
+   {
+    "req_id": "r4",
+    "status": "met",
+    "evidence_ids": [
+     "skill.llm_evals",
+     "sum.1",
+     "exp.tycodes.10"
+    ],
+    "note": "Shows LLM evaluation skills and AI pipelines integrated into applications."
+   },
+   {
+    "req_id": "r5",
+    "status": "met",
+    "evidence_ids": [
+     "skill.prompt_engineering",
+     "skill.tool_calling",
+     "sum.1",
+     "exp.tycodes.7"
+    ],
+    "note": "Built a LangGraph agent with RAG, plus prompting and tool-calling skills."
+   },
+   {
+    "req_id": "r6",
+    "status": "met",
+    "evidence_ids": [
+     "skill.claude_code"
+    ],
+    "note": "Lists hands-on Claude Code use with orchestrator and sub-agent workflows."
+   },
+   {
+    "req_id": "r7",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.linkme.4",
+     "skill.crm"
+    ],
+    "note": "Enterprise account work on the Linkme platform; no explicit SaaS/IPaaS integration shown."
+   },
+   {
+    "req_id": "r8",
+    "status": "met",
+    "evidence_ids": [
+     "sum.1",
+     "exp.tycodes.12"
+    ],
+    "note": "Designed hybrid retrieval architecture and presents as a systems architect."
+   },
+   {
+    "req_id": "r9",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.etl",
+     "exp.fairman.2",
+     "exp.tycodes.10"
+    ],
+    "note": "Validation and staged pipelines shown, but no explicit large data volume practices."
+   },
+   {
+    "req_id": "r10",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.etl",
+     "skill.crm",
+     "exp.fairman.2"
+    ],
+    "note": "ETL and CRM work shown; analytics and reporting integration not evidenced."
+   },
+   {
+    "req_id": "r11",
+    "status": "met",
+    "evidence_ids": [
+     "exp.linkme.4",
+     "exp.71lbs.2"
+    ],
+    "note": "Customer-facing roles as success manager and sales development representative."
+   },
+   {
+    "req_id": "r12",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.linkme.5",
+     "exp.linkme.4",
+     "skill.mentoring"
+    ],
+    "note": "Runs client demos and mentors others, but no explicit technical explanation to non-technical users."
+   },
+   {
+    "req_id": "r13",
+    "status": "met",
+    "evidence_ids": [
+     "exp.tycodes.4",
+     "exp.fairman.2",
+     "cert.project_management"
+    ],
+    "note": "Founded and delivered projects end to end, with a project management certification."
+   },
+   {
+    "req_id": "r14",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence of travel willingness or prior travel for work."
+   },
+   {
+    "req_id": "r15",
+    "status": "partial",
+    "evidence_ids": [
+     "edu.bas_it"
+    ],
+    "note": "In-progress BAS in Information Technology, not completed or exact field."
+   }
+  ],
+  "verdict_line": "The candidate meets most required items, with gaps in travel willingness, enterprise SaaS/IPaaS depth, and large data volume practices.",
+  "top_gaps": [
+   "Willing to travel periodically (up to 15%)",
+   "Experience working with SaaS/IPaaS applications in an enterprise environment",
+   "Understanding of key design patterns and large data volume best practices"
+  ]
+ }
+}

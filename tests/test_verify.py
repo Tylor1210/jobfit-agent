@@ -62,6 +62,18 @@ def test_invented_number_is_caught() -> None:
     assert hallucination_count(issues) >= 1
 
 
+def test_digits_in_company_name_are_not_a_claim() -> None:
+    def bullet(text: str) -> list[DraftJobOut]:
+        b = DraftBulletOut(text=text, source_ids=["exp.fairman.2"])
+        return [DraftJobOut(job_id="exp.fairman", bullets=[b])]
+
+    ok = resume(jobs=bullet("Eliminated 98% of invoicing errors, as at 71lbs."))
+    assert "unsupported_number" not in rules(verify_resume(ok, P, C))
+    # The company name is skipped, a bare invented number next to it is still caught.
+    bad = resume(jobs=bullet("Eliminated 98% of invoicing errors across 71 clients at 71lbs."))
+    assert "unsupported_number" in rules(verify_resume(bad, P, C))
+
+
 def test_bullet_moved_between_roles_is_caught() -> None:
     bad = resume(
         jobs=[

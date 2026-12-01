@@ -1,0 +1,162 @@
+{
+ "schema": "FitOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 13897,
+ "usage": {
+  "input_tokens": 5420,
+  "output_tokens": 3078,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 1047
+ },
+ "prompt_head": "Role: AI Engineer at OneStream\n<requirements>\n[r1] (required, education) Bachelor's degree or similar work experience\n    - skill.mentoring: Skill in Also used ",
+ "output": {
+  "assessments": [
+   {
+    "req_id": "r1",
+    "status": "partial",
+    "evidence_ids": [
+     "edu.bas_it",
+     "sum.1"
+    ],
+    "note": "Bachelor's degree is in progress, not completed; about 4 years of professional experience partially substitutes."
+   },
+   {
+    "req_id": "r2",
+    "status": "partial",
+    "evidence_ids": [
+     "edu.bas_it",
+     "sum.1"
+    ],
+    "note": "Information Technology degree in progress, adjacent to CS; experience is related but not a completed CS degree."
+   },
+   {
+    "req_id": "r3",
+    "status": "partial",
+    "evidence_ids": [
+     "sum.1",
+     "exp.tycodes.4",
+     "exp.fairman.2"
+    ],
+    "note": "Shipped AI agent systems and NLP-based engine; production ML depth is less clearly shown."
+   },
+   {
+    "req_id": "r4",
+    "status": "met",
+    "evidence_ids": [
+     "skill.python",
+     "exp.tycodes.4",
+     "sum.1"
+    ],
+    "note": "Python skill and a Python trading engine demonstrate strong programming experience."
+   },
+   {
+    "req_id": "r5",
+    "status": "met",
+    "evidence_ids": [
+     "skill.fastapi",
+     "exp.linkme.1",
+     "skill.postman"
+    ],
+    "note": "FastAPI skill and agent shipped with FastAPI; Flask not shown but requirement uses 'such as'."
+   },
+   {
+    "req_id": "r6",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.cloudflare",
+     "skill.wrangler",
+     "sum.1"
+    ],
+    "note": "Cloudflare edge and distributed deployment shown; no Azure experience evidenced."
+   },
+   {
+    "req_id": "r7",
+    "status": "met",
+    "evidence_ids": [
+     "skill.claude_code",
+     "skill.langfuse",
+     "sum.1",
+     "exp.tycodes.4"
+    ],
+    "note": "Multi-agent orchestration and complex system design shown across agent projects."
+   },
+   {
+    "req_id": "r8",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.git",
+     "exp.tycodes.8",
+     "cert.software_programmer"
+    ],
+    "note": "Git use and CI-gated eval suite shown; code documentation quality not directly evidenced."
+   },
+   {
+    "req_id": "r9",
+    "status": "met",
+    "evidence_ids": [
+     "skill.postgresql",
+     "exp.tycodes.9",
+     "exp.linkme.1",
+     "exp.fairman.2"
+    ],
+    "note": "Built React front ends with Postgres database layers and validation pipelines."
+   },
+   {
+    "req_id": "r10",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.71lbs.2",
+     "exp.tycodes.4"
+    ],
+    "note": "Mentoring and sales conversion shown; presenting to C-level executives not evidenced."
+   },
+   {
+    "req_id": "r11",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.tycodes.4",
+     "sum.1",
+     "skill.prompt_engineering"
+    ],
+    "note": "Self-directed founder building across new AI tools; explicit fast learning not stated."
+   },
+   {
+    "req_id": "r12",
+    "status": "partial",
+    "evidence_ids": [
+     "cert.project_management",
+     "exp.fairman.2"
+    ],
+    "note": "Project management certification shown; organization and multitasking depth not evidenced."
+   },
+   {
+    "req_id": "r13",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence about travel requirements or willingness."
+   },
+   {
+    "req_id": "r14",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence of legal work authorization in the country."
+   },
+   {
+    "req_id": "r15",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.nlp_sentiment",
+     "skill.langfuse",
+     "exp.tycodes.4"
+    ],
+    "note": "NLP sentiment analysis shown; time series and anomaly detection not evidenced."
+   }
+  ],
+  "verdict_line": "The candidate fits the core AI agent engineering and Python requirements well but has an unfinished degree, no Azure experience, and no evidence on authorization or travel.",
+  "top_gaps": [
+   "Completed bachelor's degree or equivalent experience (degree is in progress)",
+   "Azure or broader distributed cloud computing experience",
+   "Presenting to peers and C-level executives"
+  ]
+ }
+}

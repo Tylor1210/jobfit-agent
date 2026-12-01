@@ -1,0 +1,153 @@
+{
+ "schema": "ResumeOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 18520,
+ "usage": {
+  "input_tokens": 4020,
+  "output_tokens": 4980,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 1752
+ },
+ "prompt_head": "Job: Forward Deployed Engineer (Fort Lauderdale/Miami) at TribalScale\n<requirements>\n- (required) Professional experience building and deploying production-grad",
+ "output": {
+  "summary": "AI agent engineer with 4+ years of experience shipping production systems. Built Job Fit Agent, a LangGraph agent that scores job postings with RAG on pgvector and drafts documents behind a human approval step. Shipped it with Langfuse tracing, a daily cost cap, Docker, and GitHub Actions CI that gates on an eval suite. Combines hands-on building with customer-facing onboarding and sales work.",
+  "summary_evidence_ids": [
+   "sum.1",
+   "exp.tycodes.7",
+   "exp.tycodes.8",
+   "exp.tycodes.9",
+   "exp.linkme.4"
+  ],
+  "skill_rows": [
+   {
+    "label": "Agent orchestration",
+    "skill_ids": [
+     "skill.langgraph",
+     "skill.tool_calling",
+     "skill.structured_outputs",
+     "skill.claude_code",
+     "skill.anthropic_api",
+     "skill.icm",
+     "skill.prompt_engineering",
+     "skill.rag"
+    ]
+   },
+   {
+    "label": "Evals and tracing",
+    "skill_ids": [
+     "skill.llm_evals",
+     "skill.langfuse",
+     "skill.human_in_the_loop",
+     "skill.prompt_injection_defense",
+     "skill.cost_controls"
+    ]
+   },
+   {
+    "label": "Languages and deployment",
+    "skill_ids": [
+     "skill.python",
+     "skill.typescript",
+     "skill.fastapi",
+     "skill.react",
+     "skill.postgresql",
+     "skill.docker",
+     "skill.github_actions",
+     "skill.cloudflare"
+    ]
+   }
+  ],
+  "jobs": [
+   {
+    "job_id": "exp.tycodes",
+    "bullets": [
+     {
+      "text": "Built Job Fit Agent, a LangGraph agent that ingests job postings daily from public APIs, scores each with RAG on pgvector, and drafts documents behind a human approval step.",
+      "source_ids": [
+       "exp.tycodes.7"
+      ]
+     },
+     {
+      "text": "Built an eval suite with record/replay gates that block CI unless final drafts have zero unsupported claims and both injection tests pass.",
+      "source_ids": [
+       "exp.tycodes.8"
+      ]
+     },
+     {
+      "text": "Shipped the agent with FastAPI, a React/TypeScript dashboard, Postgres, Langfuse tracing, a daily cost cap, Docker, and GitHub Actions CI running 180+ tests and the eval gate.",
+      "source_ids": [
+       "exp.tycodes.9"
+      ]
+     },
+     {
+      "text": "Built tycodes-pipeline, a staged Python ICM pipeline that tests whether Google AI answers name local businesses, then scores AI visibility, with outreach behind human approval.",
+      "source_ids": [
+       "exp.tycodes.10"
+      ]
+     },
+     {
+      "text": "Built tycodes.app, an AI demo generator converting business URLs into shoppable 3D scroll demos in ~1 min on Cloudflare Workers, Workflows, R2, and D1, with a 6-stage agent pipeline.",
+      "source_ids": [
+       "exp.tycodes.1"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "exp.linkme",
+    "bullets": [
+     {
+      "text": "Built and maintained profiles for high-value enterprise accounts on the Linkme platform.",
+      "source_ids": [
+       "exp.linkme.4"
+      ]
+     },
+     {
+      "text": "Created product demos used for outreach and live client demos.",
+      "source_ids": [
+       "exp.linkme.5"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "exp.fairman",
+    "bullets": [
+     {
+      "text": "Led end-to-end modernization from legacy desktop systems to cloud-native web infrastructure, reducing manual data processing overhead by 68%.",
+      "source_ids": [
+       "exp.fairman.1"
+      ]
+     },
+     {
+      "text": "Built database-layer automated data validation pipelines that eliminated 98% of transactional and invoicing errors.",
+      "source_ids": [
+       "exp.fairman.2"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "exp.71lbs",
+    "bullets": [
+     {
+      "text": "Mentored and onboarded incoming representatives to reach 15%+ conversion rate benchmarks.",
+      "source_ids": [
+       "exp.71lbs.2"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "mil.flarng",
+    "bullets": [
+     {
+      "text": "Managed $100M+ in federal inventory across 12 regional sites serving 8,000+ personnel daily, maintaining 100% audit accuracy while cutting processing times by 35%.",
+      "source_ids": [
+       "mil.flarng.1"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

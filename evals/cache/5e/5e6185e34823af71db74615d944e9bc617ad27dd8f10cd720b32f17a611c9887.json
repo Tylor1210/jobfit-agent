@@ -1,0 +1,153 @@
+{
+ "schema": "ResumeOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 17635,
+ "usage": {
+  "input_tokens": 3530,
+  "output_tokens": 5068,
+  "cache_read_tokens": 1752,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Job: Configuration Specialist II at CentralReach\n<requirements>\n- (required) 1–3 years of experience in a technical configuration, implementation, or SaaS opera",
+ "output": {
+  "summary": "Systems architect with 4+ years building full-stack platforms, business automation tools, and AI agent workflows. Built linkme-intops, a React and TypeScript operations CRM for high-value subscription accounts, and validation pipelines that eliminated 98% of invoicing errors. Ships LangGraph agents with human approval steps, RAG, and LLM evals, deployed on Cloudflare and Docker. Brings hands-on client onboarding and operational rigor from military supply work to backend configuration.",
+  "summary_evidence_ids": [
+   "sum.1",
+   "exp.linkme.1",
+   "exp.linkme.3",
+   "exp.fairman.2",
+   "exp.tycodes.8",
+   "exp.tycodes.9",
+   "mil.flarng.1"
+  ],
+  "skill_rows": [
+   {
+    "label": "Agent Systems",
+    "skill_ids": [
+     "skill.langgraph",
+     "skill.human_in_the_loop",
+     "skill.llm_evals",
+     "skill.prompt_engineering",
+     "skill.rag",
+     "skill.structured_outputs"
+    ]
+   },
+   {
+    "label": "Backend and Data",
+    "skill_ids": [
+     "skill.postgresql",
+     "skill.fastapi",
+     "skill.sql",
+     "skill.pydantic",
+     "skill.etl",
+     "skill.spreadsheets",
+     "skill.google_sheets_api"
+    ]
+   },
+   {
+    "label": "Frontend and Cloud",
+    "skill_ids": [
+     "skill.react",
+     "skill.typescript",
+     "skill.cloudflare",
+     "skill.docker",
+     "skill.github_actions",
+     "skill.git"
+    ]
+   }
+  ],
+  "jobs": [
+   {
+    "job_id": "exp.linkme",
+    "bullets": [
+     {
+      "text": "Architected and deployed linkme-intops, a React and TypeScript operations CRM on Cloudflare Workers that gives staff a dedicated interface for high-value subscription accounts.",
+      "source_ids": [
+       "exp.linkme.1"
+      ]
+     },
+     {
+      "text": "Designed integration blueprints and live demo environments that onboarded high-value enterprise clients onto the core platform.",
+      "source_ids": [
+       "exp.linkme.3"
+      ]
+     },
+     {
+      "text": "Engineered data ingestion modules and analytics pipelines for VIP workflows, cutting service delivery times by over 30%.",
+      "source_ids": [
+       "exp.linkme.2"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "exp.fairman",
+    "bullets": [
+     {
+      "text": "Built database-layer automated data validation pipelines that eliminated 98% of transactional and invoicing errors.",
+      "source_ids": [
+       "exp.fairman.2"
+      ]
+     },
+     {
+      "text": "Led end-to-end move from legacy desktop systems to cloud-native web infrastructure, cutting manual data processing overhead by 68%.",
+      "source_ids": [
+       "exp.fairman.1"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "exp.tycodes",
+    "bullets": [
+     {
+      "text": "Built Job Fit Agent, a LangGraph agent that pulls postings daily from public APIs, scores them with RAG on pgvector, and drafts documents behind human approval.",
+      "source_ids": [
+       "exp.tycodes.7"
+      ]
+     },
+     {
+      "text": "Enforced evidence-cited outputs with a verify loop and layered prompt injection defense, gating CI on an eval suite that checks for zero unsupported claims.",
+      "source_ids": [
+       "exp.tycodes.8"
+      ]
+     },
+     {
+      "text": "Shipped the agent with FastAPI, a React and TypeScript dashboard, Postgres, Docker, and GitHub Actions CI with 180+ tests and an eval gate.",
+      "source_ids": [
+       "exp.tycodes.9"
+      ]
+     },
+     {
+      "text": "Built tycodes-pipeline, a staged Python ICM pipeline that finds businesses via Google Places, scores AI visibility, and keeps a Google Sheets CRM with draft-only outreach.",
+      "source_ids": [
+       "exp.tycodes.10"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "exp.71lbs",
+    "bullets": [
+     {
+      "text": "Mentored and onboarded incoming representatives to reach 15%+ conversion rate benchmarks.",
+      "source_ids": [
+       "exp.71lbs.2"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "mil.flarng",
+    "bullets": [
+     {
+      "text": "Managed $100M+ in federal inventory across 12 regional sites serving 8,000+ personnel daily, keeping 100% audit accuracy and cutting processing times by 35%.",
+      "source_ids": [
+       "mil.flarng.1"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

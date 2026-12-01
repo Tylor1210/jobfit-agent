@@ -1,0 +1,46 @@
+{
+ "schema": "ClaimCheckOut",
+ "model": "claude-sonnet-5-5",
+ "latency_ms": 3226,
+ "usage": {
+  "input_tokens": 5660,
+  "output_tokens": 378,
+  "cache_read_tokens": 808,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "[0] CLAIM: Systems architect with 4+ years of experience shipping AI agent systems end to end, from LangGraph orchestration with human approval steps to RAG ret",
+ "output": {
+  "checks": [
+   {
+    "item": 0,
+    "supported": true,
+    "claim": "",
+    "reason": "Each element (4+ years, LangGraph with approval, RAG, evals, FastAPI/Postgres/React/TS, Docker, GitHub Actions CI, database-layer validation pipelines, demos and onboarding) appears in the evidence."
+   },
+   {
+    "item": 1,
+    "supported": true,
+    "claim": "",
+    "reason": "Restates the verify loop, layered prompt injection defense, and CI gating on zero unsupported claims from the evidence."
+   },
+   {
+    "item": 2,
+    "supported": true,
+    "claim": "",
+    "reason": "Matches the Linkme evidence line, only changing tense."
+   },
+   {
+    "item": 3,
+    "supported": true,
+    "claim": "",
+    "reason": "Job Fit Agent details match the evidence, and designing the architecture, writing Python, and shipping end to end is backed by the Systems Architect summary and Python projects."
+   },
+   {
+    "item": 4,
+    "supported": true,
+    "claim": "",
+    "reason": "The hybrid retrieval, verify loop, injection defense, CI eval gate, and FastAPI/React/Postgres/Docker/180+ tests stack all match the evidence."
+   }
+  ]
+ }
+}

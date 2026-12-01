@@ -1,0 +1,48 @@
+{
+ "schema": "CoverLetterOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 13905,
+ "usage": {
+  "input_tokens": 1447,
+  "output_tokens": 3094,
+  "cache_read_tokens": 1232,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Job: Configuration Specialist II at CentralReach\n<requirements>\n- (required) 1–3 years of experience in a technical configuration, implementation, or SaaS opera",
+ "output": {
+  "greeting": "Dear CentralReach Hiring Team,",
+  "paragraphs": [
+   {
+    "kind": "opening",
+    "text": "I am applying for the Configuration Specialist II role because your posting asks for someone who can turn business and implementation requirements into backend system configurations, workflows, and AI rule settings. That is the work I do now. I am a systems architect who builds automation and agent workflows end to end, and I combine that hands-on building with client onboarding and sales experience. I want to bring that to CentralReach.",
+    "evidence_ids": [
+     "sum.1",
+     "exp.fairman.2"
+    ]
+   },
+   {
+    "kind": "evidence",
+    "text": "The closest match is validation-driven configuration work. I built database-layer automated data validation pipelines that eliminated 98% of transactional and invoicing errors. On the Job Fit Agent, a LangGraph agent I built, I enforced evidence-cited outputs with a mostly deterministic verify loop, and an eval suite gates CI on zero unsupported claims in final drafts. For the Linkme platform, I build and maintain profiles for high-value enterprise accounts, and I create product demos for outreach and live client demos. Those two sides, account detail and live client demos, are the coordination work I would bring to your Implementation, Product, and Engineering teams.",
+    "evidence_ids": [
+     "exp.fairman.2",
+     "exp.tycodes.7",
+     "exp.tycodes.8",
+     "exp.linkme.4",
+     "exp.linkme.5"
+    ]
+   },
+   {
+    "kind": "gap",
+    "text": "The gap I have is provisioning customer accounts across several internal systems with minimal oversight. My account work so far has been building and maintaining profiles on one platform, not running provisioning end to end on my own. My plan is to work through your provisioning runbook with a senior specialist in my first weeks, write down each step as a checklist, and then take accounts with a reviewer checking the first few before I run them alone.",
+    "evidence_ids": [
+     "exp.linkme.4"
+    ]
+   },
+   {
+    "kind": "closing",
+    "text": "I would like to talk about how I would take on account provisioning and the cross-team work on your configuration team. Would you have time for a short call in the next week?",
+    "evidence_ids": []
+   }
+  ]
+ }
+}

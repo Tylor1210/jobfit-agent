@@ -1,0 +1,155 @@
+{
+ "schema": "FitOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 12129,
+ "usage": {
+  "input_tokens": 6138,
+  "output_tokens": 2840,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 1047
+ },
+ "prompt_head": "Role: Forward Deployed Engineer (Fort Lauderdale/Miami) at TribalScale\n<requirements>\n[r1] (required, years_experience) Professional experience building and dep",
+ "output": {
+  "assessments": [
+   {
+    "req_id": "r1",
+    "status": "met",
+    "evidence_ids": [
+     "sum.1",
+     "exp.tycodes.7"
+    ],
+    "note": "Four years of experience shipping production AI agent systems, including a LangGraph agent."
+   },
+   {
+    "req_id": "r2",
+    "status": "met",
+    "evidence_ids": [
+     "skill.python",
+     "skill.typescript",
+     "exp.tycodes.10"
+    ],
+    "note": "Python and TypeScript used to build AI pipelines and applications."
+   },
+   {
+    "req_id": "r3",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.langfuse",
+     "skill.icm",
+     "skill.tool_calling"
+    ],
+    "note": "Shows tracing, context pipelines, and tools, but no explicit permissions or controls."
+   },
+   {
+    "req_id": "r4",
+    "status": "met",
+    "evidence_ids": [
+     "exp.tycodes.7",
+     "sum.1"
+    ],
+    "note": "Built a LangGraph agent with planning, tool use, and retrieval steps."
+   },
+   {
+    "req_id": "r5",
+    "status": "met",
+    "evidence_ids": [
+     "skill.langgraph",
+     "exp.tycodes.7"
+    ],
+    "note": "Used LangGraph agent graphs and state machines in a shipped agent."
+   },
+   {
+    "req_id": "r6",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.llm_evals",
+     "skill.human_in_the_loop"
+    ],
+    "note": "Lists LLM evals and human review skills, but no evidence of designing eval systems."
+   },
+   {
+    "req_id": "r7",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.prompt_engineering",
+     "skill.structured_outputs",
+     "skill.tool_calling",
+     "exp.tycodes.7"
+    ],
+    "note": "Shows prompts, structured outputs, tools, and RAG, but no explicit trade-off analysis."
+   },
+   {
+    "req_id": "r8",
+    "status": "met",
+    "evidence_ids": [
+     "skill.langfuse"
+    ],
+    "note": "Uses Langfuse tracing and observability for AI systems."
+   },
+   {
+    "req_id": "r9",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.anthropic_api",
+     "exp.fairman.1",
+     "exp.tycodes.10"
+    ],
+    "note": "Shows API and cloud-native work, but little on distributed systems or databases."
+   },
+   {
+    "req_id": "r10",
+    "status": "met",
+    "evidence_ids": [
+     "exp.linkme.4",
+     "skill.mentoring"
+    ],
+    "note": "Managed enterprise client accounts and mentored or onboarded others."
+   },
+   {
+    "req_id": "r11",
+    "status": "partial",
+    "evidence_ids": [
+     "sum.1",
+     "edu.bas_it"
+    ],
+    "note": "Role descriptions suggest technical communication, but no direct evidence of explaining AI behavior."
+   },
+   {
+    "req_id": "r12",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence of travel for client workshops or on-site delivery."
+   },
+   {
+    "req_id": "r13",
+    "status": "met",
+    "evidence_ids": [
+     "skill.claude_code",
+     "exp.tycodes.7"
+    ],
+    "note": "Built coding-agent workflows and a LangGraph agent framework."
+   },
+   {
+    "req_id": "r14",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.wrangler",
+     "exp.tycodes.5"
+    ],
+    "note": "Uses Cloudflare Workers, but no AWS, Azure, or Google Cloud experience shown."
+   },
+   {
+    "req_id": "r15",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No Claude Certified Architect certification; Claude Code skill is not a certification."
+   }
+  ],
+  "verdict_line": "The candidate fits the core agent engineering and Python/TypeScript requirements well, with gaps in travel, certification, and major-cloud experience.",
+  "top_gaps": [
+   "Ability to travel for client workshops or on-site delivery",
+   "Claude Certified Architect or equivalent certification",
+   "Experience with AWS, Microsoft Azure, or Google Cloud"
+  ]
+ }
+}

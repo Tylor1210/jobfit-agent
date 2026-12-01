@@ -1,0 +1,46 @@
+{
+ "schema": "ClaimCheckOut",
+ "model": "claude-sonnet-5-5",
+ "latency_ms": 3644,
+ "usage": {
+  "input_tokens": 3022,
+  "output_tokens": 377,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 808
+ },
+ "prompt_head": "[0] CLAIM: Built an eval suite with record/replay gates that block CI unless final drafts have zero unsupported claims and both injection tests pass.\nEVIDENCE: ",
+ "output": {
+  "checks": [
+   {
+    "item": 0,
+    "supported": true,
+    "claim": "",
+    "reason": "The evidence states the eval suite with record/replay gates CI on zero unsupported claims in final drafts and on passing both injection test cases."
+   },
+   {
+    "item": 1,
+    "supported": true,
+    "claim": "",
+    "reason": "This restates the Linkme evidence about building and maintaining profiles for high-value enterprise accounts."
+   },
+   {
+    "item": 2,
+    "supported": true,
+    "claim": "",
+    "reason": "This restates the evidence that the candidate created product demos for outreach and live client demos."
+   },
+   {
+    "item": 3,
+    "supported": false,
+    "claim": "That is the part of this role I have already built end to end.",
+    "reason": "The evidence shows Job Fit Agent has a human approval step, but nothing says it matches the role's requirements, and 'Ships agent systems end to end' is a general summary, not a claim about this role."
+   },
+   {
+    "item": 4,
+    "supported": true,
+    "claim": "",
+    "reason": "Every claim about the eval gate, injection tests, Langfuse tracing, cost cap, 180+ tests, GitHub Actions, and the draft-only tycodes-pipeline outreach matches the evidence."
+   }
+  ]
+ }
+}

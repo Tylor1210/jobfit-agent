@@ -1,0 +1,114 @@
+{
+ "schema": "FitOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 11769,
+ "usage": {
+  "input_tokens": 4474,
+  "output_tokens": 2698,
+  "cache_read_tokens": 1047,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Role: Solutions Architect at Kobie\n<requirements>\n[r1] (required, years_experience) 3-5 years of experience in solutions architecture, business requirements ana",
+ "output": {
+  "assessments": [
+   {
+    "req_id": "r1",
+    "status": "met",
+    "evidence_ids": [
+     "sum.1",
+     "exp.fairman.2"
+    ],
+    "note": "About 4 years as systems architect across Fairman and TYcodes, matching the requested range."
+   },
+   {
+    "req_id": "r2",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.tycodes.7"
+    ],
+    "note": "Drafts tailored documents, but no evidence of BRDs, SCDs, or Epic/Feature briefs."
+   },
+   {
+    "req_id": "r3",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.fairman.2"
+    ],
+    "note": "Built validation pipelines for invoicing errors, but no evidence of COGS cost estimate validation."
+   },
+   {
+    "req_id": "r4",
+    "status": "partial",
+    "evidence_ids": [
+     "sum.1"
+    ],
+    "note": "Ships systems end to end, but no evidence of Agile, Scrum, or waterfall methodology."
+   },
+   {
+    "req_id": "r5",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.tycodes.1"
+    ],
+    "note": "Built an AI demo generator, but no evidence of RFP, RFI, or proposal materials."
+   },
+   {
+    "req_id": "r6",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.linkme.4"
+    ],
+    "note": "Managed enterprise account profiles, but no evidence of cross-workstream dependency coordination."
+   },
+   {
+    "req_id": "r7",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.fairman.2"
+    ],
+    "note": "Error-elimination pipelines are adjacent, but no evidence of scope drift or corrective action plans."
+   },
+   {
+    "req_id": "r8",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence of loyalty marketing programs or mechanics."
+   },
+   {
+    "req_id": "r9",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence of delivery in retail, financial services, or travel and hospitality."
+   },
+   {
+    "req_id": "r10",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.crm",
+     "exp.linkme.4"
+    ],
+    "note": "CRM and Linkme platform work are adjacent, but no MarTech campaign or CDP tools shown."
+   },
+   {
+    "req_id": "r11",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence addressing willingness to travel quarterly."
+   },
+   {
+    "req_id": "r12",
+    "status": "partial",
+    "evidence_ids": [
+     "contact.location"
+    ],
+    "note": "Based in South Florida, but no evidence of St. Petersburg presence or hybrid arrangement."
+   }
+  ],
+  "verdict_line": "The candidate shows strong architecture and agent-building evidence but lacks direct proof of BRD writing, cost validation, and Agile delivery.",
+  "top_gaps": [
+   "Validates delivery cost estimates (COGS) across workstreams",
+   "Applies Agile/Scrum, waterfall, and iterative delivery methodologies",
+   "Working knowledge of loyalty marketing programs and mechanics"
+  ]
+ }
+}

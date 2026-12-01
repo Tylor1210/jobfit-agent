@@ -1,0 +1,158 @@
+{
+ "schema": "ResumeOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 20080,
+ "usage": {
+  "input_tokens": 4006,
+  "output_tokens": 5532,
+  "cache_read_tokens": 1752,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Job: Solutions Architect at Smartsheet\n<requirements>\n- (required) 3 years relevant work experience or equivalent combination of relevant work experience and ed",
+ "output": {
+  "summary": "Systems architect with 4+ years building full-stack platforms and AI agent workflows. Built and shipped LangGraph agents with RAG on pgvector, FastAPI services, React and TypeScript dashboards, and Postgres, with eval gates and tracing in CI. Built a Google Sheets CRM for prospecting and outreach, and automated database validation that eliminated 98% of transactional and invoicing errors. Customer-facing onboarding work includes integration blueprints and live demo environments for high-value enterprise clients.",
+  "summary_evidence_ids": [
+   "sum.1",
+   "exp.tycodes.7",
+   "exp.tycodes.8",
+   "exp.tycodes.9",
+   "exp.tycodes.10",
+   "exp.fairman.2",
+   "exp.linkme.3"
+  ],
+  "skill_rows": [
+   {
+    "label": "AI Agent Systems",
+    "skill_ids": [
+     "skill.langgraph",
+     "skill.rag",
+     "skill.llm_evals",
+     "skill.prompt_engineering",
+     "skill.tool_calling",
+     "skill.claude_code",
+     "skill.langfuse",
+     "skill.anthropic_api",
+     "skill.openai_api"
+    ]
+   },
+   {
+    "label": "Full-Stack Development",
+    "skill_ids": [
+     "skill.python",
+     "skill.nodejs",
+     "skill.typescript",
+     "skill.react",
+     "skill.fastapi",
+     "skill.postgresql",
+     "skill.cloudflare",
+     "skill.docker"
+    ]
+   },
+   {
+    "label": "Data and CRM Integration",
+    "skill_ids": [
+     "skill.etl",
+     "skill.crm",
+     "skill.google_sheets_api",
+     "skill.spreadsheets",
+     "skill.pydantic",
+     "skill.github_actions"
+    ]
+   }
+  ],
+  "jobs": [
+   {
+    "job_id": "exp.tycodes",
+    "bullets": [
+     {
+      "text": "Built tycodes.dev on Cloudflare Workers with React, TypeScript, and a Hono Worker that runs Firecrawl and OpenAI for automated audits and pricing models.",
+      "source_ids": [
+       "exp.tycodes.5"
+      ]
+     },
+     {
+      "text": "Built Job Fit Agent, a LangGraph agent that ingests job postings from public APIs, scores each with RAG on pgvector, and drafts documents behind a human approval step.",
+      "source_ids": [
+       "exp.tycodes.7"
+      ]
+     },
+     {
+      "text": "Enforced evidence-cited outputs with a mostly deterministic verify loop and layered prompt injection defense, backed by an eval suite that gates CI on zero unsupported claims.",
+      "source_ids": [
+       "exp.tycodes.8"
+      ]
+     },
+     {
+      "text": "Shipped the agent with FastAPI, a React/TypeScript dashboard, Postgres, Langfuse tracing, Docker, and GitHub Actions CI with 180+ tests and an eval gate.",
+      "source_ids": [
+       "exp.tycodes.9"
+      ]
+     },
+     {
+      "text": "Built tycodes-pipeline, a staged Python (ICM) pipeline that finds local businesses via Google Places and scores AI visibility, with a Google Sheets CRM and draft-only outreach behind human approval.",
+      "source_ids": [
+       "exp.tycodes.10"
+      ]
+     },
+     {
+      "text": "Built tycodes.app, an AI demo generator that converts business URLs into 3D scroll demos in about 1 minute on Cloudflare Workers, Workflows, R2, and D1, with automated verification of pricing and claims.",
+      "source_ids": [
+       "exp.tycodes.1"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "exp.linkme",
+    "bullets": [
+     {
+      "text": "Architected and deployed linkme-intops, an operations CRM module in React and TypeScript on Cloudflare Workers that gives staff a dedicated interface for high-value subscription accounts.",
+      "source_ids": [
+       "exp.linkme.1"
+      ]
+     },
+     {
+      "text": "Engineered custom data ingestion modules and analytics pipelines for VIP workflows that reduced service delivery times by over 30%.",
+      "source_ids": [
+       "exp.linkme.2"
+      ]
+     },
+     {
+      "text": "Designed integration blueprints and live demo environments to reliably onboard high-value enterprise clients onto the core platform.",
+      "source_ids": [
+       "exp.linkme.3"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "exp.fairman",
+    "bullets": [
+     {
+      "text": "Led end-to-end modernization from legacy desktop systems to cloud-native web infrastructure, reducing manual data processing overhead by 68%.",
+      "source_ids": [
+       "exp.fairman.1"
+      ]
+     },
+     {
+      "text": "Built database-layer automated data validation pipelines that eliminated 98% of transactional and invoicing errors.",
+      "source_ids": [
+       "exp.fairman.2"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "exp.71lbs",
+    "bullets": [
+     {
+      "text": "Mentored and onboarded incoming representatives to attain 15%+ conversion rate benchmarks.",
+      "source_ids": [
+       "exp.71lbs.2"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
