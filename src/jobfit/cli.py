@@ -65,13 +65,22 @@ def main(argv: list[str] | None = None) -> None:
     add.add_argument("--company")
     add.add_argument("--title")
     add.add_argument("--location")
+    br = sub.add_parser("browse")
+    br.add_argument("url", help="company careers page")
+    br.add_argument("--goal", required=True, help='e.g. "find remote junior AI roles"')
+    br.add_argument("--company", help="default: taken from the URL")
+    br.add_argument("--max-steps", type=int, default=15, help="at most 15")
+    br.add_argument("--no-score", action="store_true", help="skip the LLM fit step")
     ev = sub.add_parser("eval")
     ev.add_argument("--mode", choices=["auto", "replay", "record"], default="auto")
     ev.add_argument("--only", action="append", help="run only these case ids (repeatable)")
     ev.add_argument("--no-tailor", action="store_true", help="skip tailor/hallucination checks")
     ev.add_argument("--save", action="store_true", help="also store the run in eval_runs")
     ev.add_argument(
-        "--suite", choices=["all", "fit", "mail"], default="all", help="default: both suites"
+        "--suite",
+        choices=["all", "fit", "mail", "browser"],
+        default="all",
+        help="default: every suite",
     )
     mail = sub.add_parser("mail").add_subparsers(dest="cmd", required=True)
     mauth = mail.add_parser("auth")
@@ -103,6 +112,9 @@ def main(argv: list[str] | None = None) -> None:
         return
     if args.group == "add":
         _add(args)
+        return
+    if args.group == "browse":
+        _browse(args)
         return
     if args.group == "rescore":
         _rescore(args)
@@ -169,6 +181,13 @@ def _eval(args: argparse.Namespace) -> None:
             pe, pq, ps = run_mail_eval(args.mode, PRIVATE / "cases.yaml", PRIVATE / "cache")
             write_report(pe, pq, ps, PRIVATE)
             print("private set:", "PASS" if ps.gate_passed else f"FAIL {ps.gate_failures}")
+    if args.suite in ("all", "browser") and not args.only:
+        from jobfit.evals.browser import run_browser_eval
+        from jobfit.evals.browser import write_report as write_browser
+
+        browser_results, ok = run_browser_eval(args.mode)
+        print(write_browser(browser_results, ok))
+        passed = passed and ok
     if not passed:
         sys.exit(1)
 
@@ -225,6 +244,51 @@ def _add(args: argparse.Namespace) -> None:
         f"added {job.id}: {job.company} | {job.title}\n{f.fit_score}/100 {f.verdict}: "
         f"{f.verdict_line}\ngaps: {'; '.join(f.top_gaps)}"
     )
+
+
+def _browse(args: argparse.Namespace) -> None:
+    import json
+    import logging
+
+    from jobfit.app import build_deps, build_ingest_store
+    from jobfit.ingest.config import SourceKeys, load_ingest_config, load_watchlist
+    from jobfit.ingest.pipeline import run_ingest, summary
+    from jobfit.ingest.sources.browser import BrowserSource
+    from jobfit.rag.embedder import get_embedder
+
+    logging.basicConfig(level=logging.WARNING)
+    deps = build_deps(render=False)
+    src = BrowserSource(
+        args.url, args.goal, deps.llm, company=args.company, max_steps=args.max_steps
+    )
+    # Same pipeline as the daily run: dedupe, prefilter, then score the top candidates.
+    rep = run_ingest(
+        deps,
+        build_ingest_store(deps),
+        load_ingest_config(),
+        load_watchlist(),
+        SourceKeys(),
+        get_embedder(),
+        score=not args.no_score,
+        sources=[src],
+    )
+    for line in src.log:
+        print(line)
+    for f in src.flags:
+        print("injection flag:", f)
+    if src.stop_reason:
+        print("stopped:", src.stop_reason)
+    print(json.dumps(summary(rep), indent=2))
+    for jid, sc, verdict in rep.scored:
+        job = deps.repo.get_job(jid)
+        print(f"  {sc:>3} {verdict:<9} {job.company if job else ''} | {job.title if job else jid}")
+    for n in rep.notes:
+        print("note:", n)
+    for st in rep.per_source.values():
+        for e in st.errors:
+            print("error:", e)
+    if rep.status == "failed":
+        sys.exit(1)
 
 
 def _ingest(args: argparse.Namespace) -> None:

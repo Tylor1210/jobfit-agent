@@ -1,0 +1,20 @@
+{
+ "schema": "BrowserAction",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 910,
+ "usage": {
+  "input_tokens": 517,
+  "output_tokens": 80,
+  "cache_read_tokens": 1047,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Goal: find remote junior AI roles\nStep 4 of 15.\nCurrent page: https://careers.northwind.test/jobs/ai-support-engineer.html\nSteps so far:\n1. open_url(https://car",
+ "output": {
+  "tool": "save_posting",
+  "url": null,
+  "link_id": null,
+  "title": "Junior AI Support Engineer",
+  "location": "Remote (US)",
+  "reason": "Current page is a single full job description for a remote junior AI role, matching the goal."
+ }
+}

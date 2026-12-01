@@ -24,6 +24,7 @@ node_tiers:
   verify_claims: check
   classify_mail: fast
   parse_quick_add: fast
+  browse_step: fast
 
 providers:
   anthropic:

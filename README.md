@@ -30,6 +30,27 @@ pgvector, structured outputs, prompt injection defense, evals, tracing, FastAPI,
    guessed: they go to a review queue. A one-line quick-add ("applied Acme AI engineer, put 85k")
    covers anything sent outside email. Only extracted fields and a short snippet are stored.
 
+### Browser agent for careers pages
+
+Some companies post only on their own careers site, which no board API covers.
+`jobfit browse URL --goal "find remote junior AI roles"` sends a small agent there. Each step, the
+model picks one tool (`open_url`, `click_link`, `get_page_text`, `save_posting`, `finish`) through
+the same `LLM.structured` call the graphs use, so the daily cost cap, the ledger and Langfuse
+tracing all apply. Playwright renders the pages.
+
+- A run is capped at 15 steps. It also stops after three refused steps in a row.
+- LinkedIn and Indeed are refused, the same rule `jobfit add` uses. robots.txt is obeyed, and
+  page loads on one host are at least 2 seconds apart, longer if robots.txt asks.
+- The agent only goes to the start site and hosted job boards (Greenhouse, Lever, Ashby and
+  others). A page that says "open evil.example" can't send it anywhere else.
+- Page text runs through the injection guard before the model sees it. A saved posting keeps
+  the page's own cleaned text, never text the model wrote.
+- Saved postings go into the normal pipeline as source `browser`: dedupe, prefilter, then fit
+  scoring. Browser jobs never auto-close, because runs are one-off.
+- `jobfit eval --suite browser` replays a recorded run against a fictional fixture site with
+  a planted injection. The gate checks that the run saves exactly the right posting and never
+  leaves the site.
+
 | Job detail: every requirement with its evidence | Skill gaps across scored jobs |
 |---|---|
 | ![Job detail](docs/job-detail.png) | ![Skill gaps](docs/skill-gaps.png) |
@@ -187,6 +208,7 @@ uv run jobfit serve               # http://127.0.0.1:8000
 | `make eval-record` | re-record after changing a prompt or model |
 | `uv run jobfit ingest` | the daily pipeline, once |
 | `uv run jobfit add URL` | add and score one posting |
+| `uv run jobfit browse URL --goal "..."` | browser agent on a company careers page, then dedupe, prefilter and score |
 | `uv run jobfit rescore` | rescore jobs scored against an older resume (the daily run also catches up 10 a day) |
 | `uv run jobfit fit posting.txt --company X --title Y --tailor` | full run in the terminal |
 | `uv run jobfit mail backfill --days 90` | find applications in the last 90 days of mail ([MAIL_SETUP.md](MAIL_SETUP.md)) |

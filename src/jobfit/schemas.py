@@ -177,3 +177,22 @@ class Issue(BaseModel):
 class Drafts(BaseModel):
     resume: ResumeOut
     cover_letter: CoverLetterOut
+
+
+# ---- LLM outputs: careers-page browser agent ---------------------------------------------------
+
+
+class BrowserAction(BaseModel):
+    """One tool call from the browser agent. Flat (not a union) so every provider's structured
+    output mode accepts it; the loop ignores fields the chosen tool doesn't use."""
+
+    tool: Literal["open_url", "get_page_text", "click_link", "save_posting", "finish"]
+    url: str | None = Field(default=None, description="open_url only: an absolute URL.")
+    link_id: int | None = Field(default=None, description="click_link only: a [n] link number.")
+    title: str | None = Field(
+        default=None, description="save_posting only: the job title as the page states it."
+    )
+    location: str | None = Field(
+        default=None, description="save_posting only: the location as the page states it."
+    )
+    reason: str = Field(description="One short sentence: why this step serves the goal.")
