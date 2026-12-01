@@ -31,6 +31,7 @@ skills:
     items:
       - {id: skill.langgraph, name: LangGraph, aliases: [LangGraph orchestration, agent graphs, state machines]}
       - {id: skill.rag, name: RAG (pgvector), aliases: [RAG, retrieval-augmented generation, pgvector, vector search, embeddings]}
+      - {id: skill.hybrid_search, name: hybrid search and reranking, aliases: [hybrid search, Reciprocal Rank Fusion, RRF, reranking, cross-encoder reranking, FlashRank, full-text search]}
       - {id: skill.llm_evals, name: LLM evals, aliases: [evals, LLM evaluation, evaluation frameworks]}
       - {id: skill.structured_outputs, name: structured outputs, aliases: [JSON schema outputs]}
       - {id: skill.prompt_injection_defense, name: prompt injection defense, aliases: [prompt injection, LLM security]}
@@ -55,6 +56,7 @@ skills:
       - {id: skill.html5, name: HTML5, aliases: [HTML]}
       - {id: skill.css3, name: CSS3, aliases: [CSS]}
       - {id: skill.react, name: React, aliases: [React.js, ReactJS]}
+      - {id: skill.nextjs, name: Next.js, aliases: [Next, NextJS, App Router]}
       - {id: skill.threejs, name: three.js, aliases: [threejs, WebGL]}
       - {id: skill.vite, name: Vite}
       - {id: skill.git, name: Git/GitHub, aliases: [Git, GitHub]}
@@ -88,7 +90,8 @@ skills:
   - category: Also used (from experience)
     render: false
     items:
-      - {id: skill.tailwind, name: Tailwind CSS, aliases: [Tailwind], evidence: [exp.tycodes.5]}
+      - {id: skill.tailwind, name: Tailwind CSS, aliases: [Tailwind], evidence: [exp.tycodes.5, exp.tycodes.11]}
+      - {id: skill.sse, name: Server-Sent Events streaming, aliases: [SSE, Server-Sent Events, streaming responses], evidence: [exp.tycodes.13]}
       - {id: skill.hono, name: Hono, evidence: [exp.tycodes.5]}
       - {id: skill.firecrawl, name: Firecrawl, evidence: [exp.tycodes.5]}
       - {id: skill.nlp_sentiment, name: NLP sentiment analysis, aliases: [NLP, sentiment analysis], evidence: [exp.tycodes.4]}
@@ -132,6 +135,28 @@ experience:
           AI visibility into report cards, with a Google Sheets CRM and draft-only outreach behind
           human approval.
         skills: [skill.python, skill.icm, skill.google_places_api, skill.google_sheets_api, skill.crm, skill.human_in_the_loop]
+      # SpecCopilot added 2026-12-01, checked against the private repo (hybrid-rag-copilot).
+      # CONSTRAINT: keyword search is Postgres ts_rank_cd, not BM25; not deployed yet (deploy stubs
+      # only); its eval harness is a placeholder. Don't claim BM25, "deployed", or evals for it.
+      - id: exp.tycodes.11
+        text: >-
+          Built SpecCopilot, a full-stack RAG workbench (FastAPI, PostgreSQL with pgvector,
+          Next.js, TypeScript, Tailwind, Docker) that answers questions about technical specs
+          (Markdown, PDF, plain text) with inline citations that highlight the exact source span
+          by character offset.
+        skills: [skill.rag, skill.fastapi, skill.postgresql, skill.nextjs, skill.typescript, skill.tailwind, skill.docker, skill.python]
+      - id: exp.tycodes.12
+        text: >-
+          Built SpecCopilot's hybrid retrieval: Postgres full-text search and pgvector semantic
+          search fused with Reciprocal Rank Fusion, then reranked locally with a FlashRank
+          cross-encoder.
+        skills: [skill.hybrid_search, skill.rag, skill.sql]
+      - id: exp.tycodes.13
+        text: >-
+          Made SpecCopilot refuse to answer when no retrieved passage clears a confidence
+          threshold, and stream grounded answers over Server-Sent Events through an
+          OpenAI-compatible model client that runs on Gemini.
+        skills: [skill.sse, skill.gemini_api, skill.openai_api, skill.fastapi]
       - id: exp.tycodes.1
         text: >-
           Built tycodes.app, an AI demo generator converting business URLs into shoppable 3D
@@ -212,6 +237,8 @@ projects:
   - {id: proj.jobfit_agent, name: Job Fit Agent, url: github.com/Tylor1210/jobfit-agent, evidence: [exp.tycodes.7, exp.tycodes.8, exp.tycodes.9]}
   - {id: proj.tycodes_pipeline, name: tycodes-pipeline, evidence: [exp.tycodes.10]}
   - {id: proj.demo_generator, name: tycodes.app (AI demo generator), url: github.com/Tylor1210/DEMO-Generator, evidence: [exp.tycodes.1]}
+  # Private repo: no url, so résumés never print a link a reviewer can't open.
+  - {id: proj.speccopilot, name: SpecCopilot (hybrid-search RAG workbench), evidence: [exp.tycodes.11, exp.tycodes.12, exp.tycodes.13]}
   - {id: proj.tradecrumb, name: Tradecrumb, evidence: [exp.tycodes.4]}
   - {id: proj.tycodes_dev, name: tycodes.dev, url: tycodes.dev, evidence: [exp.tycodes.5]}
 
