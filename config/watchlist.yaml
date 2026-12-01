@@ -10,6 +10,11 @@ greenhouse:
   - {token: canopyconnect, name: Canopy Connect}
   - {token: sayari, name: Sayari}
   - {token: tebra, name: Tebra}
+  # Added 2026-12-01: remote-US AI/FDE/solutions roles found on their public boards.
+  - {token: samsara, name: Samsara}
+  - {token: gleanwork, name: Glean}
+  - {token: databricks, name: Databricks}
+  - {token: cloudflare, name: Cloudflare}
 
 lever:
   - {token: supermove, name: Supermove}
@@ -18,3 +23,5 @@ lever:
 
 ashby:
   - {token: lio, name: Lio}
+  - {token: cohere, name: Cohere}
+  - {token: ramp, name: Ramp}
