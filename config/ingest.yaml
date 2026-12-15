@@ -13,16 +13,16 @@ sources:
   remoteok: {enabled: true}
   usajobs:
     enabled: true                # skipped automatically until USAJOBS_API_KEY + USAJOBS_EMAIL are set
-    keywords: [artificial intelligence, information technology specialist, solutions architect, systems integration]
+    keywords: [artificial intelligence, information technology specialist, solutions architect, systems integration, Software Engineer, Software Developer, Full Stack Engineer, Full-Stack Engineer, Fullstack Engineer, Full Stack Developer, Full-Stack Developer, Backend Engineer, Back-End Engineer, Frontend Engineer, Front-End Engineer, Web Developer, Python Developer, AI Engineer, AI/ML Engineer, AI Software, LLM Engineer, Agent Engineer]
     results_per_keyword: 100
   adzuna:
     enabled: true                # skipped automatically until ADZUNA_APP_ID + ADZUNA_APP_KEY are set
     country: us
     queries:
-      - {what: forward deployed engineer, where: ""}
-      - {what: solutions engineer, where: Florida}
-      - {what: implementation specialist, where: Florida}
+      - {what: software engineer, where: Florida}
       - {what: AI engineer, where: Florida}
+      - {what: remote software engineer, where: ""}
+      - {what: remote AI engineer, where: ""}
     results_per_query: 50
 
 # How a job counts as closed:
@@ -36,6 +36,7 @@ prefilter:
     # Software engineering
     - software engineer
     - software developer
+    - software development engineer
     - full stack engineer
     - full-stack engineer
     - fullstack engineer
@@ -43,18 +44,28 @@ prefilter:
     - full-stack developer
     - backend engineer
     - back-end engineer
+    - back end engineer
+    - backend developer
+    - back-end developer
+    - back end developer
     - frontend engineer
     - front-end engineer
+    - front end engineer
+    - frontend developer
+    - front-end developer
+    - front end developer
     - web developer
     - python developer
     # AI engineering
     - ai engineer
     - ai/ml engineer
+    - ai / ml engineer
     - ai software
     - llm engineer
     - agent engineer
   # Any of these in the title drops the job (too senior, or not a job).
-  title_exclude: [intern, internship, manager, director, vice president, " vp", head of, principal, staff]
+  # "engineering management", not "management": "Software Engineer, Spend Management" is a real role.
+  title_exclude: [intern, internship, manager, engineering management, director, vice president, " vp", head of, principal, staff]
   # Remote roles must be open to the US. On-site/hybrid roles must be in one of these places:
   # Broward, Miami-Dade and Palm Beach counties.
   # GOTCHA: plain substring match on title + location. Names that also exist elsewhere
@@ -97,14 +108,17 @@ prefilter:
     - homestead, fl
     - medley, fl
     # Palm Beach
-    - palm beach
+    - west palm beach
+    - palm beach gardens
+    - palm beach county
+    - palm beach, fl
     - boca raton
     - delray beach
     - boynton beach
     - lake worth, fl
     - lake worth beach
     - palm springs, fl
-    - riviera beach
+    - riviera beach, fl
     - wellington, fl
     - greenacres, fl
     - jupiter, fl
