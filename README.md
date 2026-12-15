@@ -167,12 +167,13 @@ one repair attempt, rate-limit backoff), and a scripted fake for tests. Each nod
 ## Run it
 
 ```bash
-cp .env.example .env              # add ANTHROPIC_API_KEY (or GROQ_API_KEY for free) and Langfuse keys
+touch .env                        # add ANTHROPIC_API_KEY (or GROQ_API_KEY for free) and Langfuse keys
 docker compose up --build         # app + Postgres/pgvector at http://localhost:8000
 docker compose run --rm app ingest   # pull and score today's jobs
 ```
 
-Without Docker (Python 3.12, [uv](https://docs.astral.sh/uv/), Node 22):
+Without Docker (Python 3.12, [uv](https://docs.astral.sh/uv/), Node 22), also set
+`DATABASE_URL=postgresql://postgres:jobfit@localhost:54329/jobfit` in `.env`:
 
 ```bash
 make install && make db-up && make migrate && make index

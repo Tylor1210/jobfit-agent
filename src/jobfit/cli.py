@@ -25,7 +25,7 @@ from jobfit.rag.store import PgVectorStore
 def _dsn() -> str:
     dsn = get_settings().database_url
     if not dsn:
-        sys.exit("DATABASE_URL is not set. Copy .env.example to .env and fill it in.")
+        sys.exit("DATABASE_URL is not set. Add it to .env (see the README setup section).")
     return dsn
 
 
