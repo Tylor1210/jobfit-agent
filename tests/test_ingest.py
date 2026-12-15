@@ -15,7 +15,7 @@ from jobfit.ingest.config import Board, Prefilter, load_ingest_config
 from jobfit.ingest.manual import ManualAddError, from_text, from_url
 from jobfit.ingest.prefilter import ProfileMatcher, evaluate, location_ok, title_ok
 from jobfit.ingest.sources.base import Batch
-from jobfit.ingest.sources.boards import Ashby, Greenhouse, Lever
+from jobfit.ingest.sources.boards import Ashby, Greenhouse, Lever, ashby_job
 from jobfit.ingest.sources.feeds import Adzuna, RemoteOK, Remotive, USAJobs
 from jobfit.llm.cost import UsageRecord
 from jobfit.llm.fake import FakeProvider
@@ -53,6 +53,22 @@ def test_board_adapters_normalize() -> None:
     assert "Requirements\n- 3+ years" in lj.description and lj.posted_at is not None
     assert [x.id for x in ab.jobs] == ["ashby:u-1"]  # unlisted job skipped
     assert ab.jobs[0].pay == "$100K to $130K" and "United States" in (ab.jobs[0].location or "")
+
+
+@pytest.mark.parametrize(
+    ("place", "is_remote", "loc", "ok"),
+    [
+        ("Hybrid", True, "New York, NY (HQ)", False),  # was a bug: hybrid jobs passed as remote
+        ("Hybrid", True, "New York, NY / Remote (US)", True),
+        ("Remote", True, "United States", True),
+        ("OnSite", False, "Austin, TX", False),
+        (None, True, "United States", True),
+    ],
+)
+def test_ashby_hybrid_is_not_remote(place: str | None, is_remote: bool, loc: str, ok: bool) -> None:
+    raw = {"id": "1", "title": "AI Engineer", "location": loc, "descriptionPlain": "d"}
+    job = ashby_job({**raw, "workplaceType": place, "isRemote": is_remote}, Board(token="acme"))
+    assert job.remote is ok
 
 
 def test_feed_adapters_normalize() -> None:
@@ -146,7 +162,21 @@ def test_search_sources_close_by_deadline_or_staleness() -> None:
 
 # ---- prefilter --------------------------------------------------------------------------------
 
-PF = load_ingest_config().prefilter
+# WHY: fixed titles, not config/ingest.yaml. Tylor edits that list as the search changes, and that
+# must not break tests of the filter logic.
+PF = load_ingest_config().prefilter.model_copy(
+    update={
+        "title_include": [
+            "forward deployed",
+            "solutions architect",
+            "implementation",
+            "ai engineer",
+            "software engineer",
+            "configuration",
+        ],
+        "title_exclude": ["intern", "director", "principal", "staff"],
+    }
+)
 
 
 @pytest.mark.parametrize(
@@ -262,7 +292,7 @@ def _pipeline(
     _script_fit(fake)
     base = load_ingest_config()
     # HashEmbedder similarities are not on bge's scale, so disable the floor here.
-    pf = base.prefilter.model_copy(update={"min_similarity": 0.0})
+    pf = PF.model_copy(update={"min_similarity": 0.0})
     cfg = base.model_copy(update={"score_top_n": top, "prefilter": pf})
     rep = run_ingest(
         deps, store, cfg, Watchlist(), SourceKeys(), HashEmbedder(), sources=[FakeSource(jobs)]

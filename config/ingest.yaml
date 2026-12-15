@@ -33,19 +33,81 @@ stale_days: 7
 prefilter:
   # Case-insensitive substrings of the job title. At least one must match.
   title_include:
-    - forward deployed
-    - solutions engineer
-    - solution engineer
-    - solutions architect
-    - solution architect
-    - implementation
+    # Software engineering
+    - software engineer
+    - software developer
+    - full stack engineer
+    - full-stack engineer
+    - fullstack engineer
+    - full stack developer
+    - full-stack developer
+    - backend engineer
+    - back-end engineer
+    - frontend engineer
+    - front-end engineer
+    - web developer
+    - python developer
+    # AI engineering
     - ai engineer
-    - integration
-    - configuration
+    - ai/ml engineer
+    - ai software
+    - llm engineer
+    - agent engineer
   # Any of these in the title drops the job (too senior, or not a job).
-  title_exclude: [intern, internship, director, vice president, " vp", head of, principal, staff]
-  # Remote roles must be open to the US. On-site/hybrid roles must be in one of these places.
-  local_places: [miami, fort lauderdale, ft. lauderdale, boca raton, weston, south florida]
+  title_exclude: [intern, internship, manager, director, vice president, " vp", head of, principal, staff]
+  # Remote roles must be open to the US. On-site/hybrid roles must be in one of these places:
+  # Broward, Miami-Dade and Palm Beach counties.
+  # GOTCHA: plain substring match on title + location. Names that also exist elsewhere
+  # (Hollywood CA, Margate UK, Weston MA) need the ", fl" suffix, which also matches ", Florida".
+  local_places:
+    - south florida
+    # Broward
+    - broward
+    - fort lauderdale
+    - ft. lauderdale
+    - ft lauderdale
+    - pompano beach
+    - deerfield beach
+    - coral springs
+    - pembroke pines
+    - hallandale
+    - lauderhill
+    - tamarac
+    - coconut creek
+    - cooper city
+    - dania beach
+    - oakland park, fl
+    - hollywood, fl
+    - miramar, fl
+    - plantation, fl
+    - sunrise, fl
+    - weston, fl
+    - davie, fl
+    - margate, fl
+    - parkland, fl
+    # Miami-Dade ("miami" also covers Miami Beach, Miami Lakes, Miami Gardens, North Miami)
+    - miami
+    - hialeah
+    - coral gables
+    - doral
+    - aventura
+    - key biscayne
+    - sunny isles
+    - cutler bay
+    - homestead, fl
+    - medley, fl
+    # Palm Beach
+    - palm beach
+    - boca raton
+    - delray beach
+    - boynton beach
+    - lake worth, fl
+    - lake worth beach
+    - palm springs, fl
+    - riviera beach
+    - wellington, fl
+    - greenacres, fl
+    - jupiter, fl
   # Remote location text that means "not open to US candidates".
   remote_reject: [canada only, europe, emea, uk only, latam, apac, india, philippines, germany, poland, brazil]
   # Cosine similarity floor between the posting and the profile (bge-small, 0..1).
