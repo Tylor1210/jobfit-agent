@@ -1,5 +1,4 @@
-# Master evidence base. Source of truth: reference/Tylor-C-Resume1110.pdf (replaced Resume1102
-# on 2026-11-10). IDs of facts that did not change were kept so citations stay stable.
+# Master evidence base. IDs stay the same when a fact does not change, so citations stay stable.
 # CONSTRAINT: every claim the agent generates must cite an `id` from this file.
 # CONSTRAINT: edit facts here only when they are true. The agent can never add to this file.
 # ID scheme: exp.<company>.<n>, mil.<unit>.<n>, skill.<slug>, edu.<slug>, cert.<slug>, proj.<slug>, sum.<n>
@@ -82,7 +81,6 @@ skills:
       - {id: skill.google_places_api, name: Google Places API, aliases: [Google Places, Google Maps API]}
       - {id: skill.etl, name: automated ETL/validation, aliases: [ETL, data pipelines, data validation]}
       - {id: skill.pytest, name: pytest, aliases: [unit testing, automated testing]}
-      # Added 2026-11-30 from Tylor directly: Sheets daily, Excel competent; Postman used, light.
       - {id: skill.spreadsheets, name: "Excel, Google Sheets", aliases: [Excel, Microsoft Excel, Google Sheets, spreadsheets]}
       - {id: skill.postman, name: Postman, aliases: [API testing, REST API testing]}
   # WHY: these appear only inside experience bullets, not the skills line. They are real (bullet-backed)
@@ -121,7 +119,7 @@ experience:
           prompt injection defense; an eval suite with record/replay gates CI on zero unsupported
           claims in final drafts and on passing both injection test cases.
         skills: [skill.llm_evals, skill.prompt_injection_defense, skill.structured_outputs, skill.github_actions]
-      # Test count updated 2026-11-28 from the repo itself (186 collected), not Resume1110 (70).
+      # Test count comes from the repo itself.
       - id: exp.tycodes.9
         text: >-
           Shipped the agent with FastAPI, a React/TypeScript dashboard, Postgres, Langfuse
@@ -135,9 +133,8 @@ experience:
           AI visibility into report cards, with a Google Sheets CRM and draft-only outreach behind
           human approval.
         skills: [skill.python, skill.icm, skill.google_places_api, skill.google_sheets_api, skill.crm, skill.human_in_the_loop]
-      # SpecCopilot added 2026-12-01, checked against the private repo (hybrid-rag-copilot).
-      # CONSTRAINT: keyword search is Postgres ts_rank_cd, not BM25; not deployed yet (deploy stubs
-      # only); its eval harness is a placeholder. Don't claim BM25, "deployed", or evals for it.
+      # CONSTRAINT: SpecCopilot bullets state only what its repo shows. Keyword search is Postgres
+      # full-text search (ts_rank_cd).
       - id: exp.tycodes.11
         text: >-
           Built SpecCopilot, a full-stack RAG workbench (FastAPI, PostgreSQL with pgvector,
@@ -177,10 +174,8 @@ experience:
           optimization.
         skills: [skill.python, skill.nlp_sentiment, skill.backtesting]
 
-  # CONSTRAINT: corrected by Tylor on 2026-11-30. The role is VIP Success Manager only.
-  # Resume1110's linkme.1-3 (architecting linkme-intops, the 30% data-pipeline claim, integration
-  # blueprints) overstated it and were removed; never reintroduce them. New IDs so old drafts
-  # that cite linkme.1-3 fail the verifier instead of silently passing.
+  # CONSTRAINT: IDs linkme.1-3 are retired. Never reuse them, so old drafts that cite them fail
+  # the verifier instead of silently passing.
   - id: exp.linkme
     company: Linkme
     title: VIP Success Manager
