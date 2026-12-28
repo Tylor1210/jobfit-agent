@@ -79,7 +79,6 @@ skills:
       - {id: skill.zod, name: zod schema validation, aliases: [zod, schema validation]}
       - {id: skill.google_sheets_api, name: Google Sheets API (serverless backend patterns), aliases: [Google Sheets API, Google Workspace APIs]}
       - {id: skill.google_places_api, name: Google Places API, aliases: [Google Places, Google Maps API]}
-      - {id: skill.etl, name: automated ETL/validation, aliases: [ETL, data pipelines, data validation]}
       - {id: skill.pytest, name: pytest, aliases: [unit testing, automated testing]}
       - {id: skill.spreadsheets, name: "Excel, Google Sheets", aliases: [Excel, Microsoft Excel, Google Sheets, spreadsheets]}
       - {id: skill.postman, name: Postman, aliases: [API testing, REST API testing]}
@@ -89,6 +88,7 @@ skills:
     render: false
     items:
       - {id: skill.tailwind, name: Tailwind CSS, aliases: [Tailwind], evidence: [exp.tycodes.5, exp.tycodes.11]}
+      - {id: skill.handlebars, name: Handlebars.js, aliases: [Handlebars], evidence: [exp.fairman.3]}
       - {id: skill.sse, name: Server-Sent Events streaming, aliases: [SSE, Server-Sent Events, streaming responses], evidence: [exp.tycodes.13]}
       - {id: skill.hono, name: Hono, evidence: [exp.tycodes.5]}
       - {id: skill.firecrawl, name: Firecrawl, evidence: [exp.tycodes.5]}
@@ -209,22 +209,18 @@ experience:
           benchmarks.
         skills: [skill.mentoring]
 
+  # CONSTRAINT: IDs fairman.1-2 are retired. Never reuse them.
   - id: exp.fairman
     company: Fairman & Associates
-    title: Lead Systems Architect (Contract)
+    title: Software Engineer (Contract)
     start: 2024-10
     end: 2025-02
     bullets:
-      - id: exp.fairman.1
+      - id: exp.fairman.3
         text: >-
-          Led end-to-end modernization from legacy desktop systems to cloud-native web
-          infrastructure, reducing manual data processing overhead by 68%.
-        skills: []
-      - id: exp.fairman.2
-        text: >-
-          Constructed database-layer automated data validation pipelines that eliminated 98% of
-          transactional and invoicing errors.
-        skills: [skill.etl, skill.sql]
+          Built and updated web pages and templates in JavaScript and Handlebars.js for the
+          firm's web tools.
+        skills: [skill.javascript, skill.handlebars]
 
 # WHY: projects point at the bullets that describe them instead of duplicating text, so there is
 # one fact per claim.

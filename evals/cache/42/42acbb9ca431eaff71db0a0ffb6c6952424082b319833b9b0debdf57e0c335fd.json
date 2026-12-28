@@ -1,0 +1,46 @@
+{
+ "schema": "ClaimCheckOut",
+ "model": "claude-sonnet-5-5",
+ "latency_ms": 4285,
+ "usage": {
+  "input_tokens": 5020,
+  "output_tokens": 430,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 808
+ },
+ "prompt_head": "[0] CLAIM: Built a LangGraph agent with a human approval step: it ingests job postings daily, scores them with RAG on pgvector, and drafts tailored documents.\nE",
+ "output": {
+  "checks": [
+   {
+    "item": 0,
+    "supported": true,
+    "claim": "",
+    "reason": "The evidence states Job Fit Agent is a LangGraph agent that ingests postings daily, scores with RAG on pgvector, and drafts documents behind a human approval step."
+   },
+   {
+    "item": 1,
+    "supported": true,
+    "claim": "",
+    "reason": "The evidence describes an eval suite with record/replay gating CI on zero unsupported claims, plus a mostly deterministic verify loop and layered prompt injection defense."
+   },
+   {
+    "item": 2,
+    "supported": true,
+    "claim": "",
+    "reason": "The claim restates the Linkme evidence about building and maintaining profiles for high-value enterprise accounts."
+   },
+   {
+    "item": 3,
+    "supported": true,
+    "claim": "",
+    "reason": "All statements match the evidence: LangGraph agent, daily ingestion from public APIs, human approval, and eval gating CI on unsupported claims; 'runs without anyone starting it' is a reasonable inference from daily ingestion."
+   },
+   {
+    "item": 4,
+    "supported": true,
+    "claim": "",
+    "reason": "Stack, tests, verify loop, tycodes.app 6-stage pipeline on Cloudflare Workers, and client onboarding and sales experience are all in the evidence; explaining to non-engineers is a mild framing of that customer-facing experience."
+   }
+  ]
+ }
+}

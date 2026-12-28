@@ -1,10 +1,10 @@
 {
  "schema": "MailClassOut",
  "model": "claude-haiku-5-5",
- "latency_ms": 637,
+ "latency_ms": 1139,
  "usage": {
   "input_tokens": 116,
-  "output_tokens": 75,
+  "output_tokens": 76,
   "cache_read_tokens": 1268,
   "cache_write_tokens": 0
  },
@@ -13,7 +13,7 @@
   "kind": "offer",
   "company": "Quillon Health",
   "role": "Solutions Engineer",
-  "next_step": "Review attached offer letter and reply with your decision.",
+  "next_step": "Review the attached offer letter and reply with your decision.",
   "deadline": "2026-10-30",
   "confidence": 0.97
  }

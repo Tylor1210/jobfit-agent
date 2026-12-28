@@ -1,7 +1,7 @@
 {
  "schema": "MailClassOut",
  "model": "claude-haiku-5-5",
- "latency_ms": 595,
+ "latency_ms": 822,
  "usage": {
   "input_tokens": 102,
   "output_tokens": 59,
@@ -15,6 +15,6 @@
   "role": "QA Automation Engineer",
   "next_step": null,
   "deadline": null,
-  "confidence": 0.95
+  "confidence": 0.97
  }
 }

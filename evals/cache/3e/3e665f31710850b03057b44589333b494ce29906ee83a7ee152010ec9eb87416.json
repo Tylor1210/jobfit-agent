@@ -1,0 +1,58 @@
+{
+ "schema": "EmphasisOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 2940,
+ "usage": {
+  "input_tokens": 3700,
+  "output_tokens": 586,
+  "cache_read_tokens": 660,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Job: Solutions Architect at Smartsheet\n<requirements>\n- (required) 3 years relevant work experience or equivalent combination of relevant experience and educati",
+ "output": {
+  "angle": "Position Tylor as a hands-on AI systems architect who has shipped LangGraph agents, RAG retrieval, and CRM-connected pipelines end to end, with customer-facing sales and onboarding experience to bridge to enterprise users.",
+  "skill_ids": [
+   "skill.python",
+   "skill.nodejs",
+   "skill.fastapi",
+   "skill.claude_code",
+   "skill.llm_evals",
+   "skill.prompt_engineering",
+   "skill.tool_calling",
+   "skill.langgraph",
+   "skill.rag",
+   "skill.hybrid_search",
+   "skill.crm",
+   "skill.spreadsheets",
+   "skill.postgresql",
+   "skill.docker",
+   "skill.github_actions",
+   "skill.anthropic_api",
+   "skill.openai_api",
+   "skill.typescript",
+   "skill.react",
+   "skill.cost_controls"
+  ],
+  "bullet_ids": [
+   "exp.tycodes.7",
+   "exp.tycodes.8",
+   "exp.tycodes.9",
+   "exp.tycodes.10",
+   "exp.tycodes.12",
+   "exp.tycodes.13",
+   "exp.tycodes.11",
+   "exp.tycodes.5",
+   "exp.tycodes.4",
+   "exp.linkme.4",
+   "exp.linkme.5",
+   "exp.71lbs.1",
+   "exp.71lbs.2",
+   "exp.fairman.3"
+  ],
+  "posting_hooks": [
+   "Integrating AI/LLM technologies into applications via APIs, backed by LLM evals and prompt engineering in production (Job Fit Agent eval gate and tool-calling agents)",
+   "Designing scalable, performance-driven solutions with hybrid retrieval (full-text plus pgvector fused with Reciprocal Rank Fusion and reranking) for large document sets",
+   "Connecting SaaS applications to business systems such as CRM and reporting, shown by the Google Sheets CRM pipeline with human-approved outreach"
+  ]
+ }
+}

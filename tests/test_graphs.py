@@ -249,13 +249,13 @@ def test_revise_with_note_redrafts(deps: Deps, fake: FakeProvider, job: JobPosti
     res = resume_tailor(
         job.id,
         res["thread_id"],
-        {"action": "revise", "note": "Lead with the Fairman migration."},
+        {"action": "revise", "note": "Lead with the agent work."},
         deps,
         saver,
     )
     assert res["status"] == "awaiting_review"
     prompts = [u for s, _, u in fake.calls if s in ("ResumeOut", "CoverLetterOut")]
-    assert sum("Lead with the Fairman migration." in u for u in prompts) == 2
+    assert sum("Lead with the agent work." in u for u in prompts) == 2
 
 
 def test_node_crash_becomes_job_error(deps: Deps, fake: FakeProvider, job: JobPosting) -> None:

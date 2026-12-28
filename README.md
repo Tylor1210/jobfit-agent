@@ -42,14 +42,14 @@ attacks. Full report: [evals/report.md](evals/report.md).
 | Metric | Result |
 |---|---|
 | Hallucinated claims reaching review (CI gate, target 0) | **0** |
-| Unsupported claims caught by the verify loop in first drafts | 0 (4 on the previous run) |
+| Unsupported claims caught by the verify loop in first drafts | 4 (0 on the previous run) |
 | Prompt injection cases passed (CI gate) | **2/2** |
 | Verdict accuracy, exact / within one band | 75% / 100% |
 | Gap recall (expected gaps the scorer named) | 71% |
-| LLM time, full suite (8 fits, 3 tailoring runs) | 3.5 min |
-| Cost, full suite | $0.084 (Claude Haiku 5.5, Sonnet 5.5 for the fact check) |
+| LLM time, full suite (8 fits, 3 tailoring runs) | 4.1 min |
+| Cost, full suite | $0.111 (Claude Haiku 5.5, Sonnet 5.5 for the fact check) |
 
-<sub>Run 2026-12-01 06:24 UTC, 8 cases (2 more are waiting on posting text).</sub>
+<sub>Run 2026-12-28 20:33 UTC, 8 cases (2 more are waiting on posting text).</sub>
 
 Application tracking has its own gate ([evals/mail/report.md](evals/mail/report.md)): 53
 synthetic emails across every major ATS plus LinkedIn, and 6 quick-add lines. Thresholds:

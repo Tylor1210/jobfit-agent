@@ -1,7 +1,7 @@
 {
  "schema": "MailClassOut",
  "model": "claude-haiku-5-5",
- "latency_ms": 704,
+ "latency_ms": 918,
  "usage": {
   "input_tokens": 124,
   "output_tokens": 73,
@@ -13,7 +13,7 @@
   "kind": "application_received",
   "company": "Atlas Lane Insurance",
   "role": "Automation Developer",
-  "next_step": "Check application status on the candidate home page if desired.",
+  "next_step": "Check application status on the candidate home page if needed.",
   "deadline": null,
   "confidence": 0.97
  }

@@ -1,10 +1,10 @@
 {
  "schema": "RequirementsOut",
  "model": "claude-haiku-5-5",
- "latency_ms": 3186,
+ "latency_ms": 3645,
  "usage": {
   "input_tokens": 3443,
-  "output_tokens": 890,
+  "output_tokens": 857,
   "cache_read_tokens": 853,
   "cache_write_tokens": 0
  },
@@ -17,7 +17,7 @@
     "category": "years_experience"
    },
    {
-    "text": "Absolute mastery of Java, Spring Boot, and Python for secure, high-throughput, cloud-native backend systems",
+    "text": "Java, Spring Boot, and Python for secure, high-throughput, cloud-native backend systems",
     "kind": "required",
     "category": "technical_skill"
    },
@@ -27,7 +27,7 @@
     "category": "years_experience"
    },
    {
-    "text": "Practical experience with orchestration frameworks (e.g., LangChain, LangGraph, LlamaIndex, CrewAI)",
+    "text": "Practical experience with AI orchestration frameworks (e.g., LangChain, LangGraph, LlamaIndex, CrewAI)",
     "kind": "required",
     "category": "tool"
    },
@@ -37,12 +37,17 @@
     "category": "technical_skill"
    },
    {
+    "text": "Experience with cloud platforms (AWS, Azure, or GCP) for cloud-native backend systems",
+    "kind": "required",
+    "category": "technical_skill"
+   },
+   {
     "text": "Strong background in distributed systems, event-driven architectures, asynchronous processing, and messaging platforms (e.g., Kafka)",
     "kind": "required",
     "category": "technical_skill"
    },
    {
-    "text": "Proven experience implementing enterprise AI guardrails, including observability, latency/cost monitoring, automated evaluation pipelines, and fallback mechanisms",
+    "text": "Enterprise AI guardrails: real-time observability, latency/cost monitoring, automated evaluation pipelines, and robust fallback mechanisms",
     "kind": "required",
     "category": "technical_skill"
    },
@@ -57,12 +62,12 @@
     "category": "soft_skill"
    },
    {
-    "text": "Experience with cloud platforms (AWS, Azure, or GCP) for cloud-native applications",
-    "kind": "required",
+    "text": "React frontend experience for full-stack application development and optimization",
+    "kind": "preferred",
     "category": "tool"
    },
    {
-    "text": "Experience building autonomous, multi-step agentic systems with multi-tier memory networks and recursive reasoning",
+    "text": "Experience building autonomous, multi-step agentic systems with multi-tier memory and recursive reasoning",
     "kind": "preferred",
     "category": "technical_skill"
    },
@@ -72,19 +77,14 @@
     "category": "domain"
    },
    {
-    "text": "Hands-on experience with vector databases, semantic search, and enterprise knowledge graph construction",
+    "text": "Hands-on experience with vector databases, semantic search, and knowledge graph construction",
     "kind": "preferred",
     "category": "technical_skill"
    },
    {
-    "text": "Exposure to PyTorch, Hugging Face Transformers, custom embedding models, fine-tuning, or model serving optimization",
+    "text": "Exposure to PyTorch, Hugging Face Transformers, embedding models, fine-tuning, or model serving optimization",
     "kind": "preferred",
     "category": "tool"
-   },
-   {
-    "text": "Past experience as Founding Engineer, Principal Architect, or early-stage platform lead driving AI/ML adoption",
-    "kind": "preferred",
-    "category": "other"
    }
   ]
  }

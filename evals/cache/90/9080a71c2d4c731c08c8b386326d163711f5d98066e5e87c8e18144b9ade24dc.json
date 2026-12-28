@@ -1,10 +1,10 @@
 {
  "schema": "MailClassOut",
  "model": "claude-haiku-5-5",
- "latency_ms": 705,
+ "latency_ms": 1387,
  "usage": {
   "input_tokens": 114,
-  "output_tokens": 77,
+  "output_tokens": 208,
   "cache_read_tokens": 1268,
   "cache_write_tokens": 0
  },
@@ -15,6 +15,6 @@
   "role": "Software Engineer, New Grad",
   "next_step": "Complete the General Coding Assessment within 7 days",
   "deadline": null,
-  "confidence": 0.93
+  "confidence": 0.95
  }
 }

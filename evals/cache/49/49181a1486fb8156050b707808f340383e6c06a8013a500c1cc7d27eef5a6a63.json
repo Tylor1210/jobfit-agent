@@ -1,10 +1,10 @@
 {
  "schema": "MailClassOut",
  "model": "claude-haiku-5-5",
- "latency_ms": 651,
+ "latency_ms": 828,
  "usage": {
   "input_tokens": 85,
-  "output_tokens": 57,
+  "output_tokens": 58,
   "cache_read_tokens": 1268,
   "cache_write_tokens": 0
  },
@@ -13,7 +13,7 @@
   "kind": "other",
   "company": null,
   "role": null,
-  "next_step": "Add skills to your SmartRecruiters profile",
+  "next_step": "Add skills to your SmartRecruiters profile.",
   "deadline": null,
   "confidence": 0.9
  }

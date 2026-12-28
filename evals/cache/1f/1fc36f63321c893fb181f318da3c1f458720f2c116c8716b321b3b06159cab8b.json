@@ -1,0 +1,102 @@
+{
+ "schema": "FitOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 9930,
+ "usage": {
+  "input_tokens": 4283,
+  "output_tokens": 2443,
+  "cache_read_tokens": 1047,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Role: Solutions Architect at Kobie\n<requirements>\n[r1] (required, years_experience) 3-5 years of experience in solutions architecture, business requirements ana",
+ "output": {
+  "assessments": [
+   {
+    "req_id": "r1",
+    "status": "met",
+    "evidence_ids": [
+     "sum.1",
+     "exp.tycodes.7"
+    ],
+    "note": "Four years as Systems Architect and founder building agent systems and platforms."
+   },
+   {
+    "req_id": "r2",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.tycodes.7"
+    ],
+    "note": "Drafts tailored documents, but no evidence of BRDs, SCDs, or Epic briefs."
+   },
+   {
+    "req_id": "r3",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence of validating delivery cost estimates across workstreams."
+   },
+   {
+    "req_id": "r4",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence of Agile, Scrum, or waterfall methodology use."
+   },
+   {
+    "req_id": "r5",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.tycodes.1"
+    ],
+    "note": "Built an AI demo generator, but no evidence of RFP, RFI, or proposal work."
+   },
+   {
+    "req_id": "r6",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.linkme.4"
+    ],
+    "note": "Managed enterprise account profiles, but no cross-workstream coordination shown."
+   },
+   {
+    "req_id": "r7",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence of identifying scope drift or writing corrective action plans."
+   },
+   {
+    "req_id": "r8",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence of loyalty marketing program knowledge."
+   },
+   {
+    "req_id": "r9",
+    "status": "partial",
+    "evidence_ids": [
+     "mil.flarng.2"
+    ],
+    "note": "Military supply chain work is adjacent, but not retail, financial services, or travel."
+   },
+   {
+    "req_id": "r10",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.crm",
+     "exp.linkme.4"
+    ],
+    "note": "CRM development and enterprise account work are adjacent, but no MarTech platforms shown."
+   },
+   {
+    "req_id": "r11",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence of travel experience or willingness to travel."
+   }
+  ],
+  "verdict_line": "The candidate has about four years of relevant architecture and AI build experience, but shows gaps in cost validation, delivery methodology, and scope risk management.",
+  "top_gaps": [
+   "Validates delivery cost estimates (COGS) across workstreams",
+   "Applies Agile/Scrum, waterfall, and iterative delivery methodologies",
+   "Identifies scope drift and delivery risk and translates findings into corrective action plans"
+  ]
+ }
+}

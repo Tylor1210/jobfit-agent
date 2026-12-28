@@ -1,10 +1,10 @@
 {
  "schema": "RequirementsOut",
  "model": "claude-haiku-5-5",
- "latency_ms": 1745,
+ "latency_ms": 2047,
  "usage": {
   "input_tokens": 1306,
-  "output_tokens": 372,
+  "output_tokens": 469,
   "cache_read_tokens": 853,
   "cache_write_tokens": 0
  },
@@ -32,19 +32,29 @@
     "category": "technical_skill"
    },
    {
-    "text": "Translate business and implementation requirements into backend system configurations, workflows, and AI rule settings",
+    "text": "Translate documented business and implementation requirements into backend system configurations, workflows, and AI rule settings",
     "kind": "required",
     "category": "technical_skill"
    },
    {
     "text": "Provision and configure customer accounts across internal systems and tools with minimal oversight",
     "kind": "required",
-    "category": "tool"
+    "category": "technical_skill"
    },
    {
-    "text": "Experience with autism/IDD care software or Applied Behavior Analysis (ABA) therapy domain",
+    "text": "Maintain accurate configuration documentation and change logs",
+    "kind": "required",
+    "category": "other"
+   },
+   {
+    "text": "Experience with autism/IDD care software or ABA therapy domain",
     "kind": "preferred",
     "category": "domain"
+   },
+   {
+    "text": "Hybrid work schedule (hybrid company with offices in Ft. Lauderdale, FL; Holmdel, NJ; and Verona, Italy)",
+    "kind": "required",
+    "category": "location"
    }
   ]
  }

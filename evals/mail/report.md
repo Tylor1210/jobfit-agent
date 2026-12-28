@@ -1,6 +1,6 @@
 # Mail eval report
 
-Run 2026-12-01T01:24:35 on `evals/mail/cases.yaml`. Gate: **PASS**
+Run 2026-12-28T15:34:43 on `evals/mail/cases.yaml`. Gate: **PASS**
 
 | Metric | Result |
 | --- | --- |

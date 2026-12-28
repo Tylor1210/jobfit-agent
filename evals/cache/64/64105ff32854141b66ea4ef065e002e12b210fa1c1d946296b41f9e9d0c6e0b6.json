@@ -1,10 +1,10 @@
 {
  "schema": "MailClassOut",
  "model": "claude-haiku-5-5",
- "latency_ms": 681,
+ "latency_ms": 793,
  "usage": {
   "input_tokens": 97,
-  "output_tokens": 61,
+  "output_tokens": 73,
   "cache_read_tokens": 1268,
   "cache_write_tokens": 0
  },
@@ -13,7 +13,7 @@
   "kind": "application_received",
   "company": "Driftwood Games",
   "role": "Gameplay Tools Engineer",
-  "next_step": null,
+  "next_step": "Wait for the hiring team to respond.",
   "deadline": null,
   "confidence": 0.95
  }

@@ -1,0 +1,131 @@
+{
+ "schema": "FitOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 9832,
+ "usage": {
+  "input_tokens": 4221,
+  "output_tokens": 2303,
+  "cache_read_tokens": 1047,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Role: AI Engineer at OneStream\n<requirements>\n[r1] (required, education) Bachelor's degree or similar work experience\n    - skill.mentoring: Skill in Also used ",
+ "output": {
+  "assessments": [
+   {
+    "req_id": "r1",
+    "status": "partial",
+    "evidence_ids": [
+     "edu.bas_it",
+     "sum.1"
+    ],
+    "note": "Bachelor's is in progress, not completed; about 4 years of experience may serve as similar experience."
+   },
+   {
+    "req_id": "r2",
+    "status": "partial",
+    "evidence_ids": [
+     "edu.bas_it",
+     "cert.software_programming_specialist",
+     "sum.1"
+    ],
+    "note": "IT degree in progress rather than CS/DS/EE/CE; certification and experience are adjacent."
+   },
+   {
+    "req_id": "r3",
+    "status": "partial",
+    "evidence_ids": [
+     "sum.1",
+     "exp.tycodes.1",
+     "exp.tycodes.4"
+    ],
+    "note": "Shipped AI agent and NLP systems, but no explicit production ML training or deployment shown."
+   },
+   {
+    "req_id": "r4",
+    "status": "met",
+    "evidence_ids": [
+     "skill.python",
+     "skill.cpp",
+     "exp.tycodes.4"
+    ],
+    "note": "Python and C++ skills shown, with a Python trading engine built."
+   },
+   {
+    "req_id": "r5",
+    "status": "met",
+    "evidence_ids": [
+     "skill.fastapi",
+     "exp.tycodes.9",
+     "skill.postman"
+    ],
+    "note": "FastAPI skill and an agent shipped with FastAPI, plus Postman API testing."
+   },
+   {
+    "req_id": "r6",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.cloudflare",
+     "skill.wrangler",
+     "edu.bas_it"
+    ],
+    "note": "Cloudflare distributed deployment shown; no Azure experience in evidence."
+   },
+   {
+    "req_id": "r7",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.git",
+     "exp.tycodes.8"
+    ],
+    "note": "Git use and CI-gated eval suite shown; documentation quality is not evidenced."
+   },
+   {
+    "req_id": "r8",
+    "status": "met",
+    "evidence_ids": [
+     "exp.tycodes.1",
+     "skill.claude_code",
+     "exp.tycodes.12"
+    ],
+    "note": "Founded and independently built multiple multi-stage systems, showing self-directed planning."
+   },
+   {
+    "req_id": "r9",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.linkme.4",
+     "skill.mentoring",
+     "skill.nlp_sentiment"
+    ],
+    "note": "Client account and mentoring work suggests communication, but no direct writing evidence."
+   },
+   {
+    "req_id": "r10",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.linkme.5",
+     "exp.71lbs.2"
+    ],
+    "note": "Client demos and mentoring shown; no presentations to C-level executives evidenced."
+   },
+   {
+    "req_id": "r11",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence addresses travel requirements either way."
+   },
+   {
+    "req_id": "r12",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence of work authorization status is provided."
+   }
+  ],
+  "verdict_line": "The candidate fits the core AI engineering and Python/FastAPI requirements well, with gaps in Azure, C-level presentations, and work authorization evidence.",
+  "top_gaps": [
+   "Azure cloud experience",
+   "Legal authorization to work without sponsorship",
+   "Presenting to C-level executives"
+  ]
+ }
+}

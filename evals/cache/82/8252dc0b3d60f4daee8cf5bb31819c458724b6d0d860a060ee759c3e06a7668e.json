@@ -1,7 +1,7 @@
 {
  "schema": "MailClassOut",
  "model": "claude-haiku-5-5",
- "latency_ms": 1641,
+ "latency_ms": 907,
  "usage": {
   "input_tokens": 95,
   "output_tokens": 64,
@@ -15,6 +15,6 @@
   "role": null,
   "next_step": "Reply if interested in new automation engineering roles.",
   "deadline": null,
-  "confidence": 0.7
+  "confidence": 0.8
  }
 }

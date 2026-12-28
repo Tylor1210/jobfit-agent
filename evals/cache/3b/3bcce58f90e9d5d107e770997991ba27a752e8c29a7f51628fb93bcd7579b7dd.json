@@ -1,10 +1,10 @@
 {
  "schema": "MailClassOut",
  "model": "claude-haiku-5-5",
- "latency_ms": 705,
+ "latency_ms": 970,
  "usage": {
   "input_tokens": 95,
-  "output_tokens": 73,
+  "output_tokens": 69,
   "cache_read_tokens": 1268,
   "cache_write_tokens": 0
  },
@@ -13,8 +13,8 @@
   "kind": "application_received",
   "company": "Saffron Commerce",
   "role": "Backend Developer",
-  "next_step": "Wait for a recruiter to contact you if qualified.",
+  "next_step": "Wait for recruiter contact if skills match",
   "deadline": null,
-  "confidence": 0.95
+  "confidence": 0.97
  }
 }

@@ -1,10 +1,10 @@
 {
  "schema": "MailClassOut",
  "model": "claude-haiku-5-5",
- "latency_ms": 711,
+ "latency_ms": 883,
  "usage": {
   "input_tokens": 118,
-  "output_tokens": 73,
+  "output_tokens": 74,
   "cache_read_tokens": 1268,
   "cache_write_tokens": 0
  },
@@ -13,7 +13,7 @@
   "kind": "recruiter_outreach",
   "company": "Bluefin Media",
   "role": "Solutions Architect",
-  "next_step": "Reply if interested in connecting about the role",
+  "next_step": "Reply if interested in connecting about the role.",
   "deadline": null,
   "confidence": 0.93
  }

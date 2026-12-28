@@ -1,7 +1,7 @@
 {
  "schema": "MailClassOut",
  "model": "claude-haiku-5-5",
- "latency_ms": 615,
+ "latency_ms": 766,
  "usage": {
   "input_tokens": 116,
   "output_tokens": 71,
