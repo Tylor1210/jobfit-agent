@@ -58,7 +58,7 @@ def _unhyphen(s: str) -> str:
 def title_ok(title: str, cfg: Prefilter) -> bool:
     # "Forward-Deployed Engineer" and "forward deployed" are the same title.
     plain = _unhyphen(title)
-    # WHY whole words here: "intern" must not drop "International" or "Database Internals".
+    # WHY whole words here: "director" must not drop "Active Directory Engineer".
     if any(
         re.search(rf"\b{re.escape(_unhyphen(x).strip())}s?\b", plain) for x in cfg.title_exclude
     ):
