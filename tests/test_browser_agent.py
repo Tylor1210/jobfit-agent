@@ -21,8 +21,10 @@ from jobfit.ingest.sources.browser import (
     MAX_STEPS,
     BrowseRefused,
     BrowserSource,
+    PlaywrightDriver,
     SitePolicy,
     StaticDriver,
+    _company,
     parse_page,
 )
 from jobfit.llm.cost import UsageRecord
@@ -219,6 +221,55 @@ def test_saved_postings_flow_through_ingest(
     assert rep2.per_source["browser"].new == 0 and rep2.prefilter == {}
 
 
+@pytest.mark.parametrize(
+    ("start", "ok", "refused"),
+    [
+        ("careers.acme.com", "www.acme.com", "evil.com"),
+        ("careers.acme.co.uk", "www.acme.co.uk", "evil.co.uk"),
+        ("acme.github.io", "jobs.acme.github.io", "evil.github.io"),
+        ("127.0.0.1", "127.0.0.1", "10.0.0.1"),
+        ("localhost", "localhost", "evil.localhost"),
+    ],
+)
+def test_allowed_site_never_spans_a_public_suffix(start: str, ok: str, refused: str) -> None:
+    pol = SitePolicy(f"https://{start}/", robots_client(""))
+    assert pol.allowed_host(ok) and pol.allowed_host(start)
+    assert not pol.allowed_host(refused)
+
+
+def test_company_name_from_host() -> None:
+    assert _company("https://careers.acme.co.uk/jobs") == "Acme"
+    assert _company("https://www.acme.com/") == "Acme"
+    assert _company("https://job-boards.greenhouse.io/big-co/jobs/1") == "Big Co"
+
+
+@pytest.mark.parametrize(
+    ("text", "given", "location", "remote"),
+    [
+        ("Location: Remote (US)", None, "Remote (US)", True),
+        ("Location\nAustin, TX", None, "Austin, TX", False),
+        ("This is a fully remote position.", None, None, True),
+        ("This role is remote.", "United States", "United States", True),
+        ("This is not a remote position.", None, None, False),
+        ("A hybrid role. Ask about fully remote work later.", None, None, False),
+        ("You will support remote teams.", None, None, False),
+        ("Location: Remote (US)", "Boston, MA", "Boston, MA", True),
+    ],
+)
+def test_location_falls_back_to_the_page(
+    deps: Deps, text: str, given: str | None, location: str | None, remote: bool
+) -> None:
+    src, _ = _source(deps)
+    page = parse_page(
+        START,
+        f"<p>{text}</p>".replace("\n", "</p><p>") + "<p>Filler.</p>" * 40,
+        SitePolicy(START, robots_client()),
+    )
+    act = BrowserAction(tool="save_posting", reason="fits", title="AI Engineer", location=given)
+    job = src._posting(page, act)
+    assert (job.location, job.remote) == (location, remote)
+
+
 # ---- real Chromium against the fixture served on 127.0.0.1 -------------------------------------
 
 
@@ -243,3 +294,49 @@ def test_playwright_driver_on_local_site(deps: Deps, fake: FakeProvider, local_s
     [job] = batch.jobs
     assert job.url == local_site + "ai-engineer.html" and "LLM agents" in job.description
     assert "evil.example" not in job.description
+
+
+@pytest.fixture
+def redirecting_site() -> Iterator[tuple[str, list[str]]]:
+    """127.0.0.1 is the careers site; "localhost" (same server) stands in for another site."""
+    hits: list[str] = []
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def do_GET(self) -> None:
+            host = str(self.headers["Host"])
+            hits.append(host.split(":")[0] + self.path)
+            off = f"http://localhost:{host.split(':')[1]}/landed"
+            to = {"/off": off, "/hop": "/off", "/on": "/ok", "/loop": "/loop"}.get(self.path)
+            self.send_response(302 if to else 404 if self.path == "/robots.txt" else 200)
+            if to:
+                self.send_header("Location", to)
+            self.send_header("Content-Type", "text/html")
+            self.end_headers()
+            js = f"<script>location.href='{off}'</script>" if self.path == "/js" else ""
+            self.wfile.write(f"<p>page {self.path}</p>{js}".encode())
+
+        def log_message(self, *a: Any) -> None: ...
+
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        yield f"http://127.0.0.1:{srv.server_address[1]}", hits
+    finally:
+        srv.shutdown()
+
+
+@pytest.mark.render
+def test_redirects_are_vetted_before_they_load(redirecting_site: tuple[str, list[str]]) -> None:
+    base, hits = redirecting_site
+    with httpx.Client() as client, PlaywrightDriver.open() as drv:
+        pol = SitePolicy(base, client, sleep=lambda s: None)
+        final, html = drv.goto(base + "/on", pol)
+        assert final == base + "/ok" and "page /ok" in html
+        for path in ("/off", "/hop"):
+            with pytest.raises(BrowseRefused, match="outside"):
+                drv.goto(base + path, pol)
+        with pytest.raises(LookupError, match="too many"):
+            drv.goto(base + "/loop", pol)
+        final, html = drv.goto(base + "/js", pol)  # the page's script tries to leave
+        assert "page /js" in html
+    assert not any(h.startswith("localhost") for h in hits)

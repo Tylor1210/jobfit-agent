@@ -51,11 +51,17 @@ class Verdict:
     career: CareerMatch | None = None
 
 
+def _unhyphen(s: str) -> str:
+    return re.sub(r"[\s\-\u2010-\u2015]+", " ", s.lower())
+
+
 def title_ok(title: str, cfg: Prefilter) -> bool:
     t = f" {title.lower()} "
     if any(x in t for x in cfg.title_exclude):
         return False
-    return any(k in t for k in cfg.title_include)
+    # "Forward-Deployed Engineer" and "forward deployed" are the same title.
+    plain = _unhyphen(t)
+    return any(_unhyphen(k) in plain for k in cfg.title_include)
 
 
 def is_local(job: JobPosting, cfg: Prefilter) -> bool:

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import ipaddress
+import re
 import time
 import urllib.robotparser
 from collections.abc import Callable, Iterator
@@ -23,6 +24,7 @@ from typing import Any, Protocol
 from urllib.parse import urldefrag, urljoin, urlparse
 
 import httpx
+from publicsuffixlist import PublicSuffixList
 
 from jobfit.graphs.prompts import BROWSE_STEP
 from jobfit.graphs.sanitize import sanitize, wrap
@@ -36,6 +38,7 @@ from jobfit.schemas import BrowserAction, JobPosting
 
 MAX_STEPS = 15  # hard ceiling: a caller can lower it, never raise it
 MIN_INTERVAL_S = 2.0  # between page loads on one host, unless robots.txt asks for more
+MAX_REDIRECTS = 5
 MAX_REFUSALS = 3  # consecutive refused/failed tool calls before the run stops
 PREVIEW_CHARS = 800
 PAGE_CHARS = 6000
@@ -64,13 +67,23 @@ def _matches(host: str, suffix: str) -> bool:
     return host == suffix or host.endswith("." + suffix)
 
 
-def _site(host: str) -> str:
-    """Registrable-ish domain: last two labels (careers.acme.com -> acme.com); IPs stay whole."""
+# Bundled with the package, so no download. Its private section covers shared hosting (github.io).
+_SUFFIXES = PublicSuffixList()
+
+
+def _registrable(host: str) -> str | None:
+    """careers.acme.co.uk -> acme.co.uk, acme.github.io -> itself. None for IPs, bare suffixes and
+    single labels: hosts with no owner above them."""
     try:
         ipaddress.ip_address(host)
-        return host
+        return None
     except ValueError:
-        return ".".join(host.split(".")[-2:])
+        return _SUFFIXES.privatesuffix(host)
+
+
+def _same_site(host: str, start: str) -> bool:
+    site = _registrable(start)
+    return _matches(host, site) if site else host == start
 
 
 # ---- policy: blocked hosts, allowed sites, robots.txt, rate limit ------------------------------
@@ -88,9 +101,7 @@ class SitePolicy:
     def allowed_host(self, host: str) -> bool:
         if any(_matches(host, b) for b in BLOCKED_HOSTS):
             return False
-        return _matches(host, _site(_host(self.start_url))) or any(
-            _matches(host, a) for a in ATS_HOSTS
-        )
+        return _same_site(host, _host(self.start_url)) or any(_matches(host, a) for a in ATS_HOSTS)
 
     def check(self, url: str) -> None:
         """Raise BrowseRefused unless the agent may load this URL."""
@@ -138,8 +149,9 @@ class SitePolicy:
 
 
 class PageDriver(Protocol):
-    def goto(self, url: str) -> tuple[str, str]:
-        """Load a page; return (final URL after redirects, rendered HTML)."""
+    def goto(self, url: str, policy: SitePolicy) -> tuple[str, str]:
+        """Load an already-checked URL; return (final URL after redirects, rendered HTML). Every
+        redirect must pass `policy` before it is requested."""
         ...
 
 
@@ -150,7 +162,7 @@ class StaticDriver:
     pages: dict[str, str]
     visited: list[str] = field(default_factory=list)
 
-    def goto(self, url: str) -> tuple[str, str]:
+    def goto(self, url: str, policy: SitePolicy) -> tuple[str, str]:
         self.visited.append(url)
         if url not in self.pages:
             raise LookupError(f"404 {url}")
@@ -163,6 +175,8 @@ class PlaywrightDriver:
 
     def __init__(self, page: Any) -> None:
         self._page = page
+        self._policy: SitePolicy | None = None
+        self._redirect: str | None = None  # where the last top-level response pointed
 
     @classmethod
     @contextmanager
@@ -173,28 +187,71 @@ class PlaywrightDriver:
             browser = pw.chromium.launch()
             try:
                 ctx = browser.new_context(user_agent=USER_AGENT)
-                # Skip heavy assets, and never let a page pull from a blocked host.
-                ctx.route("**/*", _route)
-                yield cls(ctx.new_page())
+                driver = cls(ctx.new_page())
+                ctx.route("**/*", driver._route)
+                yield driver
             finally:
                 browser.close()
 
-    def goto(self, url: str) -> tuple[str, str]:
-        self._page.goto(url, wait_until="domcontentloaded", timeout=20_000)
-        with suppress(Exception):  # WHY: busy pages never go idle; the DOM so far is enough
-            self._page.wait_for_load_state("networkidle", timeout=5_000)
-        return str(self._page.url), str(self._page.content())
+    def goto(self, url: str, policy: SitePolicy) -> tuple[str, str]:
+        self._policy = policy
+        for _ in range(MAX_REDIRECTS + 1):
+            self._redirect = None
+            try:
+                # WHY not wait_until="domcontentloaded": if a script tries to navigate away and
+                # _route cancels it, Playwright keeps waiting on the cancelled load.
+                self._page.goto(url, wait_until="commit", timeout=20_000)
+                self._page.wait_for_function("document.readyState !== 'loading'", timeout=20_000)
+            except Exception:
+                if self._redirect is None:  # else: _route stopped the load to vet the redirect
+                    raise
+            else:
+                with suppress(Exception):  # WHY: busy pages never go idle; the DOM is enough
+                    self._page.wait_for_load_state("networkidle", timeout=5_000)
+            if self._redirect is None:
+                return str(self._page.url), str(self._page.content())
+            url = self._redirect
+            policy.check(url)
+            policy.wait_turn(url)
+        raise LookupError("too many redirects")
 
-
-def _route(route: Any) -> None:
-    req = route.request
-    host = _host(req.url)
-    if req.resource_type in ("image", "media", "font") or any(
-        _matches(host, b) for b in BLOCKED_HOSTS
-    ):
-        route.abort()
-    else:
-        route.continue_()
+    def _route(self, route: Any) -> None:
+        """Skip heavy assets, never pull from a blocked host, and keep top-level loads on policy.
+        GOTCHA: Chromium follows redirects without calling this again, so page loads are fetched
+        here with redirects off and goto() walks them one at a time."""
+        req = route.request
+        if req.resource_type in ("image", "media", "font") or any(
+            _matches(_host(req.url), b) for b in BLOCKED_HOSTS
+        ):
+            route.abort()
+            return
+        if not req.is_navigation_request():
+            route.continue_()
+            return
+        try:
+            frame = req.frame
+        except Exception:  # a popup whose frame doesn't exist yet; the agent never needs one
+            route.abort()
+            return
+        if frame.parent_frame is not None:
+            route.continue_()  # iframe
+            return
+        if frame != self._page.main_frame or self._policy is None:
+            route.abort()
+            return
+        try:
+            self._policy.check(req.url)  # a script can navigate the page too
+            resp = route.fetch(max_redirects=0, timeout=20_000)
+        except Exception:
+            route.abort("aborted")
+            return
+        target = resp.headers.get("location")
+        if 300 <= resp.status < 400 and target:
+            self._redirect = urldefrag(urljoin(req.url, target)).url
+            # "aborted" = cancelled: the default error loads an error page that races the next goto
+            route.abort("aborted")
+        else:
+            route.fulfill(response=resp)
 
 
 class _Links(HTMLParser):
@@ -334,9 +391,9 @@ class BrowserSource:
     def _load(self, url: str, driver: PageDriver, policy: SitePolicy) -> Page:
         policy.check(url)
         policy.wait_turn(url)
-        final, raw = driver.goto(url)
+        final, raw = driver.goto(url, policy)
         if final != url:
-            policy.check(final)  # a redirect must pass the same rules
+            policy.check(final)  # the driver vets redirects; this covers any it can't see
         p = parse_page(final, raw, policy)
         self.flags += [f"{final}: {f}" for f in p.flags]
         return p
@@ -374,7 +431,7 @@ class BrowserSource:
         if len(page.text) < 200:
             raise BrowseRefused("this page is too short to be a full job description")
         title = sanitize(a.title or "").text.strip() or page.title or "Untitled role"
-        loc = sanitize(a.location or "").text.strip() or None
+        loc = sanitize(a.location or "").text.strip() or _stated_location(page.text)
         ext = hashlib.sha256(page.url.encode()).hexdigest()[:12]
         return JobPosting(
             id=f"browser:{ext}",
@@ -387,7 +444,7 @@ class BrowserSource:
             url=page.url,
             description=page.text,  # the page's own sanitized text, never model-written
             pay=extract_pay(page.text),
-            remote="remote" in f"{loc or ''} {title}".lower(),
+            remote="remote" in f"{loc or ''} {title}".lower() or _says_remote(page.text),
         )
 
     def _prompt(
@@ -413,13 +470,40 @@ class BrowserSource:
         )
 
 
+_LOCATION = re.compile(
+    r"^[ \t#*]*(?:job |work )?locations?[ \t*]*(?::[ \t*]*|\n+[ \t]*)(\S.*)$", re.I | re.M
+)
+# WHY so strict: "remote" alone also means remote teams, remote sensing, or "not remote".
+_REMOTE = re.compile(
+    r"\b(?:fully|100%|completely|entirely)[ -]remote\b"
+    r"|\bremote (?:position|role|job|opportunity)\b"
+    r"|\b(?:position|role|job) is (?:a )?remote\b"
+    r"|\bremote[ ,(/-]+(?:within |in |from )?(?:the )?(?:us|usa|u\.s\.|united states)\b",
+    re.I,
+)
+_NOT_REMOTE = re.compile(
+    r"\b(?:not|isn't|no|non)[ -](?:\w+ ){0,3}remote\b|\bremote (?:work )?is not\b"
+    r"|\bhybrid (?:role|position|job|schedule|work)\b",
+    re.I,
+)
+
+
+def _stated_location(text: str) -> str | None:
+    """A "Location: ..." line on the page, for when the model leaves the location out."""
+    m = _LOCATION.search(text)
+    value = m[1].strip(" \t*") if m else ""
+    return value if 0 < len(value) <= 80 else None
+
+
+def _says_remote(text: str) -> bool:
+    return bool(_REMOTE.search(text)) and not _NOT_REMOTE.search(text)
+
+
 def _company(url: str) -> str:
     host = _host(url).removeprefix("www.")
-    if _site(host) == host and host.replace(".", "").isdigit():  # bare IP (local test server)
-        return host
     if any(_matches(host, a) for a in ATS_HOSTS):  # job-boards.greenhouse.io/acme -> Acme
         first = urlparse(url).path.strip("/").split("/")[0]
         if first:
             return first.replace("-", " ").title()
-    labels = host.split(".")
-    return (labels[-2] if len(labels) >= 2 else labels[0]).title()
+    site = _registrable(host)
+    return site.split(".")[0].title() if site else host

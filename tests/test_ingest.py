@@ -183,6 +183,9 @@ PF = load_ingest_config().prefilter.model_copy(
     ("title", "ok"),
     [
         ("Forward Deployed Engineer", True),
+        ("Forward-Deployed Engineer", True),
+        ("AI\u2011Engineer", True),
+        ("Solutions-Engineer Intern", False),
         ("Sr. Solutions Architect", True),
         ("Configuration Specialist II", True),
         ("Staff Software Engineer, AI Engineering", False),
