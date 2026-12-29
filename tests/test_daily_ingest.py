@@ -46,7 +46,22 @@ def test_combined_titles_and_preview(job: JobPosting, deps: Deps) -> None:
         "Solutions Engineer",
     ]:
         assert title_ok(title, cfg)
-    assert not title_ok("Staff Software Engineer", cfg)
+    for title in [
+        "Software Engineer, International",
+        "Software Engineer - Database Engine Internals",
+        "Integration Engineer, Active Directory",
+    ]:
+        assert title_ok(title, cfg)
+    for title in [
+        "Staff Software Engineer",
+        "Software Engineer Intern",
+        "Software Engineer (Interns, Summer)",
+        "Software Engineering Internship, Integration",
+        "Vice-President, Integration",
+        "Head-of-Implementation",
+        "VP Integration",
+    ]:
+        assert not title_ok(title, cfg)
     job.remote = True
     job.location = "Remote USA"
     variant = job.model_copy(update={"id": "variant", "title": job.title + " (Miami)"})
