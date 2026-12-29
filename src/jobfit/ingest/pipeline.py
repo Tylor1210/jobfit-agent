@@ -113,6 +113,9 @@ def run_ingest(
         else:
             rep.notes.append("process pending jobs")
 
+        if declined := store.decline_reposts():
+            rep.notes.append(f"{declined} reposts of declined roles skipped")
+
         # 3. prefilter (string checks first; only survivors get embedded)
         pending = store.unprefiltered()
         if pending:

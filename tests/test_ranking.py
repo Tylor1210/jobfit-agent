@@ -1,6 +1,6 @@
 import pytest
 
-from jobfit.ingest.ranking import details, experience
+from jobfit.ingest.ranking import details, experience, too_senior
 from jobfit.schemas import JobPosting
 
 
@@ -39,6 +39,25 @@ def test_experience_priority(job: JobPosting) -> None:
     assert delta("Minimum 5 years of experience") < delta("5 years of experience preferred") < 0
     job.title = "Senior Software Engineer"
     assert delta("3 years of professional experience") < 0
+
+
+@pytest.mark.parametrize(
+    ("title", "senior"),
+    [
+        ("Software Engineer III - AI SDLC Engineer (Remote)", True),
+        ("Software Engineer 3", True),
+        ("Sr. Developer", True),
+        ("Senior Solutions Engineer", True),
+        ("Lead Software Engineer", True),
+        ("Software Engineer II", False),
+        ("Software Engineer", False),
+        ("Lead Generation Specialist", False),
+        ("Tier 3 Support Specialist", False),
+        ("Account Manager", False),
+    ],
+)
+def test_too_senior(title: str, senior: bool) -> None:
+    assert too_senior(title) is senior
 
 
 def test_florida_priority(job: JobPosting) -> None:

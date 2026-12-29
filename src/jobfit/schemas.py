@@ -12,7 +12,14 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-Stage = Literal["new", "shortlisted", "applied", "interview", "offer", "rejected", "closed"]
+Stage = Literal[
+    "new", "shortlisted", "applied", "interview", "offer", "rejected", "closed", "declined"
+]
+DeclineReason = Literal[
+    "too_senior", "needs_degree", "missing_skills", "not_interested", "location"
+]
+# Set by the daily run, never by hand: this posting repeats a role Tylor already declined.
+REPOST = "repost"
 # "unknown": the posting had too little text to extract requirements (e.g. Remote OK snippets).
 Verdict = Literal["strong", "moderate", "weak", "not_a_fit", "unknown"]
 Status = Literal["met", "partial", "missing"]

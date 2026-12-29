@@ -16,7 +16,10 @@ from jobfit.store.db import SharedConnection
 
 # Jobs shown on the board: anything scored, added by hand, or moved by Tylor. GOTCHA: auto-close
 # sets stage 'closed' on never-scored jobs too; those are noise, so 'closed' alone doesn't count.
-_BOARD_WHERE = "(fit is not null or source = 'manual' or stage not in ('new', 'closed'))"
+# Same for 'declined', which the daily run sets on unscored reposts.
+_BOARD_WHERE = (
+    "(fit is not null or source = 'manual' or stage not in ('new', 'closed', 'declined'))"
+)
 
 # A card is "fresh" if it was scored (or added) since the latest finished job check started.
 # WHY scored_at, not first_seen: only the top N are scored per run, so a job seen days ago but
@@ -37,7 +40,7 @@ class Dashboard:
     def board(self) -> list[dict[str, Any]]:
         return self._all(
             f"""select j.id, j.company, j.title, j.location, j.pay, j.remote, j.source, j.url,
-                  j.stage, j.status, j.fit_score, j.fit->>'verdict' as verdict,
+                  j.stage, j.status, j.decline_reason, j.fit_score, j.fit->>'verdict' as verdict,
                   j.fit->'top_gaps'->>0 as top_gap, j.first_seen, j.scored_at,
                   t.status as tailor_status, {_FRESH} as fresh
                 from jobs j left join tailor_runs t on t.job_id = j.id
@@ -94,7 +97,7 @@ class Dashboard:
                  count(*) filter (where status = 'closed') as closed,
                  count(*) filter (where fit is not null) as scored,
                  count(*) filter (where prefilter = 'pass' and fit is null
-                                  and status = 'open') as queued
+                                  and status = 'open' and stage <> 'declined') as queued
                from jobs"""
         )[0]
         today = spend[-1]["usd"] if spend and str(spend[-1]["day"]) == _today() else 0

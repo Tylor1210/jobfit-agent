@@ -70,6 +70,9 @@ Vite + React + TS frontend. Everything must stay on free tiers.
 - No LinkedIn/Indeed scraping. Only public job-board APIs. `ingest/manual.py` refuses those hosts.
 - Remotive / Remote OK terms: keep their job URL as the link and credit them as the source.
 - A failed fetch never closes jobs. Auto-close only moves New/Shortlisted cards to Closed.
+- `declined` stage = Tylor turned it down (`rejected` = the company did). Declined jobs are never scored
+  or reopened, and later reposts (same company + title) are declined too. Restoring undoes both.
+  "Too senior" (`ingest/ranking.py:too_senior`) is a title label and sort order, not a score change.
 - Model names and secrets come from `jobfit.config.Settings`, never hardcoded.
 - Unit tests and CI run offline: use `HashEmbedder` / `InMemoryStore` / `FakeProvider`, mark DB tests
   `@pytest.mark.db` and Chromium tests `@pytest.mark.render`.

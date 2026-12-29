@@ -21,7 +21,8 @@ from jobfit.api.gaps import aggregate
 from jobfit.api.queries import Dashboard
 from jobfit.api.tasks import TaskRunner
 from jobfit.config import ROOT, get_settings
-from jobfit.schemas import CoverLetterOut, ResumeOut, Stage
+from jobfit.ingest.ranking import too_senior
+from jobfit.schemas import CoverLetterOut, DeclineReason, ResumeOut, Stage
 
 WEB_DIST = ROOT / "web" / "dist"
 INGEST_KEY = "__ingest__"  # TaskRunner key for the dashboard's "Check for jobs" run
@@ -29,6 +30,7 @@ INGEST_KEY = "__ingest__"  # TaskRunner key for the dashboard's "Check for jobs"
 
 class StageIn(BaseModel):
     stage: Stage
+    reason: DeclineReason | None = None  # only used when stage is "declined"
 
 
 class AddJobIn(BaseModel):
@@ -117,13 +119,16 @@ def create_app(
         for r in rows:
             t = runner.get(r["id"])
             r["task"] = t.__dict__ if t else None
+            r["too_senior"] = too_senior(r["title"])
+        # Stable sort: too-senior roles go below the other New cards, each part still by score.
+        rows.sort(key=lambda r: r["stage"] == "new" and r["too_senior"])
         return rows
 
     @app.patch("/api/jobs/{job_id}/stage")
     def set_stage(job_id: str, body: StageIn) -> dict[str, str]:
         if dash().job(job_id) is None:
             raise HTTPException(404, "job not found")
-        state["deps"].repo.set_stage(job_id, body.stage)
+        state["deps"].repo.set_stage(job_id, body.stage, body.reason)
         return {"id": job_id, "stage": body.stage}
 
     # ---- detail ------------------------------------------------------------------------------
@@ -137,6 +142,7 @@ def create_app(
             row[k] = _json(row.get(k))
         t = runner.get(job_id)
         row["task"] = t.__dict__ if t else None
+        row["too_senior"] = too_senior(row["title"])
         row["has_resume_pdf"] = bool(row.get("has_resume_pdf"))
         row["has_cover_pdf"] = bool(row.get("has_cover_pdf"))
         return row

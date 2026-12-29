@@ -2,7 +2,13 @@
 // the API is small enough that codegen would cost more than it saves.
 
 export const STAGES = ["new", "shortlisted", "applied", "interview", "offer", "rejected", "closed"] as const;
-export type Stage = (typeof STAGES)[number];
+/** "declined" has no column: those cards sit in a collapsed group under New. */
+export type Stage = (typeof STAGES)[number] | "declined";
+export const DECLINE_REASONS = {
+  too_senior: "Too senior", needs_degree: "Needs a degree", missing_skills: "Missing skills",
+  not_interested: "Not interested", location: "Location",
+} as const;
+export type DeclineReason = keyof typeof DECLINE_REASONS;
 export type Verdict = "strong" | "moderate" | "weak" | "not_a_fit" | "unknown";
 export type ReqStatus = "met" | "partial" | "missing";
 
@@ -33,6 +39,9 @@ export interface Card {
   url: string | null;
   stage: Stage;
   status: "open" | "closed";
+  /** "repost": the daily run declined it because the same role was declined before. */
+  decline_reason: DeclineReason | "repost" | null;
+  too_senior: boolean;
   fit_score: number | null;
   verdict: Verdict | null;
   top_gap: string | null;

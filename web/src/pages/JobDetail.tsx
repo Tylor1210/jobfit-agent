@@ -2,10 +2,11 @@
 // human approval step (Approve and tailor -> review drafts -> approve / edit / send back -> PDFs).
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { AlertTriangle, ArrowLeft, Download, ExternalLink, FileCheck2, Loader2, RotateCcw, Send, Wand2 } from "lucide-react";
+import { AlertTriangle, ArrowLeft, Ban, Download, ExternalLink, FileCheck2, Loader2, RotateCcw, Send, Wand2 } from "lucide-react";
 import { api, useData } from "../api";
 import { ScoreRing, SOURCE_LABEL, StatusTag, VerdictTag, ago } from "../components/ui";
-import type { CoverLetter, Issue, JobDetail, Resume } from "../types";
+import { ReasonPicker, declineLabel } from "../components/decline";
+import type { CoverLetter, DeclineReason, Issue, JobDetail, Resume, Stage } from "../types";
 
 const BUSY_STATUSES = new Set(["drafting", "checking", "rendering"]);
 const TAILOR_LABEL: Record<string, string> = {
@@ -236,6 +237,35 @@ function Tailoring({ job, evidence, restart }: { job: JobDetail; evidence: Recor
   );
 }
 
+/** Decline button, or once declined: why (optional) and Restore. */
+function DeclinePanel({ job, onChange }: { job: JobDetail; onChange: () => void }) {
+  const [err, setErr] = useState<string | null>(null);
+  const set = async (stage: Stage, reason: DeclineReason | null = null) => {
+    setErr(null);
+    try {
+      await api.setStage(job.id, stage, reason);
+      onChange();
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : String(e));
+    }
+  };
+  const error = err && <div className="error small">Could not save: {err}</div>;
+  if (job.stage === "new" || job.stage === "shortlisted") {
+    return <div><button onClick={() => set("declined")}><Ban size={14} />Decline</button>{error}</div>;
+  }
+  if (job.stage !== "declined") return null;
+  return (
+    <div className="panel panel-pad stack">
+      <div className="row" style={{ justifyContent: "space-between", flexWrap: "wrap" }}>
+        <span><b>Declined{job.decline_reason === "repost" ? ` (${declineLabel("repost")})` : ""}.</b> It's off your board and won't be scored again.</span>
+        <button onClick={() => set("new")}><RotateCcw size={14} />Restore</button>
+      </div>
+      <div className="undo-why"><span className="small muted">Why? (optional)</span><ReasonPicker value={job.decline_reason} onPick={(r) => set("declined", r)} /></div>
+      {error}
+    </div>
+  );
+}
+
 export default function JobDetailPage() {
   const { id = "" } = useParams();
   const { data: job, error, restart } = useData(() => api.job(id), [id], { shouldPoll: isBusy });
@@ -256,6 +286,7 @@ export default function JobDetailPage() {
           <div className="row" style={{ flexWrap: "wrap" }}>
             <h1>{job.title}</h1>
             <VerdictTag verdict={fit?.verdict ?? null} />
+            {job.too_senior && <span className="tag tag-warn" title="The title names a senior level">Too senior</span>}
             {job.status === "closed" && <span className="tag tag-bad">Posting closed</span>}
           </div>
           <div className="muted" style={{ marginTop: 2 }}>
@@ -279,6 +310,8 @@ export default function JobDetailPage() {
           </div>
         </div>
       </div>
+
+      <DeclinePanel job={job} onChange={restart} />
 
       {!!fit?.core_gaps?.length && (
         <div className="notice notice-warn">

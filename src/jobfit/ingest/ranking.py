@@ -12,6 +12,14 @@ _YEARS = re.compile(
     re.I,
 )
 _SENIOR = re.compile(r"\b(?:sr|senior|lead|staff|principal|manager)\b", re.I)
+# Levels above mid. GOTCHA: "lead" is also a sales word (lead generation), and a bare 3 is not a
+# level ("Tier 3", "Web 3"), so a digit counts only right after the job noun.
+_LEVEL = re.compile(
+    r"\b(?:sr|senior|staff|principal|iii|iv|lead(?!s?[\s-]+(?:gen|qual|management|to\b)))\b"
+    r"|\b(?:engineer|developer|programmer|analyst|architect|administrator|consultant|specialist|"
+    r"scientist)\s+[3-9]\b",
+    re.I,
+)
 _US_REMOTE = re.compile(
     r"\bremote[\s,(:/-]*(?:u\.?s\.?a?|united states|worldwide|florida|fl)\b"
     r"|\b(?:usa?|united states|florida|fl|worldwide)[ ,/-]+remote\b",
@@ -28,6 +36,11 @@ class RankDetails:
     geography: str
     experience_delta: float
     location_delta: float
+
+
+def too_senior(title: str) -> bool:
+    """Title names a level above mid: drives the board's "Too senior" label and sort order."""
+    return bool(_LEVEL.search(title))
 
 
 def experience(text: str) -> tuple[int | None, bool]:
@@ -74,7 +87,7 @@ def geography(job: JobPosting, local: bool, bonus: float) -> tuple[str, float]:
 
 def details(job: JobPosting, available: int, local: bool, bonus: float) -> RankDetails:
     years, preferred = experience(job.description)
-    senior = bool(_SENIOR.search(job.title))
+    senior = bool(_SENIOR.search(job.title)) or too_senior(job.title)
     # Total career years do not establish tenure in a particular specialty.
     # A skill-specific minimum alone cannot earn an early-career bonus.
     specialty_only = years is not None and not any(
