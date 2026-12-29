@@ -21,3 +21,4 @@ profile/voice/
 # recordings, which store prompt text) stays local.
 evals/mail/private/
 evals/mail/report.json
+evals/browser/report.json

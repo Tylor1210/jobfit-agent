@@ -159,6 +159,23 @@ def _feedback(items: list[str] | None, previous: BaseModel | None = None) -> str
             "as it is unless a fix requires changing it. To fix an unsupported claim, delete it "
             "or reword it to say only what the cited evidence says."
         )
+    if isinstance(previous, CoverLetterOut):
+        out += (
+            "\nIn the opening, attribute the work to the employer ('Your posting asks for ...'). "
+            "Replace any claim about personal interests, favorite tasks or motivations with "
+            "a concrete fact from the cited evidence. In the closing ask to discuss past "
+            "documented work, without promising to do specific duties. These corrections "
+            "take precedence over preserving the previous wording."
+        )
+    if any(item.startswith("unsupported_claim:") for item in items):
+        out += (
+            "\nFor unsupported claims, remove the entire unsupported assertion. Do not replace "
+            "it with a synonym. The angle and posting hooks describe the employer's needs, "
+            "not past accomplishments. Quote the relevant source bullet exactly where possible. "
+            "Do not add inferred purposes, preferences, outcomes, or responsibilities. Use only "
+            "explicitly documented facts to meet length requirements. Keep the closing a simple "
+            "request to talk. Recheck every sentence against its cited evidence before returning."
+        )
     return out
 
 

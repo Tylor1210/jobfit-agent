@@ -149,6 +149,24 @@ def test_add_job_rejects_linkedin(client: Any) -> None:
     assert r.status_code == 400 and "Paste the posting text" in r.json()["detail"]
 
 
+def test_decline_and_restore(client: Any) -> None:
+    body = {"text": "Python role. " * 40, "company": "PytestCo", "title": "Software Engineer III"}
+    url = f"/api/jobs/{client.post('/api/jobs', json=body).json()['id']}"
+
+    def card() -> dict[str, Any]:
+        return next(c for c in client.get("/api/jobs").json() if url.endswith(c["id"]))
+
+    assert card()["too_senior"] and card()["decline_reason"] is None
+    for reason in (None, "too_senior"):
+        r = client.patch(f"{url}/stage", json={"stage": "declined", "reason": reason})
+        assert r.status_code == 200
+        assert (card()["stage"], card()["decline_reason"]) == ("declined", reason)
+    bad = client.patch(f"{url}/stage", json={"stage": "declined", "reason": "repost"})
+    assert bad.status_code == 422
+    client.patch(f"{url}/stage", json={"stage": "new"})
+    assert (card()["stage"], card()["decline_reason"]) == ("new", None)
+
+
 def test_job_check_runs_in_background(client: Any) -> None:
     assert client.post("/api/ingest").status_code == 202
     deadline = time.time() + 10

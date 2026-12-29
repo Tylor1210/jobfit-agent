@@ -16,6 +16,10 @@ from langgraph.graph.state import CompiledStateGraph
 from jobfit.graphs import prompts
 from jobfit.graphs.common import Deps, State, node, stop_on_error
 from jobfit.graphs.sanitize import sanitize, wrap
+from jobfit.ingest.config import load_ingest_config
+from jobfit.ingest.prefilter import is_local, location_ok
+from jobfit.ingest.ranking import geography
+from jobfit.profile.history import DURATION, check_history
 from jobfit.profile.loader import profile_version
 from jobfit.profile.models import Profile
 from jobfit.rag.store import search_evidence
@@ -81,6 +85,7 @@ class FitState(TypedDict, total=False):
     job: JobPosting
     trace_id: str
     trace_root: str | None
+    career_profile: str
     clean_text: str
     flags: list[str]
     requirements: list[Requirement]
@@ -131,6 +136,78 @@ def compute_score(assessments: list[Assessment], years_have: int | None = None) 
     return min(score, KNOCKOUT_CAP) if knocked else score
 
 
+# Only unqualified duration claims may inherit the profile total. Unknown wording
+# stays scoped so adding a new technology cannot silently create tenure.
+_GENERAL = re.compile(
+    r"(?:(?:minimum(?: of)?|at least) )?(?:of )?(?:professional |total |technical |general )*"
+    r"(?:experience (?:in )?)?(?:building (?:production )?software|software engineering|"
+    r"software development|experience)?(?: experience)?",
+    re.I,
+)
+_AUTH = re.compile(
+    r"work authori[sz]|authori[sz]ed to work|sponsorship|\bvisa\b|"
+    r"eligible to work|right to work|citizenship|work permit",
+    re.I,
+)
+_EVAL = re.compile(
+    r"\b(?:evals?|evaluations?|golden datasets?|eval scorers?|regression suites?)\b", re.I
+)
+
+
+def general_years(text: str) -> bool:
+    return bool(_GENERAL.fullmatch(" ".join(_YEARS.sub("", text).strip(" .").split())))
+
+
+def tenure(
+    text: str, status: Status, cited: list[EvidenceRef], profile: Profile, note: str
+) -> tuple[Status, list[EvidenceRef], str]:
+    overall = judge_years(text, profile.years_experience)
+    history = check_history(text, profile.skill_history)
+    if history:
+        meets, ids, reason, exact = history
+        index = profile.evidence_index()
+        refs = [EvidenceRef(id=i, text=index[i], score=1.0) for i in ids]
+        if meets:
+            return "met", refs, reason
+        if overall != "missing" and (status != "missing" or exact):
+            return "partial", refs, reason
+        return "missing", refs, reason
+    if overall is None and not DURATION.search(text):
+        return status, cited, note
+    summary = profile.summary[0]
+    if overall is not None and general_years(text):
+        ref = EvidenceRef(id=summary.id, text=summary.text, score=1.0)
+        return overall, [ref], f"{profile.years_experience} years of overall technical experience."
+    if overall == "missing":
+        return "missing", cited, "Requested duration exceeds total technical experience."
+    if status == "met":
+        related = [e for e in cited if e.id.startswith(("exp.", "skill.", "proj.", "mil."))]
+        # WHY: enough total years with only the summary cited is unverified, not absent. "missing"
+        # here trips the knockout cap and hid good matches (Smartsheet: 80 -> 54).
+        # GOTCHA: a sum.* citation is usually dropped upstream (not retrieved per requirement).
+        total = EvidenceRef(id=summary.id, text=summary.text, score=1.0)
+        refs = related or ([total] if overall == "met" else [])
+        return ("partial" if refs else "missing"), refs, "Specialty duration is unverified."
+    return status, cited, note
+
+
+def eligibility(job: JobPosting, items: list[Assessment]) -> tuple[str, list[str]]:
+    cfg = load_ingest_config().prefilter
+    label, weight = geography(job, is_local(job, cfg), cfg.local_bonus)
+    checks = []
+    if not location_ok(job, cfg) or weight < 0:
+        checks.append("Confirm location eligibility: " + (job.location or "unspecified"))
+    for a in items:
+        r = a.requirement
+        if (
+            r.kind == "required"
+            and a.status != "met"
+            and r.category in {"location", "clearance", "education", "certification"}
+        ):
+            checks.append(r.text)
+    return label, checks
+
+
 def exact_skill_index(profile: Profile) -> list[tuple[str, str, re.Pattern[str]]]:
     """(skill id, chunk-style text, matcher) for every skill name and alias, longest first."""
     out: list[tuple[str, str, re.Pattern[str]]] = []
@@ -177,7 +254,10 @@ def build_fit_graph(deps: Deps) -> CompiledStateGraph[Any, Any, Any, Any]:
             key = r.text.strip().lower()
             if key and key not in seen and len(reqs) < MAX_REQUIREMENTS:
                 seen.add(key)
-                reqs.append(Requirement(id=f"r{len(reqs) + 1}", **r.model_dump()))
+                req = Requirement(id=f"r{len(reqs) + 1}", **r.model_dump())
+                if _AUTH.search(req.text) and req.category != "clearance":
+                    req.category = "location"
+                reqs.append(req)
         return {"requirements": reqs}
 
     skill_names = exact_skill_index(deps.profile)
@@ -185,6 +265,7 @@ def build_fit_graph(deps: Deps) -> CompiledStateGraph[Any, Any, Any, Any]:
     @node("retrieve_evidence", deps)
     def retrieve(state: State) -> State:
         ev: dict[str, list[EvidenceRef]] = {}
+        matched_skills: dict[str, set[str]] = {}
         for r in state["requirements"]:
             hits = search_evidence(deps.store, r.text, _PER_KIND)[:EVIDENCE_PER_REQ]
             refs = [EvidenceRef(id=h.id, text=h.text, score=round(h.score, 3)) for h in hits]
@@ -192,12 +273,32 @@ def build_fit_graph(deps: Deps) -> CompiledStateGraph[Any, Any, Any, Any]:
             # WHY: vector search alone missed Node.js for "two or more of .Net, NodeJS, Python,
             # Java, Ruby" (one embedding per requirement blurs a list of five languages).
             have = {e.id for e in refs}
-            for sid, text in exact_skill_hits(r.text, skill_names):
+            exact = exact_skill_hits(r.text, skill_names)
+            matched_skills[r.id] = {sid for sid, _ in exact}
+            for sid, text in exact:
                 if sid not in have:
                     refs.append(EvidenceRef(id=sid, text=text, score=1.0))
                     have.add(sid)
             ev[r.id] = refs
-        return {"evidence": ev}
+        job = state["job"].model_copy(update={"description": state["clean_text"]})
+        matcher = deps.matcher
+        vector = matcher.vectors([job])[0]
+        career = matcher.careers.match(job, vector, matcher.similarity(vector))
+        focus = matcher.careers.views[career.profile][2]
+        index = deps.profile.evidence_index()
+        for r in state["requirements"]:
+            refs = ev[r.id]
+            skills = matched_skills[r.id]
+            if _EVAL.search(r.text):
+                skills.add("skill.llm_evals")
+            linked = [b.id for b in deps.profile.all_bullets() if skills.intersection(b.skills)]
+            priority = sorted(linked, key=lambda sid: sid not in focus)[:3]
+            if r.category == "location":
+                priority.append("contact.location")
+            for sid in priority:
+                if not any(e.id == sid for e in refs):
+                    refs.append(EvidenceRef(id=sid, text=index[sid], score=1.0))
+        return {"evidence": ev, "career_profile": career.profile}
 
     @node("score_fit", deps)
     def score(state: State) -> State:
@@ -209,6 +310,8 @@ def build_fit_graph(deps: Deps) -> CompiledStateGraph[Any, Any, Any, Any]:
             # mark it unknown so the dashboard can say "open the posting" instead of scoring 0.
             return {
                 "fit": FitResult(
+                    scorer_version="v4",
+                    career_profile=state["career_profile"],
                     fit_score=0,
                     verdict="unknown",
                     verdict_line="Too little posting text to assess; open the original listing.",
@@ -218,58 +321,80 @@ def build_fit_graph(deps: Deps) -> CompiledStateGraph[Any, Any, Any, Any]:
                 )
             }
         # Token budget: the model sees requirements + retrieved evidence, not the posting again.
-        lines = [f"Role: {job.title} at {job.company}", "<requirements>"]
+        lines = [
+            f"Role: {job.title} at {job.company}",
+            f"Career profile: {state['career_profile']}",
+            f"Overall technical experience: {deps.profile.years_experience} years",
+            "<requirements>",
+        ]
         for r in reqs:
             lines.append(f"[{r.id}] ({r.kind}, {r.category}) {r.text}")
-            lines += [f"    - {e.id}: {e.text[:220]}" for e in ev.get(r.id, [])]
+            lines += [f"    - {e.id}: {e.text[:380]}" for e in ev.get(r.id, [])]
         lines.append("</requirements>")
         res = deps.llm.structured("score_fit", prompts.SCORE_FIT, "\n".join(lines), FitOut)
 
         by_req = {a.req_id: a for a in res.output.assessments}
         assessments: list[Assessment] = []
+        core: set[str] = set()
         for r in reqs:
             a = by_req.get(r.id)
             allowed = {e.id: e for e in ev.get(r.id, [])}
-            if a is None:
-                assessments.append(
-                    Assessment(requirement=r, status="missing", evidence=[], note="not assessed")
-                )
-                continue
             # Anti-hallucination: keep only IDs that were actually retrieved for this requirement.
-            cited = [allowed[i] for i in dict.fromkeys(a.evidence_ids) if i in allowed]
-            status = a.status
-            note = a.note
-            if r.category == "years_experience":
-                yrs = judge_years(r.text, deps.profile.years_experience)
-                if yrs and yrs != status:
-                    note = f"{deps.profile.years_experience} years vs asked: {r.text}"
-                    status = yrs
-                # GOTCHA: the years verdict is the code's, so the code supplies the evidence too.
-                # Before this, a model that judged "met" but cited nothing got downgraded to
-                # missing below, which then tripped the knockout cap (CentralReach scored 43).
-                if yrs and yrs != "missing" and not cited:
-                    summary = next((e for e in ev.get(r.id, []) if e.id == "sum.1"), None)
-                    cited = [
-                        summary
-                        or EvidenceRef(id="sum.1", text=deps.profile.summary[0].text, score=1.0)
-                    ]
+            cited = [allowed[i] for i in dict.fromkeys(a.evidence_ids if a else []) if i in allowed]
+            status: Status = a.status if a else "missing"
+            note = a.note if a else "not assessed"
+            if r.category == "years_experience" or DURATION.search(r.text):
+                status, cited, note = tenure(r.text, status, cited, deps.profile, note)
+            if _AUTH.search(r.text):
+                status, cited, note = (
+                    "missing",
+                    [],
+                    "Confirm authorization separately from residence.",
+                )
+            if r.kind == "required" and r.category in {
+                "technical_skill",
+                "tool",
+                "domain",
+                "years_experience",
+            }:
+                absent = deps.matcher.careers.gaps(r.text, extracted=True)
+                if absent:
+                    core.update(absent)
+                    if status == "met":
+                        status = "partial"
+                    note = "Unverified: " + ", ".join(absent)
             if status != "missing" and not cited:
                 status, note = "missing", f"no valid evidence cited ({note})"
             assessments.append(Assessment(requirement=r, status=status, evidence=cited, note=note))
 
+        technical = [
+            a
+            for a in assessments
+            if a.requirement.category in {"technical_skill", "tool", "domain"}
+        ]
+        experience = [a for a in assessments if a.requirement.category == "years_experience"]
         fit_score = compute_score(assessments, deps.profile.years_experience)
-        # GOTCHA: models sometimes return requirement IDs ("r7") as gaps; map them back to text.
-        req_text = {r.id: r.text for r in reqs}
-        gaps = [req_text.get(g.strip(), g.strip()) for g in res.output.top_gaps if g.strip()]
-        gaps = (
-            list(dict.fromkeys(gaps))[:3]
-            or [
-                a.requirement.text
-                for a in assessments
-                if a.status == "missing" and a.requirement.kind == "required"
-            ][:3]
-        )
+        if core:
+            fit_score = min(fit_score, KNOCKOUT_CAP)
+        geo, checks = eligibility(job, assessments)
+        # Model prose can disagree with the evidence checks. Derive gaps from final decisions.
+        gaps = [
+            a.requirement.text
+            for a in sorted(
+                assessments, key=lambda a: (a.requirement.kind != "required", a.status != "missing")
+            )
+            if a.status != "met" and a.requirement.category != "location"
+        ][:3]
         fit = FitResult(
+            scorer_version="v4",
+            technical_score=compute_score(technical) if technical else None,
+            experience_score=compute_score(experience, deps.profile.years_experience)
+            if experience
+            else None,
+            career_profile=state["career_profile"],
+            geography=geo,
+            eligibility_checks=checks,
+            core_gaps=sorted(core),
             fit_score=fit_score,
             verdict=verdict_for(fit_score),
             verdict_line=res.output.verdict_line.strip(),

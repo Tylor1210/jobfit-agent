@@ -1,0 +1,20 @@
+{
+ "schema": "BrowserAction",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 2276,
+ "usage": {
+  "input_tokens": 672,
+  "output_tokens": 209,
+  "cache_read_tokens": 1047,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Goal: find remote junior AI roles\nStep 7 of 15.\nCurrent page: https://careers.northwind.test/jobs/ai-support-engineer.html\nSteps so far:\n1. open_url(https://car",
+ "output": {
+  "tool": "finish",
+  "url": null,
+  "link_id": null,
+  "title": null,
+  "location": null,
+  "reason": "The one matching posting (remote, junior, AI) is already saved, and the remaining openings are not shown as relevant, so stopping now saves steps."
+ }
+}

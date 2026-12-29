@@ -11,7 +11,9 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from jobfit.ingest.careers import CareerMatch, CareerMatcher
 from jobfit.ingest.config import Prefilter
+from jobfit.ingest.ranking import RankDetails, details
 from jobfit.profile.chunks import build_chunks
 from jobfit.profile.models import Profile
 from jobfit.rag.embedder import Embedder, Vector
@@ -44,14 +46,22 @@ _REMOTE_WORDS = re.compile(
 class Verdict:
     verdict: str  # "pass" | "title" | "location" | "similarity"
     similarity: float | None = None
-    rank: float | None = None  # similarity + local bonus; candidates are scored in this order
+    rank: float | None = None
+    details: RankDetails | None = None
+    career: CareerMatch | None = None
+
+
+def _unhyphen(s: str) -> str:
+    return re.sub(r"[\s\-\u2010-\u2015]+", " ", s.lower())
 
 
 def title_ok(title: str, cfg: Prefilter) -> bool:
     t = f" {title.lower()} "
     if any(x in t for x in cfg.title_exclude):
         return False
-    return any(k in t for k in cfg.title_include)
+    # "Forward-Deployed Engineer" and "forward deployed" are the same title.
+    plain = _unhyphen(t)
+    return any(_unhyphen(k) in plain for k in cfg.title_include)
 
 
 def is_local(job: JobPosting, cfg: Prefilter) -> bool:
@@ -89,19 +99,30 @@ class ProfileMatcher:
     """Cosine similarity between a posting and the profile's centroid (summary + bullets)."""
 
     def __init__(self, profile: Profile, embedder: Embedder) -> None:
-        texts = [c.text for c in build_chunks(profile) if c.kind in ("summary", "bullet")]
-        vecs = np.stack(embedder.embed(texts))
+        self.years = profile.years_experience
+        chunks = [c for c in build_chunks(profile) if c.kind in ("summary", "bullet")]
+        vectors = embedder.embed([c.text for c in chunks])
+        self.careers = CareerMatcher(
+            profile, {c.id: v for c, v in zip(chunks, vectors, strict=True)}
+        )
+        vecs = np.stack(vectors)
         centroid = vecs.mean(axis=0)
         self._centroid: Vector = centroid / np.linalg.norm(centroid)
         self._embedder = embedder
 
-    def scores(self, jobs: list[JobPosting]) -> list[float]:
+    def vectors(self, jobs: list[JobPosting]) -> list[Vector]:
         if not jobs:
             return []
         # WHY: title twice + the first 1500 chars. Long postings are mostly boilerplate, which
         # pulls every embedding toward the same "generic job ad" point.
         texts = [f"{j.title}. {j.title}. {j.description[:1500]}" for j in jobs]
-        return [float(np.dot(v, self._centroid)) for v in self._embedder.embed(texts)]
+        return self._embedder.embed(texts)
+
+    def similarity(self, vector: Vector) -> float:
+        return float(np.dot(vector, self._centroid))
+
+    def scores(self, jobs: list[JobPosting]) -> list[float]:
+        return [self.similarity(v) for v in self.vectors(jobs)]
 
 
 def evaluate(jobs: list[JobPosting], cfg: Prefilter, matcher: ProfileMatcher) -> dict[str, Verdict]:
@@ -114,10 +135,17 @@ def evaluate(jobs: list[JobPosting], cfg: Prefilter, matcher: ProfileMatcher) ->
             out[j.id] = Verdict("location")
         else:
             survivors.append(j)
-    for j, sim in zip(survivors, matcher.scores(survivors), strict=True):
-        rank = sim + (cfg.local_bonus if is_local(j, cfg) else 0.0)
+    for j, vector in zip(survivors, matcher.vectors(survivors), strict=True):
+        sim = matcher.similarity(vector)
+        career = matcher.careers.match(j, vector, sim)
+        signals = details(j, matcher.years, is_local(j, cfg), cfg.local_bonus)
+        rank = sim + signals.location_delta + signals.experience_delta + career.adjustment
         out[j.id] = Verdict(
-            "pass" if sim >= cfg.min_similarity else "similarity", round(sim, 4), round(rank, 4)
+            "pass" if sim >= cfg.min_similarity else "similarity",
+            round(sim, 4),
+            round(rank, 4),
+            signals,
+            career,
         )
     # WHY: companies post one role once per city ("Forward Deployed Engineer (New York)",
     # "... (Atlanta)"). Scoring each copy spends the daily budget on the same answer. Keep the
@@ -129,7 +157,7 @@ def evaluate(jobs: list[JobPosting], cfg: Prefilter, matcher: ProfileMatcher) ->
             continue
         key = (by_id[jid].company.lower(), base_title(by_id[jid].title))
         if key in best:
-            out[jid] = Verdict("duplicate", v.similarity, v.rank)
+            out[jid] = Verdict("duplicate", v.similarity, v.rank, v.details, v.career)
         else:
             best.add(key)
     return out

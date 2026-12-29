@@ -1,0 +1,20 @@
+{
+ "schema": "BrowserAction",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 1476,
+ "usage": {
+  "input_tokens": 442,
+  "output_tokens": 55,
+  "cache_read_tokens": 1047,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Goal: find remote junior AI roles\nStep 3 of 15.\nCurrent page: https://careers.northwind.test/openings.html\nSteps so far:\n1. open_url(https://careers.northwind.t",
+ "output": {
+  "tool": "click_link",
+  "url": null,
+  "link_id": 1,
+  "title": null,
+  "location": null,
+  "reason": "The Junior AI Support Engineer remote listing matches the goal, so I'll open its full description."
+ }
+}

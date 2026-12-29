@@ -1,5 +1,5 @@
 # Daily job ingestion: fetch boards, close expired postings, prefilter, score the top N.
-# Runs at 11:00 UTC (~6 AM Eastern in winter, 7 AM in summer). Also runnable by hand.
+# Eastern-day deduplication in Postgres. Manual dispatch forces a fresh collection.
 # Required repo secrets: DATABASE_URL, ANTHROPIC_API_KEY (or GROQ_API_KEY with LLM_PROVIDER=groq). Optional:
 # LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY, USAJOBS_API_KEY, USAJOBS_EMAIL, ADZUNA_APP_ID,
 # ADZUNA_APP_KEY. Optional repo variables: LLM_PROVIDER, LANGFUSE_BASE_URL, DAILY_COST_CAP_USD.
@@ -10,7 +10,9 @@ name: daily-ingest
 
 on:
   schedule:
-    - cron: "0 11 * * *"
+    - cron: "17 9 * * *"
+    - cron: "37 15 * * *"
+    - cron: "17 22 * * *"
   workflow_dispatch:
     inputs:
       top:
@@ -27,7 +29,43 @@ permissions:
   contents: read
 
 jobs:
-  ingest:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      process: ${{ steps.fetch.outputs.process }}
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      USAJOBS_API_KEY: ${{ secrets.USAJOBS_API_KEY }}
+      USAJOBS_EMAIL: ${{ secrets.USAJOBS_EMAIL }}
+      ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+      ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install
+        run: uv sync --frozen --no-dev
+      - name: Collect and persist postings
+        id: fetch
+        run: |
+          args=(--collect-only)
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then args+=(--daily); fi
+          rc=0
+          uv run jobfit ingest "${args[@]}" > "$RUNNER_TEMP/collection.json" || rc=$?
+          cat "$RUNNER_TEMP/collection.json"
+          if [[ $rc == 0 || $rc == 2 ]]; then
+            jq -r '"process=\(.process)"' "$RUNNER_TEMP/collection.json" >> "$GITHUB_OUTPUT"
+          fi
+          exit "$rc"
+
+  process:
+    needs: collect
+    # Partial collection remains visible as a failure. Process successes and keep mail independent.
+    if: ${{ !cancelled() && (needs.collect.outputs.process == 'true' || needs.collect.result == 'failure') }}
     runs-on: ubuntu-latest
     timeout-minutes: 45  # Groq free tier rate limits make scoring slow on purpose
     env:
@@ -37,10 +75,6 @@ jobs:
       LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
       LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
       LANGFUSE_BASE_URL: ${{ vars.LANGFUSE_BASE_URL || 'https://cloud.langfuse.com' }}
-      USAJOBS_API_KEY: ${{ secrets.USAJOBS_API_KEY }}
-      USAJOBS_EMAIL: ${{ secrets.USAJOBS_EMAIL }}
-      ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
-      ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
       LLM_PROVIDER: ${{ vars.LLM_PROVIDER }}  # empty = config/models.yaml default
       DAILY_COST_CAP_USD: ${{ vars.DAILY_COST_CAP_USD || '1.00' }}
       FASTEMBED_CACHE_PATH: /home/runner/.cache/fastembed  # no ~ expansion in env
@@ -60,16 +94,14 @@ jobs:
       - name: Install
         run: uv sync --frozen --no-dev
 
-      - name: Migrate
-        run: uv run jobfit db migrate
-
-      - name: Ingest
+      - name: Filter and score pending jobs
+        if: needs.collect.outputs.process == 'true'
+        env:
+          TOP: ${{ inputs.top }}
         run: |
-          if [ -n "${{ inputs.top }}" ]; then
-            uv run jobfit ingest --top "${{ inputs.top }}"
-          else
-            uv run jobfit ingest
-          fi
+          args=(--process-only)
+          if [[ -n "$TOP" ]]; then args+=(--top "$TOP"); fi
+          uv run jobfit ingest "${args[@]}"
       - name: Mail sync
         # WHY continue-on-error: an expired mail token must never fail the job ingest above.
         # CONSTRAINT: this repo's Actions logs are public. The sync logs counts per account

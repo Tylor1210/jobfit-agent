@@ -33,6 +33,15 @@ stale_days: 7
 prefilter:
   # Case-insensitive substrings of the job title. At least one must match.
   title_include:
+    # Customer-facing engineering and implementation
+    - forward deployed
+    - solutions engineer
+    - solution engineer
+    - solutions architect
+    - solution architect
+    - implementation
+    - integration
+    - configuration
     # Software engineering
     - software engineer
     - software developer

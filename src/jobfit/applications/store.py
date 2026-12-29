@@ -33,8 +33,8 @@ APP_TO_STAGE = {
 
 def stage_after(current: str, target: str) -> str | None:
     """The job card stage to set, or None to leave it. Only moves forward; never touches a card
-    Tylor parked in rejected/closed by hand unless email says rejected."""
-    if current == target:
+    Tylor parked in rejected/closed by hand unless email says rejected, and never a declined one."""
+    if current in (target, "declined"):
         return None
     if target == "rejected":
         return None if current in ("offer",) else "rejected"

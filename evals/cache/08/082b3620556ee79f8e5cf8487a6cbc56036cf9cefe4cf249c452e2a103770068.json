@@ -1,0 +1,20 @@
+{
+ "schema": "BrowserAction",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 2646,
+ "usage": {
+  "input_tokens": 104,
+  "output_tokens": 54,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 1047
+ },
+ "prompt_head": "Goal: find remote junior AI roles\nStep 1 of 15.\nCurrent page: (none)\nSteps so far:\n(none)\nSaved postings:\n(none)\n\n<page>\nNo page loaded yet.\nStart URL: https://",
+ "output": {
+  "tool": "open_url",
+  "url": "https://careers.northwind.test/index.html",
+  "link_id": null,
+  "title": null,
+  "location": null,
+  "reason": "Load the company careers start page to find job listings matching the goal."
+ }
+}

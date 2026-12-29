@@ -17,6 +17,8 @@ Vite + React + TS frontend. Everything must stay on free tiers.
 - `uv run jobfit add URL` or `add --text FILE --company X --title Y` manual posting + score
 - `uv run jobfit rescore [--limit N]` rescore jobs scored against an older profile (fits carry a
   `profile_version` hash of master_profile.yaml). The daily run also catches up `rescore_per_run`.
+- `uv run jobfit browse URL --goal "..." [--company X] [--max-steps N<=15] [--no-score]` careers-page
+  browser agent (`ingest/sources/browser.py`), source `browser`, then the normal pipeline.
 - `make eval` (replay recorded LLM calls, call the API only on a miss) / `make eval-record` (re-record
   after prompt or model changes, needs a key) / `make eval-replay` (CI, no key). Gate: exit 1 on
   any hallucinated claim in final drafts, failed injection case, or errored case.
@@ -29,7 +31,8 @@ Vite + React + TS frontend. Everything must stay on free tiers.
   UI dev with hot reload: `jobfit serve` + `cd web && npm run dev` (Vite on :5173 proxies /api).
 - Mail: `uv run jobfit mail auth LABEL` (Gmail OAuth, writes token to .env), `mail backfill
   [--days 90]`, `mail sync` (daily workflow step), `mail summary`. Setup: MAIL_SETUP.md.
-- `uv run jobfit eval --suite fit|mail|all` (default all). Mail cases: `evals/mail/cases.yaml`.
+- `uv run jobfit eval --suite fit|mail|browser|all` (default all). Browser cases:
+  `evals/browser/cases.yaml` + fictional sites in `evals/browser/sites/`. Mail cases: `evals/mail/cases.yaml`.
 - `uv run playwright install chromium` once, for PDF rendering and `-m render` tests
 - On this Mac use `/opt/homebrew/bin/uv` (the one in ~/.local/bin is x86_64 and won't run).
 
@@ -67,6 +70,9 @@ Vite + React + TS frontend. Everything must stay on free tiers.
 - No LinkedIn/Indeed scraping. Only public job-board APIs. `ingest/manual.py` refuses those hosts.
 - Remotive / Remote OK terms: keep their job URL as the link and credit them as the source.
 - A failed fetch never closes jobs. Auto-close only moves New/Shortlisted cards to Closed.
+- `declined` stage = Tylor turned it down (`rejected` = the company did). Declined jobs are never scored
+  or reopened, and later reposts (same company + title) are declined too. Restoring undoes both.
+  "Too senior" (`ingest/ranking.py:too_senior`) is a title label and sort order, not a score change.
 - Model names and secrets come from `jobfit.config.Settings`, never hardcoded.
 - Unit tests and CI run offline: use `HashEmbedder` / `InMemoryStore` / `FakeProvider`, mark DB tests
   `@pytest.mark.db` and Chromium tests `@pytest.mark.render`.

@@ -1,0 +1,159 @@
+{
+ "schema": "FitOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 16867,
+ "usage": {
+  "input_tokens": 7976,
+  "output_tokens": 4223,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 1160
+ },
+ "prompt_head": "Role: Forward Deployed Engineer (Fort Lauderdale/Miami) at TribalScale\nCareer profile: Forward deployed engineering\nOverall technical experience: 4 years\n<requi",
+ "output": {
+  "assessments": [
+   {
+    "req_id": "r1",
+    "status": "met",
+    "evidence_ids": [
+     "sum.1",
+     "exp.tycodes.7"
+    ],
+    "note": "Shows 4+ years building and shipping end-to-end AI agent systems, including a deployed LangGraph agent."
+   },
+   {
+    "req_id": "r2",
+    "status": "met",
+    "evidence_ids": [
+     "skill.python",
+     "skill.typescript",
+     "exp.tycodes.9"
+    ],
+    "note": "Python and TypeScript are both listed, with a TypeScript dashboard shipped in production."
+   },
+   {
+    "req_id": "r3",
+    "status": "met",
+    "evidence_ids": [
+     "skill.icm",
+     "skill.langfuse",
+     "exp.tycodes.7",
+     "exp.tycodes.10"
+    ],
+    "note": "Shows context pipelines, tracing, tool use, and human approval controls for agents."
+   },
+   {
+    "req_id": "r4",
+    "status": "met",
+    "evidence_ids": [
+     "exp.tycodes.7",
+     "exp.tycodes.1"
+    ],
+    "note": "Built agent pipelines with tool use and human approval; explicit reflection and recovery loops are not shown."
+   },
+   {
+    "req_id": "r5",
+    "status": "met",
+    "evidence_ids": [
+     "skill.langgraph",
+     "exp.tycodes.7"
+    ],
+    "note": "Built a LangGraph agent with state-machine orchestration and a human approval step."
+   },
+   {
+    "req_id": "r6",
+    "status": "met",
+    "evidence_ids": [
+     "skill.llm_evals",
+     "exp.tycodes.8"
+    ],
+    "note": "Built an eval suite with record/replay gates in CI and injection test cases."
+   },
+   {
+    "req_id": "r7",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.prompt_engineering",
+     "exp.tycodes.12",
+     "skill.structured_outputs",
+     "skill.tool_calling"
+    ],
+    "note": "Covers retrieval, prompting, and tool use, but explicit model-selection and memory trade-offs are not shown."
+   },
+   {
+    "req_id": "r8",
+    "status": "met",
+    "evidence_ids": [
+     "skill.langfuse"
+    ],
+    "note": "Uses Langfuse tracing to observe and diagnose AI system behavior."
+   },
+   {
+    "req_id": "r9",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.anthropic_api",
+     "skill.openai_api",
+     "exp.tycodes.12",
+     "exp.tycodes.10"
+    ],
+    "note": "Shows API and database work, but distributed systems and cloud infrastructure depth are not evidenced."
+   },
+   {
+    "req_id": "r10",
+    "status": "met",
+    "evidence_ids": [
+     "exp.linkme.4",
+     "exp.linkme.5"
+    ],
+    "note": "Managed enterprise client accounts and ran live client product demos."
+   },
+   {
+    "req_id": "r11",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence of explaining AI system behavior, risks, or trade-offs to others in writing or speech."
+   },
+   {
+    "req_id": "r12",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence of travel for client workshops or on-site delivery; location shows only residence."
+   },
+   {
+    "req_id": "r13",
+    "status": "met",
+    "evidence_ids": [
+     "exp.tycodes.7",
+     "skill.claude_code"
+    ],
+    "note": "Built a LangGraph agent and uses Claude Code for sub-agent orchestration."
+   },
+   {
+    "req_id": "r14",
+    "status": "met",
+    "evidence_ids": [
+     "skill.rag",
+     "skill.hybrid_search",
+     "exp.tycodes.12",
+     "exp.tycodes.11"
+    ],
+    "note": "Built RAG and hybrid retrieval with pgvector; fine-tuning and model routing are not shown."
+   },
+   {
+    "req_id": "r15",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.tycodes.5",
+     "skill.wrangler"
+    ],
+    "note": "Deployed on Cloudflare Workers, which is edge cloud, but AWS, Azure, or Google Cloud is not shown."
+   }
+  ],
+  "verdict_line": "The candidate strongly matches the core agent engineering and AI evaluation requirements, with gaps in travel, stakeholder communication evidence, and major cloud platform experience.",
+  "top_gaps": [
+   "Travel for client workshops or on-site delivery is not shown",
+   "Explaining AI system behavior, risks, and trade-offs to stakeholders is not evidenced",
+   "AWS, Azure, or Google Cloud experience is not shown; Cloudflare edge work is partial"
+  ]
+ }
+}

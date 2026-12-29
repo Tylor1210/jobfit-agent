@@ -1,0 +1,154 @@
+{
+ "schema": "ResumeOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 17045,
+ "usage": {
+  "input_tokens": 4462,
+  "output_tokens": 5047,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 1752
+ },
+ "prompt_head": "Job: Forward Deployed Engineer (Fort Lauderdale/Miami) at TribalScale\n<requirements>\n- (required) Professional experience building and deploying production-grad",
+ "output": {
+  "summary": "Systems architect focused on AI agent engineering, with 4+ years building full-stack platforms and automation tools. Built Job Fit Agent, a LangGraph system with RAG on pgvector and a human approval step, shipped with Langfuse tracing and a daily cost cap. Enforced evidence-cited outputs with an eval suite that gates CI on zero unsupported claims. Customer-facing work in client onboarding and sales adds direct stakeholder experience.",
+  "summary_evidence_ids": [
+   "sum.1",
+   "exp.tycodes.7",
+   "exp.tycodes.8",
+   "exp.tycodes.9"
+  ],
+  "skill_rows": [
+   {
+    "label": "Agent orchestration and evals",
+    "skill_ids": [
+     "skill.langgraph",
+     "skill.llm_evals",
+     "skill.langfuse",
+     "skill.human_in_the_loop",
+     "skill.icm",
+     "skill.tool_calling",
+     "skill.prompt_injection_defense",
+     "skill.cost_controls"
+    ]
+   },
+   {
+    "label": "Retrieval and model APIs",
+    "skill_ids": [
+     "skill.rag",
+     "skill.hybrid_search",
+     "skill.structured_outputs",
+     "skill.prompt_engineering",
+     "skill.anthropic_api",
+     "skill.openai_api",
+     "skill.claude_code"
+    ]
+   },
+   {
+    "label": "Languages and backend",
+    "skill_ids": [
+     "skill.python",
+     "skill.typescript",
+     "skill.fastapi",
+     "skill.postgresql",
+     "skill.cloudflare",
+     "skill.docker",
+     "skill.github_actions"
+    ]
+   }
+  ],
+  "jobs": [
+   {
+    "job_id": "exp.tycodes",
+    "bullets": [
+     {
+      "text": "Built Job Fit Agent in LangGraph, which scores job postings with RAG on pgvector and drafts tailored documents behind a human approval step.",
+      "source_ids": [
+       "exp.tycodes.7"
+      ]
+     },
+     {
+      "text": "Built an eval suite with record/replay gates that block CI unless final drafts have zero unsupported claims and both prompt injection tests pass.",
+      "source_ids": [
+       "exp.tycodes.8"
+      ]
+     },
+     {
+      "text": "Shipped the agent with FastAPI, a React/TypeScript dashboard, Postgres, Langfuse tracing, a daily cost cap, Docker, and GitHub Actions CI with 180+ tests and strict typing.",
+      "source_ids": [
+       "exp.tycodes.9"
+      ]
+     },
+     {
+      "text": "Built a staged Python ICM pipeline that finds local businesses via Google Places, tests whether Google AI answers name them, and drafts outreach only after human approval.",
+      "source_ids": [
+       "exp.tycodes.10"
+      ]
+     },
+     {
+      "text": "Built SpecCopilot's hybrid retrieval, fusing Postgres full-text search and pgvector semantic search with Reciprocal Rank Fusion, then reranking with a FlashRank cross-encoder.",
+      "source_ids": [
+       "exp.tycodes.12"
+      ]
+     },
+     {
+      "text": "Built SpecCopilot, a full-stack RAG workbench on FastAPI, PostgreSQL with pgvector, and Next.js that answers spec questions with inline citations to exact source spans.",
+      "source_ids": [
+       "exp.tycodes.11"
+      ]
+     },
+     {
+      "text": "Made SpecCopilot refuse to answer when no retrieved passage clears a confidence threshold, and streamed grounded answers over Server-Sent Events.",
+      "source_ids": [
+       "exp.tycodes.13"
+      ]
+     },
+     {
+      "text": "Built tycodes.app, an AI demo generator on Cloudflare Workers, Workflows, R2, and D1, with a 6-stage agent pipeline and automated verification of pricing and claims.",
+      "source_ids": [
+       "exp.tycodes.1"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "exp.linkme",
+    "bullets": [
+     {
+      "text": "Built and maintained profiles for high-value enterprise accounts on the Linkme platform.",
+      "source_ids": [
+       "exp.linkme.4"
+      ]
+     },
+     {
+      "text": "Created product demos for outreach and live client demos.",
+      "source_ids": [
+       "exp.linkme.5"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "exp.71lbs",
+    "bullets": [
+     {
+      "text": "Secured 50+ qualified meetings per month as a top performer, and set an organizational record of 120+ booked meetings in one month at 15%+ conversion.",
+      "source_ids": [
+       "exp.71lbs.1"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "mil.flarng",
+    "bullets": [
+     {
+      "text": "Managed $100M+ in federal inventory across 12 regional sites serving 8,000+ personnel daily, with 100% audit accuracy while cutting processing times by 35%.",
+      "source_ids": [
+       "mil.flarng.1"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

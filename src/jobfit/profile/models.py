@@ -10,6 +10,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from jobfit.profile.history import SkillPeriod
+
 
 class _Strict(BaseModel):
     # WHY: forbid unknown keys so a YAML typo fails loudly instead of silently dropping a fact.
@@ -90,6 +92,8 @@ class Certification(_Strict):
 
 
 class Profile(_Strict):
+    history_notes: dict[str, str] = Field(default_factory=dict)
+    skill_history: list[SkillPeriod] = Field(default_factory=list)
     contact: Contact
     years_experience: int
     summary: list[SummaryItem]
@@ -112,6 +116,7 @@ class Profile(_Strict):
     def evidence_index(self) -> dict[str, str]:
         """Map every citable ID to a short human-readable text. Used by verify and the dashboard."""
         idx: dict[str, str] = {s.id: s.text for s in self.summary}
+        idx.update(self.history_notes)
         idx["contact.location"] = f"Based in {self.contact.location}"
         for cat in self.skills:
             for sk in cat.items:

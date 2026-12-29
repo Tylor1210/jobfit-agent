@@ -28,6 +28,8 @@ class Hit:
 
 
 class VectorStore(Protocol):
+    embedder: Embedder
+
     def upsert(self, chunks: Sequence[Chunk]) -> int: ...
     def search(self, query: str, k: int = 5, kinds: Sequence[str] | None = None) -> list[Hit]: ...
     def search_many(self, query: str, per_kind: dict[str, int]) -> list[Hit]: ...
@@ -51,22 +53,22 @@ def search_evidence(
 
 class InMemoryStore:
     def __init__(self, embedder: Embedder) -> None:
-        self._embedder = embedder
+        self.embedder = embedder
         self._rows: dict[str, tuple[Chunk, Vector]] = {}
 
     def upsert(self, chunks: Sequence[Chunk]) -> int:
-        m = self._embedder.name
+        m = self.embedder.name
         todo = [
             c
             for c in chunks
             if c.id not in self._rows or self._rows[c.id][0].content_hash(m) != c.content_hash(m)
         ]
-        for c, v in zip(todo, self._embedder.embed([c.text for c in todo]), strict=True):
+        for c, v in zip(todo, self.embedder.embed([c.text for c in todo]), strict=True):
             self._rows[c.id] = (c, v)
         return len(todo)
 
     def _scored(self, query: str) -> list[Hit]:
-        q = self._embedder.embed_query(query)
+        q = self.embedder.embed_query(query)
         hits = [Hit(c.id, c.kind, c.text, float(np.dot(q, v))) for c, v in self._rows.values()]
         return sorted(hits, key=lambda h: h.score, reverse=True)
 
@@ -88,16 +90,16 @@ class PgVectorStore:
         from pgvector.psycopg import register_vector
 
         self._db = SharedConnection(dsn, on_connect=register_vector)
-        self._embedder = embedder
+        self.embedder = embedder
         self._table = table
 
     def upsert(self, chunks: Sequence[Chunk]) -> int:
-        m = self._embedder.name
+        m = self.embedder.name
         t = self._table
         with self._db.use() as conn:
             existing = dict(conn.execute(f"select id, content_hash from {t}").fetchall())
             todo = [c for c in chunks if existing.get(c.id) != c.content_hash(m)]
-            vecs = self._embedder.embed([c.text for c in todo]) if todo else []
+            vecs = self.embedder.embed([c.text for c in todo]) if todo else []
             with conn.transaction(), conn.cursor() as cur:
                 for c, v in zip(todo, vecs, strict=True):
                     cur.execute(
@@ -115,7 +117,7 @@ class PgVectorStore:
         return len(todo)
 
     def search(self, query: str, k: int = 5, kinds: Sequence[str] | None = None) -> list[Hit]:
-        q = self._embedder.embed_query(query)
+        q = self.embedder.embed_query(query)
         kl = list(kinds) if kinds else None
         rows = self._db.run(
             lambda c: c.execute(
@@ -130,7 +132,7 @@ class PgVectorStore:
 
     def search_many(self, query: str, per_kind: dict[str, int]) -> list[Hit]:
         """Top k per kind in one round trip (window function) instead of one query per kind."""
-        q = self._embedder.embed_query(query)
+        q = self.embedder.embed_query(query)
         kinds, ks = list(per_kind), list(per_kind.values())
         rows = self._db.run(
             lambda c: c.execute(

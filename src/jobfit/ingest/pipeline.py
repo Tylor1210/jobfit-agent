@@ -42,6 +42,50 @@ class IngestReport:
     notes: list[str] = field(default_factory=list)
 
 
+def _collect(store: IngestStore, cfg: IngestConfig, srcs: list[Source], rep: IngestReport) -> None:
+    # 1-2. fetch + sync + close
+    with make_client() as client:
+        for src in srcs:
+            total = SyncStats()
+            try:
+                for batch in src.fetch(client):
+                    total.add(store.sync_batch(batch))
+                if src.name in SEARCH_SOURCES and not total.errors:
+                    total.closed += store.close_stale(src.name, cfg.stale_days)
+            except Exception as e:  # DB hiccup on one source: log it, keep going
+                log.exception("%s sync failed", src.name)
+                total.errors.append(f"sync failed: {type(e).__name__}: {str(e)[:200]}")
+            rep.per_source[src.name] = total
+            log.info("%s: %s", src.name, total)
+    if any(s.errors for s in rep.per_source.values()):
+        rep.status = "partial"
+
+
+def collect_only(
+    store: IngestStore,
+    cfg: IngestConfig,
+    sources: list[Source],
+    notes: list[str],
+    *,
+    request_processing: bool = False,
+) -> IngestReport:
+    """Commit and log collection before any profile, embedding or provider setup."""
+    if not sources:
+        raise ValueError("No configured sources to collect")
+    rep = IngestReport(store.start_run(), notes=notes)
+    try:
+        _collect(store, cfg, sources, rep)
+        if request_processing and any(not s.errors or s.fetched for s in rep.per_source.values()):
+            rep.notes.append("process requested")
+    except Exception:
+        rep.status = "failed"
+        raise
+    finally:
+        # A lost completion record must fail this step so recovery can retry.
+        _finish(store, rep.run_id, rep, strict=True)
+    return rep
+
+
 def run_ingest(
     deps: Deps,
     store: IngestStore,
@@ -57,29 +101,20 @@ def run_ingest(
 ) -> IngestReport:
     run_id = store.start_run()
     rep = IngestReport(run_id)
-    spent_before = deps.llm.ledger.spent_today()
+    spent_before = None
     try:
         srcs, notes = (
             (sources, []) if sources is not None else build_sources(cfg, watchlist, keys, only)
         )
         rep.notes += notes
 
-        # 1-2. fetch + sync + close
-        with make_client() as client:
-            for src in srcs:
-                total = SyncStats()
-                try:
-                    for batch in src.fetch(client):
-                        total.add(store.sync_batch(batch))
-                    if src.name in SEARCH_SOURCES:
-                        total.closed += store.close_stale(src.name, cfg.stale_days)
-                except Exception as e:  # DB hiccup on one source: log it, keep going
-                    log.exception("%s sync failed", src.name)
-                    total.errors.append(f"sync failed: {type(e).__name__}: {str(e)[:200]}")
-                rep.per_source[src.name] = total
-                log.info("%s: %s", src.name, total)
-        if any(s.errors for s in rep.per_source.values()):
-            rep.status = "partial"
+        if srcs:
+            _collect(store, cfg, srcs, rep)
+        else:
+            rep.notes.append("process pending jobs")
+
+        if declined := store.decline_reposts():
+            rep.notes.append(f"{declined} reposts of declined roles skipped")
 
         # 3. prefilter (string checks first; only survivors get embedded)
         pending = store.unprefiltered()
@@ -92,6 +127,7 @@ def run_ingest(
         # 4. score the best new candidates, then 5. catch up jobs scored against an older
         # profile (new resume). New jobs go first: they have no score at all.
         if score:
+            spent_before = deps.llm.ledger.spent_today()
             new = store.candidates(top_n if top_n is not None else cfg.score_top_n)
             capped = score_batch(new, deps, rep, rep.scored)
             if not capped and cfg.rescore_per_run > 0:
@@ -106,14 +142,15 @@ def run_ingest(
     finally:
         # GOTCHA: this bookkeeping must never raise over the error that got us here.
         try:
-            rep.spend_usd = round(deps.llm.ledger.spent_today() - spent_before, 6)
+            if spent_before is not None:
+                rep.spend_usd = round(deps.llm.ledger.spent_today() - spent_before, 6)
         except Exception:
             log.exception("could not read spend")
         _finish(store, run_id, rep)
     return rep
 
 
-def _finish(store: IngestStore, run_id: int, rep: IngestReport) -> None:
+def _finish(store: IngestStore, run_id: int, rep: IngestReport, *, strict: bool = False) -> None:
     try:
         store.finish_run(
             run_id,
@@ -125,6 +162,8 @@ def _finish(store: IngestStore, run_id: int, rep: IngestReport) -> None:
             notes=[*rep.notes, f"prefilter {rep.prefilter}"],
         )
     except Exception:
+        if strict:
+            raise
         log.exception("could not record ingest run %s", run_id)
 
 
@@ -142,6 +181,7 @@ def score_batch(
             rep.notes.append(f"stopped at {why}; remaining jobs stay queued: {err[:200]}")
             return True
         if err:
+            rep.status = "partial"
             rep.notes.append(f"{job.id}: {err}")
             continue
         fit = out["fit"]

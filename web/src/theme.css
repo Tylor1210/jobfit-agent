@@ -175,6 +175,29 @@ label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px
 .card .meta { font-size: 12px; color: var(--muted); margin-top: 6px; display: flex; flex-direction: column; gap: 2px; }
 .card .chips { margin-top: 8px; display: flex; gap: 4px; flex-wrap: wrap; }
 .card.closed { opacity: 0.6; }
+.card-foot { grid-column: 1 / -1; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
+.card-foot .chips { margin-top: 0; min-width: 0; }
+.card-action { flex: none; padding: 3px 7px; font-size: 11px; gap: 4px; background: transparent; color: var(--muted); }
+.card-action:hover:not(:disabled) { color: var(--text); }
+
+/* ---- decline ---- */
+.reasons { display: flex; flex-wrap: wrap; gap: 6px; }
+.reasons button { padding: 4px 8px; font-size: 12px; }
+.reasons button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.undo-why { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.undo-bar {
+  position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 30;
+  width: min(620px, calc(100vw - 32px)); padding: 12px 14px;
+  display: flex; flex-direction: column; gap: 10px;
+  background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius);
+  box-shadow: var(--shadow); animation: undo-in 0.18s ease-out;
+}
+.undo-head { display: flex; align-items: center; gap: 8px; }
+.undo-head > span { flex: 1; min-width: 0; }
+.icon-btn { padding: 7px; }
+@keyframes undo-in { from { opacity: 0; transform: translate(-50%, 8px); } }
+@media (prefers-reduced-motion: reduce) { .undo-bar { animation: none; } }
+
 .history { border: 1px dashed var(--border-strong); border-radius: var(--radius); }
 .history-head {
   width: 100%; display: flex; align-items: center; gap: 6px; background: transparent; border: 0;

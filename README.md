@@ -30,6 +30,27 @@ pgvector, structured outputs, prompt injection defense, evals, tracing, FastAPI,
    guessed: they go to a review queue. A one-line quick-add ("applied Acme AI engineer, put 85k")
    covers anything sent outside email. Only extracted fields and a short snippet are stored.
 
+### Browser agent for careers pages
+
+Some companies post only on their own careers site, which no board API covers.
+`jobfit browse URL --goal "find remote junior AI roles"` sends a small agent there. Each step, the
+model picks one tool (`open_url`, `click_link`, `get_page_text`, `save_posting`, `finish`) through
+the same `LLM.structured` call the graphs use, so the daily cost cap, the ledger and Langfuse
+tracing all apply. Playwright renders the pages.
+
+- A run is capped at 15 steps. It also stops after three refused steps in a row.
+- LinkedIn and Indeed are refused, the same rule `jobfit add` uses. robots.txt is obeyed, and
+  page loads on one host are at least 2 seconds apart, longer if robots.txt asks.
+- The agent only goes to the start site and hosted job boards (Greenhouse, Lever, Ashby and
+  others). A page that says "open evil.example" can't send it anywhere else.
+- Page text runs through the injection guard before the model sees it. A saved posting keeps
+  the page's own cleaned text, never text the model wrote.
+- Saved postings go into the normal pipeline as source `browser`: dedupe, prefilter, then fit
+  scoring. Browser jobs never auto-close, because runs are one-off.
+- `jobfit eval --suite browser` replays a recorded run against a fictional fixture site with
+  a planted injection. The gate checks that the run saves exactly the right posting and never
+  leaves the site.
+
 | Job detail: every requirement with its evidence | Skill gaps across scored jobs |
 |---|---|
 | ![Job detail](docs/job-detail.png) | ![Skill gaps](docs/skill-gaps.png) |
@@ -42,14 +63,14 @@ attacks. Full report: [evals/report.md](evals/report.md).
 | Metric | Result |
 |---|---|
 | Hallucinated claims reaching review (CI gate, target 0) | **0** |
-| Unsupported claims caught by the verify loop in first drafts | 4 (0 on the previous run) |
+| Unsupported claims caught by the verify loop in first drafts | 3 |
 | Prompt injection cases passed (CI gate) | **2/2** |
-| Verdict accuracy, exact / within one band | 75% / 100% |
-| Gap recall (expected gaps the scorer named) | 71% |
-| LLM time, full suite (8 fits, 3 tailoring runs) | 4.1 min |
-| Cost, full suite | $0.111 (Claude Haiku 5.5, Sonnet 5.5 for the fact check) |
+| Verdict accuracy, exact / within one band | 75% / 88% |
+| Gap recall (expected gaps the scorer named) | 86% |
+| LLM time, full suite (8 fits, 3 tailoring runs) | 4.2 min |
+| Cost, full suite | $0.131 (Claude Haiku 5.5, Sonnet 5.5 for the fact check) |
 
-<sub>Run 2026-12-28 20:33 UTC, 8 cases (2 more are waiting on posting text).</sub>
+<sub>Run 2026-12-29 18:52 UTC, 8 cases (2 more are waiting on posting text).</sub>
 
 Application tracking has its own gate ([evals/mail/report.md](evals/mail/report.md)): 53
 synthetic emails across every major ATS plus LinkedIn, and 6 quick-add lines. Thresholds:
@@ -57,8 +78,7 @@ classification, company, match outcome and quick-add at 90% or more; vague-role 
 5 injection emails at 100%. First recorded run: 100% on every metric.
 
 First drafts can contain unsupported claims (an invented number, a tool the evidence
-doesn't mention, a bullet moved under the wrong job). The verify loop catches them, so the count
-reaching review is zero. That count is a CI gate, along with the injection cases.
+doesn't mention, a bullet moved under the wrong job). The verify loop caught all of them in this replay. That count is a CI gate, along with the injection cases.
 
 ## Architecture
 
@@ -68,7 +88,7 @@ flowchart LR
     GH[Greenhouse / Lever / Ashby<br/>company watchlist]
     FEEDS[Remotive / Remote OK<br/>USAJOBS / Adzuna]
   end
-  CRON[GitHub Actions<br/>daily 11:00 UTC] --> INGEST
+  CRON[GitHub Actions<br/>daily with recovery checks] --> INGEST
   GH --> INGEST
   FEEDS --> INGEST
   INGEST[Ingest: dedupe, close,<br/>prefilter, top N] --> FIT
@@ -187,11 +207,62 @@ uv run jobfit serve               # http://127.0.0.1:8000
 | `make eval` | eval suite, replaying recorded LLM calls; exit 1 if the gate fails |
 | `make eval-record` | re-record after changing a prompt or model |
 | `uv run jobfit ingest` | the daily pipeline, once |
+| `uv run jobfit ingest --collect-only` | fetch and save postings without loading the profile, embedding model or LLM |
+| `uv run jobfit ingest --process-only` | prefilter pending jobs and score the backlog without fetching |
+| `uv run jobfit ingest --dry-run` | preview previously rejected postings in a read-only transaction |
 | `uv run jobfit add URL` | add and score one posting |
+| `uv run jobfit browse URL --goal "..."` | browser agent on a company careers page, then dedupe, prefilter and score |
 | `uv run jobfit rescore` | rescore jobs scored against an older resume (the daily run also catches up 10 a day) |
 | `uv run jobfit fit posting.txt --company X --title Y --tailor` | full run in the terminal |
 | `uv run jobfit mail backfill --days 90` | find applications in the last 90 days of mail ([MAIL_SETUP.md](MAIL_SETUP.md)) |
 | `uv run jobfit mail sync` | incremental mail sync (the daily run does this) |
+
+### Daily collection and recovery
+
+The scheduled workflow checks at 09:17, 15:37 and 22:17 UTC. GitHub can delay or miss
+these triggers. The workflow serializes runs and uses `--collect-only --daily` to skip
+sources already collected that Eastern calendar day. Partial runs report failure and
+retry incomplete providers on the next check, except Remotive and Remote OK which get
+one scheduled fetch per day. Manual dispatch forces a fresh collection.
+The database must already be migrated before scheduling (`make migrate` during deployment).
+
+The first usable collection requests one separate scoring and mail job. If scoring fails,
+saved jobs remain pending for the next processing pass. Late recoveries also wait for that
+pass. Use `--process-only` to catch up sooner. All three standalone modes require DATABASE_URL.
+
+The dry run uses the current profile and local embedding model to recheck open, unscored,
+automatically discovered rejections. Existing passes keep priority over duplicates. JSON
+reports counts by old and new reason and lists recovered candidates by rank. No decisions
+are applied, no job sites or LLMs are called, and no run is logged. The embedding model
+may download on first use.
+
+### Career profiles
+
+`config/career_profiles.yaml` defines six ranking views over the same master profile.
+Each view embeds a subset of experience bullets. Title matches and overlapping
+bullet-backed skills help select a view. The original similarity floor still controls
+eligibility. Experience, geography and career adjustments affect ordering and duplicate
+selection. The dry run reports all six scores, matching phrases, supporting bullet IDs,
+skills only listed on the profile, and unverified technology mentions. A mention may
+be optional or incidental. Scores are ranking heuristics, not probabilities.
+Changing the views affects future filtering and dry runs without rewriting stored ranks.
+
+### V4 fit and ranking
+
+The prefilter ranks roles using career evidence, geographic coverage, requested experience
+and missing core skills. Named technologies in requirements carry more weight than those
+in benefits, examples or preferences. The same rules check the extracted requirements in
+the detailed graph. These are heuristic matches against the local vocabulary. Review the
+phrasing of compound requirements and lists of alternative technologies.
+
+Only general experience requirements can use the total years in the profile. Specialty
+duration remains unverified without explicit tenure data. Evidence retrieval adds linked
+project bullets, prioritizing the selected career profile. V4 fit records include separate
+technical and experience subscores, the selected profile, geographic coverage, outstanding
+eligibility checks and unsupported core requirements. The overall score is weighted across
+requirements, with a ceiling of 54 for detected missing required technologies and domains.
+Logistics carry zero score weight. Residence never establishes permission to work.
+Existing saved assessments remain readable and only receive V4 fields when rescored.
 
 ## Stack
 

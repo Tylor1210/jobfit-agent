@@ -273,3 +273,30 @@ certifications:
 
 partner_programs:
   - {id: cert.openai_partneru, name: OpenAI Partner Network (PartnerU)}
+
+# Observations document activity only. For confirmed regular use set start
+# and end (inclusive YYYY-MM or present) instead of observed.
+# Candidate recollections, Dec 2026. Keep separate from resume bullet retrieval.
+history_notes:
+  hist.web: "Started HTML, CSS, JavaScript and simple APIs in January 2022."
+  hist.frameworks: "Added React and Angular around mid-2022. Later took website contracts including SuperiorSpiritsJA."
+  hist.python: "Began learning Python in 2023 and took a beginner Python class. Also studied databases, C++ and project management."
+  hist.frontend: "Regular frontend study and project work from approximately July 2022 onward, including website contracts. Paid months unspecified."
+  hist.fullstack: "Started building full-stack applications in January 2026 through self-directed Learning with Leon coursework."
+  hist.fairman: "Used HTML, CSS and Handlebars.js at Fairman between October 2024 and February 2025."
+  hist.ai: "Started using Claude Code and Codex heavily in January 2026 after using Antigravity."
+skill_history:
+  - {source: hist.web, context: project, observed: "2022-01", skills: [frontend, html, css, javascript, api]}
+  - {source: hist.frameworks, context: project, observed: "2022-07", skills: [frontend, react, angular]}
+  - {source: hist.python, context: coursework, observed: "2023-01/2023-12", skills: [python]}
+  - {source: hist.ai, context: project, observed: "2026-01", skills: [ai_tools, claude_code, codex]}
+  - {source: hist.frontend, context: project, start: "2022-07", end: present, skills: [frontend]}
+  - {source: hist.fullstack, context: coursework, start: "2026-01", end: present, skills: [fullstack]}
+  - {source: hist.fairman, context: professional, observed: "2024-10/2025-02", skills: [html, css, handlebars.js, frontend]}
+  - {source: exp.tycodes.5, context: project, observed: "2026-03", skills: [react, typescript, frontend, cloudflare, cloud]}
+  - {source: exp.tycodes.4, context: project, observed: "2026-08", skills: [python]}
+  - {source: exp.tycodes.1, context: project, observed: "2026-10", skills: [cloudflare, cloud, agents]}
+  - {source: exp.tycodes.7, context: project, observed: "2026-11", skills: [python, langgraph, rag, agents]}
+  - {source: exp.tycodes.8, context: project, observed: "2026-11", skills: [evaluations, cicd]}
+  - {source: exp.tycodes.9, context: project, observed: "2026-11", skills: [react, typescript, frontend, postgresql, docker, fastapi]}
+  - {source: exp.tycodes.11, context: project, observed: "2026-11", skills: [fullstack, rag, postgresql, fastapi]}

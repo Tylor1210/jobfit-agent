@@ -12,7 +12,14 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-Stage = Literal["new", "shortlisted", "applied", "interview", "offer", "rejected", "closed"]
+Stage = Literal[
+    "new", "shortlisted", "applied", "interview", "offer", "rejected", "closed", "declined"
+]
+DeclineReason = Literal[
+    "too_senior", "needs_degree", "missing_skills", "not_interested", "location"
+]
+# Set by the daily run, never by hand: this posting repeats a role Tylor already declined.
+REPOST = "repost"
 # "unknown": the posting had too little text to extract requirements (e.g. Remote OK snippets).
 Verdict = Literal["strong", "moderate", "weak", "not_a_fit", "unknown"]
 Status = Literal["met", "partial", "missing"]
@@ -100,6 +107,13 @@ class Assessment(BaseModel):
 
 
 class FitResult(BaseModel):
+    scorer_version: str | None = None
+    technical_score: int | None = None
+    experience_score: int | None = None
+    career_profile: str | None = None
+    geography: str | None = None
+    eligibility_checks: list[str] = Field(default_factory=list)
+    core_gaps: list[str] = Field(default_factory=list)
     fit_score: int
     verdict: Verdict
     verdict_line: str
@@ -177,3 +191,22 @@ class Issue(BaseModel):
 class Drafts(BaseModel):
     resume: ResumeOut
     cover_letter: CoverLetterOut
+
+
+# ---- LLM outputs: careers-page browser agent ---------------------------------------------------
+
+
+class BrowserAction(BaseModel):
+    """One tool call from the browser agent. Flat (not a union) so every provider's structured
+    output mode accepts it; the loop ignores fields the chosen tool doesn't use."""
+
+    tool: Literal["open_url", "get_page_text", "click_link", "save_posting", "finish"]
+    url: str | None = Field(default=None, description="open_url only: an absolute URL.")
+    link_id: int | None = Field(default=None, description="click_link only: a [n] link number.")
+    title: str | None = Field(
+        default=None, description="save_posting only: the job title as the page states it."
+    )
+    location: str | None = Field(
+        default=None, description="save_posting only: the location as the page states it."
+    )
+    reason: str = Field(description="One short sentence: why this step serves the goal.")

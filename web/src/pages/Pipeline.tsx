@@ -2,16 +2,18 @@
 // rolled back if the API refuses. "Check for jobs" runs the ingest pipeline on the server; New
 // cards from earlier checks collapse into a History group at the bottom of the New column, and
 // cards scoring under LOW_MATCH go to a Low match group (the daily run never rescores those).
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+// Declined cards leave the board for a Declined group there, where they can be restored.
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   DndContext, DragOverlay, PointerSensor, useDraggable, useDroppable, useSensor, useSensors,
   type DragEndEvent, type DragStartEvent,
 } from "@dnd-kit/core";
-import { ArrowDownCircle, ChevronDown, ChevronRight, History, Loader2, RefreshCw } from "lucide-react";
+import { ArrowDownCircle, Ban, ChevronDown, ChevronRight, History, Loader2, RefreshCw, RotateCcw } from "lucide-react";
 import { api, useData } from "../api";
 import { ScoreRing, SOURCE_LABEL } from "../components/ui";
-import { STAGES, type Card, type IngestTask, type Stage } from "../types";
+import { UndoBar, declineLabel } from "../components/decline";
+import { STAGES, type Card, type DeclineReason, type IngestTask, type Stage } from "../types";
 
 // GOTCHA: the browser fires a click on pointer-up after a drag; ignore clicks right after a drop
 // so dropping a card doesn't also open it.
@@ -22,8 +24,29 @@ const LOW_MATCH = 60;
 
 const LABEL: Record<Stage, string> = {
   new: "New", shortlisted: "Shortlisted", applied: "Applied", interview: "Interview",
-  offer: "Offer", rejected: "Rejected", closed: "Closed",
+  offer: "Offer", rejected: "Rejected", closed: "Closed", declined: "Declined",
 };
+
+/** Moves a card to another stage; provided by the page, used by the buttons on each card. */
+const MoveCard = createContext<(card: Card, to: Stage) => void>(() => {});
+
+function CardAction({ card }: { card: Card }) {
+  const move = useContext(MoveCard);
+  const declined = card.stage === "declined";
+  if (!declined && card.stage !== "new" && card.stage !== "shortlisted") return null;
+  return (
+    <button
+      className="card-action"
+      aria-label={`${declined ? "Restore" : "Decline"} ${card.title} at ${card.company}`}
+      // GOTCHA: the card itself listens for drags and clicks; keep both away from the button.
+      onPointerDown={(e) => e.stopPropagation()}
+      onClick={(e) => { e.stopPropagation(); move(card, declined ? "new" : "declined"); }}
+    >
+      {declined ? <RotateCcw size={12} /> : <Ban size={12} />}
+      {declined ? "Restore" : "Decline"}
+    </button>
+  );
+}
 
 function JobCard({ card, overlay = false }: { card: Card; overlay?: boolean }) {
   const { attributes, listeners, setNodeRef, isDragging } = useDraggable({ id: card.id, disabled: overlay });
@@ -46,15 +69,20 @@ function JobCard({ card, overlay = false }: { card: Card; overlay?: boolean }) {
           {card.pay && <span className="num">{card.pay}</span>}
           <span className="faint">{SOURCE_LABEL[card.source] ?? card.source}</span>
         </div>
+      </div>
+      <ScoreRing score={card.fit_score} verdict={card.verdict} />
+      <div className="card-foot">
         <div className="chips">
+          {card.stage === "declined" && card.decline_reason && <span className="tag">{declineLabel(card.decline_reason)}</span>}
+          {card.too_senior && card.stage === "new" && <span className="tag tag-warn" title="The title names a senior level">Too senior</span>}
           {card.top_gap && <span className="tag" title={`Top gap: ${card.top_gap}`}>Gap: {card.top_gap}</span>}
           {card.status === "closed" && <span className="tag tag-bad">Posting closed</span>}
           {card.tailor_status === "awaiting_review" && <span className="tag tag-accent">Drafts ready</span>}
           {card.tailor_status === "rendered" && <span className="tag tag-ok">PDFs ready</span>}
           {busy && <span className="tag"><Loader2 size={11} className="spin" />{card.task?.kind}</span>}
         </div>
+        {!overlay && <CardAction card={card} />}
       </div>
-      <ScoreRing score={card.fit_score} verdict={card.verdict} />
     </div>
   );
 }
@@ -74,7 +102,7 @@ function Group({ label, icon, cards }: { label: string; icon: ReactNode; cards: 
   );
 }
 
-function Column({ stage, cards }: { stage: Stage; cards: Card[] }) {
+function Column({ stage, cards, declined }: { stage: Stage; cards: Card[]; declined: Card[] }) {
   const { setNodeRef, isOver } = useDroppable({ id: stage });
   // Only the New column splits: low matches go to their own group, and the rest that weren't
   // scored in the latest check are history, not news.
@@ -96,6 +124,7 @@ function Column({ stage, cards }: { stage: Stage; cards: Card[] }) {
         {low.length > 0 && (
           <Group label="Low match" icon={<ArrowDownCircle size={14} />} cards={low} />
         )}
+        {isNew && declined.length > 0 && <Group label="Declined" icon={<Ban size={14} />} cards={declined} />}
       </div>
     </section>
   );
@@ -147,41 +176,68 @@ export default function Pipeline() {
   });
   const [dragging, setDragging] = useState<Card | null>(null);
   const [moveError, setMoveError] = useState<string | null>(null);
+  const [undo, setUndo] = useState<{ card: Card; reason: DeclineReason | null } | null>(null);
   const check = useJobCheck(reload);
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }));
 
   const columns = useMemo(() => {
-    const by = Object.fromEntries(STAGES.map((s) => [s, [] as Card[]])) as Record<Stage, Card[]>;
+    const by = Object.fromEntries([...STAGES, "declined"].map((s) => [s, [] as Card[]])) as Record<Stage, Card[]>;
     for (const c of data ?? []) by[c.stage]?.push(c);
     return by;
   }, [data]);
 
   const onStart = (e: DragStartEvent) => setDragging((data ?? []).find((c) => c.id === e.active.id) ?? null);
-  const onEnd = async (e: DragEndEvent) => {
+  // Functional updates, so a quick second move isn't undone when an earlier one fails.
+  const patch = (id: string, p: Partial<Card>) =>
+    setData((d) => (d ?? []).map((c) => (c.id === id ? { ...c, ...p } : c)));
+  const move = async (card: Card, to: Stage, reason: DeclineReason | null = null) => {
+    patch(card.id, { stage: to, decline_reason: reason });
+    try {
+      await api.setStage(card.id, to, reason);
+      setMoveError(null);
+      // Restoring also brings back reposts declined with it, which only the server knows about.
+      if (card.stage === "declined" && to !== "declined") void reload();
+      return true;
+    } catch (err) {
+      patch(card.id, { stage: card.stage, decline_reason: card.decline_reason });
+      setMoveError(`Could not move ${card.company}: ${err instanceof Error ? err.message : err}`);
+      return false;
+    }
+  };
+  const moveFromButton = (card: Card, to: Stage) => {
+    setUndo(to === "declined" ? { card, reason: null } : null);
+    void move(card, to).then((ok) => { if (!ok) setUndo((u) => (u?.card.id === card.id ? null : u)); });
+  };
+  const pickReason = (reason: DeclineReason | null) => {
+    if (!undo) return;
+    const { card, reason: before } = undo;
+    setUndo({ card, reason });
+    void move({ ...card, stage: "declined", decline_reason: before }, "declined", reason);
+  };
+  const undoDecline = () => {
+    if (!undo) return;
+    setUndo(null);
+    void move({ ...undo.card, stage: "declined", decline_reason: undo.reason }, undo.card.stage);
+  };
+
+  const onEnd = (e: DragEndEvent) => {
     setDragging(null);
     lastDrop = Date.now();
     const to = e.over?.id as Stage | undefined;
     const card = (data ?? []).find((c) => c.id === e.active.id);
     if (!to || !card || card.stage === to) return;
-    const before = data;
-    setData((data ?? []).map((c) => (c.id === card.id ? { ...c, stage: to } : c)));
-    try {
-      await api.setStage(card.id, to);
-      setMoveError(null);
-    } catch (err) {
-      setData(before);
-      setMoveError(`Could not move ${card.company}: ${err instanceof Error ? err.message : err}`);
-    }
+    setUndo((u) => (u?.card.id === card.id ? null : u));
+    void move(card, to);
   };
 
-  const scored = (data ?? []).filter((c) => c.fit_score !== null).length;
+  const scored = (data ?? []).filter((c) => c.stage !== "declined" && c.fit_score !== null).length;
   return (
     <div className="page" style={{ maxWidth: "none" }}>
       <div className="page-head">
         <div>
           <h1>Pipeline</h1>
           <p>
-            {data ? `${data.length} jobs, ${scored} scored. ` : ""}Drag cards between stages. Click a card for detail.
+            {data ? `${data.length - columns.declined.length} jobs, ${scored} scored. ` : ""}Drag cards between stages. Click a card for detail.
           </p>
         </div>
         <div style={{ display: "flex", gap: 8 }}>
@@ -199,12 +255,20 @@ export default function Pipeline() {
       {moveError && <div className="notice notice-bad" style={{ marginBottom: 12 }}>{moveError}</div>}
       {!data && !error && <div className="muted">Loading…</div>}
       {data && (
+        <MoveCard.Provider value={moveFromButton}>
         <DndContext sensors={sensors} onDragStart={onStart} onDragEnd={onEnd} onDragCancel={() => setDragging(null)}>
           <div className="board">
-            {STAGES.map((s) => <Column key={s} stage={s} cards={columns[s]} />)}
+            {STAGES.map((s) => <Column key={s} stage={s} cards={columns[s]} declined={columns.declined} />)}
           </div>
           <DragOverlay>{dragging ? <JobCard card={dragging} overlay /> : null}</DragOverlay>
         </DndContext>
+        </MoveCard.Provider>
+      )}
+      {undo && (
+        <UndoBar
+          key={undo.card.id} title={`${undo.card.title} at ${undo.card.company}`} reason={undo.reason}
+          onPick={pickReason} onUndo={undoDecline} onClose={() => setUndo(null)}
+        />
       )}
     </div>
   );

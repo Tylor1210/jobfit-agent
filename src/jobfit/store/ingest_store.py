@@ -9,6 +9,8 @@ Closing rules (the reason this module exists: expired postings waste application
   glitch and closes nothing (logged), since "everything closed at once" is rarely true
 - closing moves the card to the Closed column only from New/Shortlisted; Applied and later keep
   their stage so Tylor's own tracking is never overwritten. A job that reappears reopens.
+- a declined role stays declined: reopening keeps the stage, it is never scored, and a later
+  repost (same company and title) is declined too
 """
 
 from __future__ import annotations
@@ -20,8 +22,8 @@ from datetime import UTC, datetime, timedelta
 from typing import TYPE_CHECKING, Any, Protocol
 
 from jobfit.ingest.sources.base import Batch
-from jobfit.schemas import JobPosting
-from jobfit.store.repo import InMemoryRepo
+from jobfit.schemas import REPOST, JobPosting
+from jobfit.store.repo import InMemoryRepo, role_key
 
 if TYPE_CHECKING:
     import psycopg
@@ -49,6 +51,7 @@ class SyncStats:
 class IngestStore(Protocol):
     def sync_batch(self, b: Batch) -> SyncStats: ...
     def close_stale(self, source: str, stale_days: int) -> int: ...
+    def decline_reposts(self) -> int: ...
     def unprefiltered(self) -> list[JobPosting]: ...
     def save_prefilter(
         self, job_id: str, verdict: str, similarity: float | None, rank: float | None
@@ -133,11 +136,36 @@ class InMemoryIngestStore:
             self._close(jid)
         return len(stale)
 
+    def decline_reposts(self) -> int:
+        """Decline new postings of a role Tylor turned down. Only ones first seen after the
+        decline count: copies already on the board were left there on purpose."""
+        since: dict[tuple[str, str], datetime] = {}
+        for jid, (why, at) in self.repo.declines.items():
+            if why != REPOST:
+                key = role_key(self.repo.jobs[jid])
+                since[key] = min(at, since.get(key, at))
+        hits = [
+            j.id
+            for j in self.repo.jobs.values()
+            if j.stage == "new"
+            and j.status == "open"
+            and j.source != "manual"
+            and j.id not in self.repo.restored
+            and role_key(j) in since
+            and j.first_seen is not None
+            and j.first_seen > since[role_key(j)]
+        ]
+        for jid in hits:
+            self.repo.set_stage(jid, "declined", REPOST)
+        return len(hits)
+
     def unprefiltered(self) -> list[JobPosting]:
         return [
             j
             for j in self.repo.jobs.values()
-            if j.status == "open" and "prefilter" not in self.meta.get(j.id, {})
+            if j.status == "open"
+            and j.stage != "declined"
+            and "prefilter" not in self.meta.get(j.id, {})
         ]
 
     def save_prefilter(
@@ -150,6 +178,7 @@ class InMemoryIngestStore:
             j
             for j in self.repo.jobs.values()
             if j.status == "open"
+            and j.stage != "declined"
             and j.id not in self.repo.fits
             and self.meta.get(j.id, {}).get("prefilter") == "pass"
         ]
@@ -163,6 +192,7 @@ class InMemoryIngestStore:
             j
             for j in self.repo.jobs.values()
             if j.id in self.repo.fits
+            and j.stage != "declined"
             and self.repo.fits[j.id].profile_version != version
             and self.repo.fits[j.id].fit_score >= min_score
             and (include_closed or j.status == "open")
@@ -267,10 +297,27 @@ class PgIngestStore:
                 (source, stale_days),
             ).rowcount
 
+    def decline_reposts(self) -> int:
+        # See InMemoryIngestStore.decline_reposts for the rule.
+        with self._conn() as c:
+            return c.execute(
+                """update jobs j set stage = 'declined', decline_reason = %(repost)s,
+                     declined_at = now()
+                   where j.stage = 'new' and j.status = 'open' and j.source <> 'manual'
+                     and j.declined_at is null
+                     and exists (select 1 from jobs d where d.stage = 'declined'
+                       and d.decline_reason is distinct from %(repost)s
+                       and lower(trim(d.company)) = lower(trim(j.company))
+                       and lower(trim(d.title)) = lower(trim(j.title))
+                       and j.first_seen > d.declined_at)""",
+                {"repost": REPOST},
+            ).rowcount
+
     def unprefiltered(self) -> list[JobPosting]:
         with self._conn() as c:
             rows = c.execute(
-                "select * from jobs where status = 'open' and prefilter is null"
+                """select * from jobs where status = 'open' and stage <> 'declined'
+                   and prefilter is null"""
             ).fetchall()
         return [JobPosting.model_validate(r) for r in rows]
 
@@ -287,7 +334,8 @@ class PgIngestStore:
         with self._conn() as c:
             rows = c.execute(
                 """select * from jobs where status = 'open' and prefilter = 'pass'
-                   and fit is null order by rank desc nulls last limit %s""",
+                   and stage <> 'declined' and fit is null
+                   order by rank desc nulls last limit %s""",
                 (n,),
             ).fetchall()
         return [JobPosting.model_validate(r) for r in rows]
@@ -300,7 +348,7 @@ class PgIngestStore:
         # daily run doesn't spend tokens on it. Manual rescoring passes 0.
         with self._conn() as c:
             rows = c.execute(
-                """select * from jobs where fit is not null
+                """select * from jobs where fit is not null and stage <> 'declined'
                    and fit->>'profile_version' is distinct from %s
                    and (%s or status = 'open')
                    and coalesce(fit_score, 0) >= %s

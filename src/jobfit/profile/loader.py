@@ -34,6 +34,7 @@ def validate_profile(profile: Profile, constraints: Constraints) -> list[str]:
     problems: list[str] = []
 
     ids: list[str] = []
+    ids += list(profile.history_notes)
     ids += [s.id for s in profile.summary]
     ids += [sk.id for sk in profile.all_skills()]
     for job in profile.experience:
@@ -52,6 +53,9 @@ def validate_profile(profile: Profile, constraints: Constraints) -> list[str]:
 
     skill_ids = {sk.id for sk in profile.all_skills()}
     bullet_ids = {b.id for b in profile.all_bullets()}
+    for period in profile.skill_history:
+        if period.source not in bullet_ids and period.source not in profile.history_notes:
+            problems.append(f"unknown history source {period.source}")
     for b in profile.all_bullets():
         problems += [f"{b.id} references unknown skill {s}" for s in b.skills if s not in skill_ids]
     for sk in profile.all_skills():

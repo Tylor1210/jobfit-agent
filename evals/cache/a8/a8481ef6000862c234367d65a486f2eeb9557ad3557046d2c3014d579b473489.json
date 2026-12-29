@@ -1,0 +1,160 @@
+{
+ "schema": "FitOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 13144,
+ "usage": {
+  "input_tokens": 6300,
+  "output_tokens": 3304,
+  "cache_read_tokens": 1160,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Role: Solutions Architect at Smartsheet\nCareer profile: Solutions engineering\nOverall technical experience: 4 years\n<requirements>\n[r1] (required, years_experie",
+ "output": {
+  "assessments": [
+   {
+    "req_id": "r1",
+    "status": "met",
+    "evidence_ids": [
+     "sum.1"
+    ],
+    "note": "Summary states 4+ years building full-stack platforms and agent workflows, meeting the 3-year requirement."
+   },
+   {
+    "req_id": "r2",
+    "status": "met",
+    "evidence_ids": [
+     "skill.nodejs",
+     "skill.python",
+     "exp.tycodes.10"
+    ],
+    "note": "Shows Node.js and Python working experience, including a Python pipeline project."
+   },
+   {
+    "req_id": "r3",
+    "status": "met",
+    "evidence_ids": [
+     "sum.1",
+     "exp.tycodes.5"
+    ],
+    "note": "Shows full-stack platforms built and shipped on Cloudflare with React, TypeScript, and Hono."
+   },
+   {
+    "req_id": "r4",
+    "status": "met",
+    "evidence_ids": [
+     "skill.llm_evals",
+     "skill.prompt_engineering",
+     "exp.tycodes.10",
+     "sum.1"
+    ],
+    "note": "Shows LLM evals, prompting, and Google AI integration within built pipelines."
+   },
+   {
+    "req_id": "r5",
+    "status": "met",
+    "evidence_ids": [
+     "skill.prompt_engineering",
+     "skill.tool_calling",
+     "exp.tycodes.7"
+    ],
+    "note": "Built a LangGraph agent with RAG and human approval, plus tool-calling skill."
+   },
+   {
+    "req_id": "r6",
+    "status": "met",
+    "evidence_ids": [
+     "skill.claude_code",
+     "skill.langfuse",
+     "exp.tycodes.10"
+    ],
+    "note": "Lists Claude Code orchestration use and Langfuse tracing in built systems."
+   },
+   {
+    "req_id": "r7",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.linkme.4",
+     "skill.crm"
+    ],
+    "note": "Managed enterprise accounts on a platform, but no explicit SaaS/IPaaS enterprise integration work shown."
+   },
+   {
+    "req_id": "r8",
+    "status": "met",
+    "evidence_ids": [
+     "sum.1",
+     "exp.tycodes.12"
+    ],
+    "note": "Designed hybrid retrieval architecture and serverless, containerized systems; scalability not explicitly stated."
+   },
+   {
+    "req_id": "r9",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.backtesting",
+     "exp.tycodes.12",
+     "skill.fastapi"
+    ],
+    "note": "Shows design patterns like hybrid retrieval, but no explicit large data volume practices."
+   },
+   {
+    "req_id": "r10",
+    "status": "met",
+    "evidence_ids": [
+     "exp.tycodes.10",
+     "skill.spreadsheets",
+     "skill.crm"
+    ],
+    "note": "Built a pipeline integrating data sources with a Google Sheets CRM and reporting."
+   },
+   {
+    "req_id": "r11",
+    "status": "met",
+    "evidence_ids": [
+     "exp.linkme.4",
+     "exp.linkme.5",
+     "exp.71lbs.2"
+    ],
+    "note": "Served enterprise client accounts and ran live client demos in customer-facing roles."
+   },
+   {
+    "req_id": "r12",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.linkme.5",
+     "exp.linkme.4"
+    ],
+    "note": "Ran product demos for clients, but written and presentation skills for non-technical users are not explicit."
+   },
+   {
+    "req_id": "r13",
+    "status": "met",
+    "evidence_ids": [
+     "exp.tycodes.4",
+     "cert.project_management"
+    ],
+    "note": "Founded and built a full trading engine independently, plus project management certification."
+   },
+   {
+    "req_id": "r14",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence of travel experience; location shows residence only."
+   },
+   {
+    "req_id": "r15",
+    "status": "partial",
+    "evidence_ids": [
+     "edu.bas_it"
+    ],
+    "note": "Bachelor of Applied Science in Information Technology is in progress, not completed."
+   }
+  ],
+  "verdict_line": "The candidate meets most required criteria through strong AI agent and full-stack evidence, with gaps in travel, enterprise SaaS depth, and large-volume practice.",
+  "top_gaps": [
+   "Willing to travel periodically up to 15% is not evidenced",
+   "Large data volume best practices are only partially shown",
+   "Enterprise SaaS/IPaaS environment experience is only partially shown"
+  ]
+ }
+}
