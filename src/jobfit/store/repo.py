@@ -40,6 +40,7 @@ class InMemoryRepo:
         self.tailor: dict[str, dict[str, Any]] = {}
         self.pdfs: dict[tuple[str, str], tuple[str, bytes]] = {}
         self.declines: dict[str, tuple[str | None, datetime]] = {}  # job id -> reason, when
+        self.restored: set[str] = set()  # once restored, never auto-declined as a repost
 
     def upsert_job(self, job: JobPosting) -> None:
         self.jobs[job.id] = job
@@ -57,13 +58,17 @@ class InMemoryRepo:
         old = self.jobs[job_id]
         self.jobs[job_id] = old.model_copy(update={"stage": stage})
         if stage == "declined":
-            at = self.declines[job_id][1] if job_id in self.declines else datetime.now(UTC)
-            self.declines[job_id] = (reason, at)
+            was, at = self.declines.get(job_id, (None, datetime.now(UTC)))
+            self.declines[job_id] = (REPOST if was == REPOST else reason, at)
         elif old.stage == "declined":
-            self.declines.pop(job_id, None)
+            was, _ = self.declines.pop(job_id, (None, None))
+            self.restored.add(job_id)
+            if was == REPOST:
+                return
             for jid, (why, _) in list(self.declines.items()):
                 if why == REPOST and role_key(self.jobs[jid]) == role_key(old):
                     del self.declines[jid]
+                    self.restored.add(jid)
                     self.jobs[jid] = self.jobs[jid].model_copy(update={"stage": "new"})
 
     def save_tailor(self, job_id: str, thread_id: str, status: str, **fields: Any) -> None:
@@ -127,23 +132,29 @@ class PgRepo:
         with self._conn() as c, c.transaction():
             if stage == "declined":
                 c.execute(
-                    """update jobs set stage = 'declined', decline_reason = %s,
-                         declined_at = coalesce(declined_at, now()) where id = %s""",
-                    (reason, job_id),
+                    # A repost stays marked as one, or restoring the original would miss it.
+                    """update jobs set stage = 'declined',
+                         decline_reason = case when stage = 'declined' and decline_reason = %s
+                           then decline_reason else %s end,
+                         declined_at = case when stage = 'declined'
+                           then declined_at else now() end
+                       where id = %s""",
+                    (REPOST, reason, job_id),
                 )
                 return
             # WHY: restoring a role also frees the reposts that were declined on its behalf.
+            # declined_at is kept: it marks a restored job, which decline_reposts then skips.
             c.execute(
-                """update jobs r set stage = 'new', decline_reason = null, declined_at = null
+                """update jobs r set stage = 'new', decline_reason = null
                    from jobs j where j.id = %s and j.stage = 'declined' and r.id <> j.id
+                     and j.decline_reason is distinct from r.decline_reason
                      and r.stage = 'declined' and r.decline_reason = %s
                      and lower(trim(r.company)) = lower(trim(j.company))
                      and lower(trim(r.title)) = lower(trim(j.title))""",
                 (job_id, REPOST),
             )
             c.execute(
-                """update jobs set stage = %s, decline_reason = null, declined_at = null
-                   where id = %s""",
+                "update jobs set stage = %s, decline_reason = null where id = %s",
                 (stage, job_id),
             )
 

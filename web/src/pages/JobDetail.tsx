@@ -260,7 +260,9 @@ function DeclinePanel({ job, onChange }: { job: JobDetail; onChange: () => void 
         <span><b>Declined{job.decline_reason === "repost" ? ` (${declineLabel("repost")})` : ""}.</b> It's off your board and won't be scored again.</span>
         <button onClick={() => set("new")}><RotateCcw size={14} />Restore</button>
       </div>
-      <div className="undo-why"><span className="small muted">Why? (optional)</span><ReasonPicker value={job.decline_reason} onPick={(r) => set("declined", r)} /></div>
+      {job.decline_reason === "repost"
+        ? <span className="small muted">You declined this role before, so the new posting was declined too.</span>
+        : <div className="undo-why"><span className="small muted">Why? (optional)</span><ReasonPicker value={job.decline_reason} onPick={(r) => set("declined", r)} /></div>}
       {error}
     </div>
   );

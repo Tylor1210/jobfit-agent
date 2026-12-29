@@ -29,12 +29,21 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
   return res.json() as Promise<T>;
 }
 
+// WHY a queue: decline, reason and undo are quick clicks on one card; sent in parallel, an earlier
+// one could be saved last and win.
+let lastStage: Promise<unknown> = Promise.resolve();
+
 export const api = {
   jobs: () => call<Card[]>("/jobs"),
   job: (id: string) => call<JobDetail>(`/jobs/${encodeURIComponent(id)}`),
   evidence: () => call<Record<string, string>>("/evidence"),
-  setStage: (id: string, stage: Stage, reason: DeclineReason | null = null) =>
-    call(`/jobs/${encodeURIComponent(id)}/stage`, { method: "PATCH", body: JSON.stringify({ stage, reason }) }),
+  setStage: (id: string, stage: Stage, reason: DeclineReason | null = null) => {
+    const send = () =>
+      call(`/jobs/${encodeURIComponent(id)}/stage`, { method: "PATCH", body: JSON.stringify({ stage, reason }) });
+    const sent = lastStage.then(send, send);
+    lastStage = sent;
+    return sent;
+  },
   addJob: (body: { url?: string; text?: string; company?: string; title?: string; location?: string }) =>
     call<{ id: string }>("/jobs", { method: "POST", body: JSON.stringify(body) }),
   rescore: (id: string) => call(`/jobs/${encodeURIComponent(id)}/score`, { method: "POST" }),

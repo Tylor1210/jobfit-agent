@@ -150,6 +150,7 @@ class InMemoryIngestStore:
             if j.stage == "new"
             and j.status == "open"
             and j.source != "manual"
+            and j.id not in self.repo.restored
             and role_key(j) in since
             and j.first_seen is not None
             and j.first_seen > since[role_key(j)]
@@ -303,6 +304,7 @@ class PgIngestStore:
                 """update jobs j set stage = 'declined', decline_reason = %(repost)s,
                      declined_at = now()
                    where j.stage = 'new' and j.status = 'open' and j.source <> 'manual'
+                     and j.declined_at is null
                      and exists (select 1 from jobs d where d.stage = 'declined'
                        and d.decline_reason is distinct from %(repost)s
                        and lower(trim(d.company)) = lower(trim(j.company))

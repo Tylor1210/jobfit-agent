@@ -81,6 +81,29 @@ def test_reposts_stay_declined_until_restored(stores: tuple[Any, Any], company: 
     assert store.decline_reposts() == 0  # restoring sticks
 
 
+def test_restored_repost_stays_restored(stores: tuple[Any, Any], company: str) -> None:
+    store, repo = stores
+    first, second, third = (posting(company, n) for n in (1, 2, 3))
+
+    def sync(*jobs: JobPosting) -> int:
+        store.sync_batch(Batch("pytest-decline", company, list(jobs), True))
+        return int(store.decline_reposts())
+
+    def stages() -> list[str]:
+        return [repo.get_job(j.id).stage for j in (first, second, third)]
+
+    sync(first)
+    repo.set_stage(first.id, "declined", "too_senior")
+    assert sync(first, second, third) == 2
+    repo.set_stage(second.id, "new")  # restore one repost only
+    assert sync(first, second, third) == 0
+    assert stages() == ["declined", "new", "declined"]
+
+    repo.set_stage(third.id, "declined", "location")  # a reason doesn't turn it into an original
+    repo.set_stage(first.id, "new")
+    assert stages() == ["new", "new", "new"]
+
+
 def test_declined_jobs_are_never_scored_or_reopened(stores: tuple[Any, Any], company: str) -> None:
     store, repo = stores
     unscored, scored = posting(company, 1), posting(company, 2, "Data Engineer")
