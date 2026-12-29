@@ -1,10 +1,10 @@
 {
  "schema": "MailClassOut",
  "model": "claude-haiku-5-5",
- "latency_ms": 640,
+ "latency_ms": 946,
  "usage": {
   "input_tokens": 93,
-  "output_tokens": 68,
+  "output_tokens": 73,
   "cache_read_tokens": 1268,
   "cache_write_tokens": 0
  },
@@ -13,8 +13,8 @@
   "kind": "application_received",
   "company": "Bluefin Media",
   "role": "Customer Engineer",
-  "next_step": "Wait for review and follow-up from the company",
+  "next_step": "Wait for review and follow-up from Bluefin Media",
   "deadline": null,
-  "confidence": 0.95
+  "confidence": 0.97
  }
 }

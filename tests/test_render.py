@@ -76,9 +76,9 @@ def test_overlong_resume_is_detected(renderer) -> None:  # type: ignore[no-untyp
     from jobfit.render.pdf import resume_html
 
     long_b = DraftBulletOut(
-        text="Built database-layer validation pipelines that eliminated 98% "
-        "of invoicing errors across every client account. " * 2,
-        source_ids=["exp.fairman.2"],
+        text="Built and updated web pages and templates in JavaScript and Handlebars.js "
+        "for the firm's web tools across every page. " * 2,
+        source_ids=["exp.fairman.3"],
     )
     r = resume(jobs=[DraftJobOut(job_id="exp.fairman", bullets=[long_b] * 30)])
     assert renderer.render(resume_html(r, load_profile(), JOB)).pages >= 2

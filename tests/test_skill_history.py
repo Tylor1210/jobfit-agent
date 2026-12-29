@@ -39,7 +39,7 @@ def test_overlap_and_context(deps: Deps) -> None:
 
 def test_observation_is_not_duration() -> None:
     row = SkillPeriod(
-        source="exp.fairman.2", context="professional", skills=["sql"], observed="2024-10/2025-02"
+        source="exp.fairman.3", context="professional", skills=["sql"], observed="2024-10/2025-02"
     )
     result = check_history("1 month SQL", [row], date(2026, 1, 1))
     assert result and not result[0] and "unverified" in result[2]

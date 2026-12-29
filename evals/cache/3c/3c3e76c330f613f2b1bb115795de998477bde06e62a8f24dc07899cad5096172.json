@@ -1,0 +1,58 @@
+{
+ "schema": "ClaimCheckOut",
+ "model": "claude-sonnet-5-5",
+ "latency_ms": 3967,
+ "usage": {
+  "input_tokens": 6343,
+  "output_tokens": 565,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 808
+ },
+ "prompt_head": "[0] CLAIM: Built Job Fit Agent in LangGraph, which scores job postings with RAG on pgvector and drafts tailored documents behind a human approval step.\nEVIDENCE",
+ "output": {
+  "checks": [
+   {
+    "item": 0,
+    "supported": true,
+    "claim": "",
+    "reason": "Evidence states Job Fit Agent is a LangGraph agent scoring postings with RAG on pgvector and drafting documents behind a human approval step."
+   },
+   {
+    "item": 1,
+    "supported": true,
+    "claim": "",
+    "reason": "The eval suite with record/replay gates CI on zero unsupported claims in final drafts and on passing both injection test cases, matching the claim."
+   },
+   {
+    "item": 2,
+    "supported": true,
+    "claim": "",
+    "reason": "Evidence matches: full-stack RAG workbench on FastAPI, PostgreSQL with pgvector, Next.js, with inline citations highlighting exact source spans."
+   },
+   {
+    "item": 3,
+    "supported": true,
+    "claim": "",
+    "reason": "Directly restates the Linkme evidence about building and maintaining profiles for high-value enterprise accounts."
+   },
+   {
+    "item": 4,
+    "supported": true,
+    "claim": "",
+    "reason": "Evidence states 50+ qualified meetings per month as top performer and a 120+ meetings record month at 15%+ conversion."
+   },
+   {
+    "item": 5,
+    "supported": false,
+    "claim": "I shipped it end to end, from the agent loop to the production app.",
+    "reason": "Evidence says the agent was shipped with FastAPI, dashboard, and CI, but never says it is a production app; 'production' is added."
+   },
+   {
+    "item": 6,
+    "supported": false,
+    "claim": "so users can see the source behind each claim",
+    "reason": "Evidence says SpecCopilot streams grounded answers over SSE, but the inline citations that show sources are described separately, not as the purpose of streaming; also the claim says the build is blocked while evidence says CI gates, which is fine, but the stated purpose of streaming is added."
+   }
+  ]
+ }
+}

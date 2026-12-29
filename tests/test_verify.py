@@ -48,10 +48,10 @@ def test_invented_number_is_caught() -> None:
     bad = resume(
         jobs=[
             DraftJobOut(
-                job_id="exp.fairman",
+                job_id="exp.tycodes",
                 bullets=[
                     DraftBulletOut(
-                        text="Eliminated 99% of invoicing errors.", source_ids=["exp.fairman.2"]
+                        text="Shipped the agent with 190+ tests.", source_ids=["exp.tycodes.9"]
                     )
                 ],
             )
@@ -64,13 +64,13 @@ def test_invented_number_is_caught() -> None:
 
 def test_digits_in_company_name_are_not_a_claim() -> None:
     def bullet(text: str) -> list[DraftJobOut]:
-        b = DraftBulletOut(text=text, source_ids=["exp.fairman.2"])
-        return [DraftJobOut(job_id="exp.fairman", bullets=[b])]
+        b = DraftBulletOut(text=text, source_ids=["exp.tycodes.9"])
+        return [DraftJobOut(job_id="exp.tycodes", bullets=[b])]
 
-    ok = resume(jobs=bullet("Eliminated 98% of invoicing errors, as at 71lbs."))
+    ok = resume(jobs=bullet("Shipped the agent with 180+ tests, as at 71lbs."))
     assert "unsupported_number" not in rules(verify_resume(ok, P, C))
     # The company name is skipped, a bare invented number next to it is still caught.
-    bad = resume(jobs=bullet("Eliminated 98% of invoicing errors across 71 clients at 71lbs."))
+    bad = resume(jobs=bullet("Shipped the agent with 180+ tests across 71 clients at 71lbs."))
     assert "unsupported_number" in rules(verify_resume(bad, P, C))
 
 
@@ -81,8 +81,8 @@ def test_bullet_moved_between_roles_is_caught() -> None:
                 job_id="exp.linkme",
                 bullets=[
                     DraftBulletOut(
-                        text="Built database-layer validation pipelines.",
-                        source_ids=["exp.fairman.2"],
+                        text="Built web pages and templates.",
+                        source_ids=["exp.fairman.3"],
                     )
                 ],
             )
@@ -166,12 +166,12 @@ def test_restates_skips_near_verbatim_lines() -> None:
     from jobfit.graphs.tailor import restates
 
     ev = (
-        "Constructed database-layer automated data validation pipelines that eliminated 98% of "
-        "transactional and invoicing errors."
+        "Managed $100M+ in high-value federal inventory across 12 regional sites serving 8,000+ "
+        "personnel daily."
     )
     assert restates(
-        "Built database-layer data validation pipelines that eliminated 98% of "
-        "transactional and invoicing errors.",
+        "Managed $100M+ in federal inventory across 12 regional sites serving 8,000+ "
+        "personnel daily.",
         ev,
     )
     assert not restates("Led a team of 12 engineers building data pipelines at scale.", ev)

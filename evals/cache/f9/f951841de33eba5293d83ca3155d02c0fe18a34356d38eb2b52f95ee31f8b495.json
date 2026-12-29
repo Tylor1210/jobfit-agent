@@ -1,0 +1,64 @@
+{
+ "schema": "ClaimCheckOut",
+ "model": "claude-sonnet-5-5",
+ "latency_ms": 3539,
+ "usage": {
+  "input_tokens": 7451,
+  "output_tokens": 591,
+  "cache_read_tokens": 808,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "[0] CLAIM: Built Job Fit Agent in LangGraph, which scores job postings with RAG on pgvector and drafts tailored documents behind a human approval step.\nEVIDENCE",
+ "output": {
+  "checks": [
+   {
+    "item": 0,
+    "supported": true,
+    "claim": "",
+    "reason": "Restates the Job Fit Agent evidence: LangGraph, RAG scoring on pgvector, and drafts behind a human approval step."
+   },
+   {
+    "item": 1,
+    "supported": true,
+    "claim": "",
+    "reason": "Matches the evidence that the eval suite with record/replay gates CI on zero unsupported claims and both injection tests passing."
+   },
+   {
+    "item": 2,
+    "supported": true,
+    "claim": "",
+    "reason": "Matches the SpecCopilot evidence: FastAPI, PostgreSQL with pgvector, Next.js, and inline citations highlighting the exact source span."
+   },
+   {
+    "item": 3,
+    "supported": true,
+    "claim": "",
+    "reason": "Restates the Linkme evidence nearly verbatim."
+   },
+   {
+    "item": 4,
+    "supported": true,
+    "claim": "",
+    "reason": "Matches the 71lbs evidence: 50+ meetings per month as top performer and a record of 120+ meetings at 15%+ conversion."
+   },
+   {
+    "item": 5,
+    "supported": true,
+    "claim": "",
+    "reason": "Job Fit Agent details and FastAPI, Postgres, and Langfuse are in the evidence; 'end to end' appears in the summary; the posting statement is ignored."
+   },
+   {
+    "item": 6,
+    "supported": true,
+    "claim": "",
+    "reason": "The eval gate, the FastAPI/Postgres/Langfuse/cost cap/Docker stack, the 180+ tests and strict typing in GitHub Actions, and SpecCopilot's refusal and SSE streaming are all in the evidence."
+   },
+   {
+    "item": 7,
+    "supported": true,
+    "claim": "",
+    "reason": "The Job Fit Agent and SpecCopilot builds with approval steps and eval gates are evidenced; the call request is not a factual claim about the candidate."
+   }
+  ]
+ }
+}

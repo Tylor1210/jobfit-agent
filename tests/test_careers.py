@@ -14,12 +14,12 @@ def match(deps: Deps, job: JobPosting) -> CareerMatch:
 
 
 def test_skill_provenance(deps: Deps, job: JobPosting) -> None:
-    job.description = "Python, Postgres, JavaScript, Next generation observability."
+    job.description = "Python, Postgres, MongoDB, Next generation observability."
     result = match(deps, job)
     assert len(result.scores) == 6
     assert "exp.tycodes.7" in result.supported["skill.python"]
     assert result.mentions["skill.postgresql"] == "Postgres"
-    assert "skill.javascript" in result.listed_only
+    assert "skill.mongodb" in result.listed_only
     assert "skill.nextjs" not in result.mentions and "skill.langfuse" not in result.mentions
     assert "java" not in result.unverified
 

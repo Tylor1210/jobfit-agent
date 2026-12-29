@@ -1,10 +1,10 @@
 {
  "schema": "MailClassOut",
  "model": "claude-haiku-5-5",
- "latency_ms": 610,
+ "latency_ms": 907,
  "usage": {
   "input_tokens": 107,
-  "output_tokens": 75,
+  "output_tokens": 74,
   "cache_read_tokens": 1268,
   "cache_write_tokens": 0
  },
@@ -13,8 +13,8 @@
   "kind": "assessment",
   "company": "Northwind Analytics",
   "role": "AI Engineer",
-  "next_step": "Complete the attached take-home project and send it back.",
+  "next_step": "Complete the attached take-home project and send it back",
   "deadline": "2026-10-20",
-  "confidence": 0.92
+  "confidence": 0.93
  }
 }

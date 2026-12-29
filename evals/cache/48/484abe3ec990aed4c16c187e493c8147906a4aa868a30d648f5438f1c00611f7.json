@@ -1,10 +1,10 @@
 {
  "schema": "MailClassOut",
  "model": "claude-haiku-5-5",
- "latency_ms": 1454,
+ "latency_ms": 751,
  "usage": {
   "input_tokens": 104,
-  "output_tokens": 72,
+  "output_tokens": 73,
   "cache_read_tokens": 1268,
   "cache_write_tokens": 0
  },
@@ -13,7 +13,7 @@
   "kind": "assessment",
   "company": "Fernhill Security",
   "role": "Security Automation Engineer",
-  "next_step": "Complete a short online questionnaire about your experience",
+  "next_step": "Complete a short online questionnaire about your experience.",
   "deadline": null,
   "confidence": 0.93
  }

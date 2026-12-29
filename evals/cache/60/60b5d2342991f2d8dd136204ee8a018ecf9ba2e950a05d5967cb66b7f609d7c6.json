@@ -1,0 +1,98 @@
+{
+ "schema": "FitOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 9019,
+ "usage": {
+  "input_tokens": 4792,
+  "output_tokens": 2257,
+  "cache_read_tokens": 1160,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Role: Solutions Architect at Kobie\nCareer profile: Solutions engineering\nOverall technical experience: 4 years\n<requirements>\n[r1] (required, years_experience) ",
+ "output": {
+  "assessments": [
+   {
+    "req_id": "r1",
+    "status": "partial",
+    "evidence_ids": [
+     "sum.1",
+     "exp.tycodes.7"
+    ],
+    "note": "Claims 4+ years building platforms as systems architect, but work is founder-led, not explicit solutions architecture."
+   },
+   {
+    "req_id": "r2",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence of writing BRDs, SCDs, or Epic/Feature briefs."
+   },
+   {
+    "req_id": "r3",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence of validating delivery cost estimates or COGS."
+   },
+   {
+    "req_id": "r4",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence of applying Agile, Scrum, or waterfall methodologies."
+   },
+   {
+    "req_id": "r5",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.tycodes.1"
+    ],
+    "note": "Built an AI demo generator for business demos, but no RFP, RFI, or proposal work shown."
+   },
+   {
+    "req_id": "r6",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.linkme.4"
+    ],
+    "note": "Account profile maintenance is adjacent; no cross-workstream dependency coordination shown."
+   },
+   {
+    "req_id": "r7",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence of identifying scope drift or delivery risk with corrective plans."
+   },
+   {
+    "req_id": "r8",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence of loyalty marketing program knowledge."
+   },
+   {
+    "req_id": "r9",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No retail, financial services, or travel delivery experience shown; military supply work is unrelated."
+   },
+   {
+    "req_id": "r10",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.linkme.4",
+     "skill.crm"
+    ],
+    "note": "Enterprise account work and CRM development are adjacent; no named MarTech platform shown."
+   },
+   {
+    "req_id": "r11",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "Residence shows geography only; no evidence of willingness to travel quarterly."
+   }
+  ],
+  "verdict_line": "The candidate shows relevant AI agent and architecture work but lacks several required delivery, documentation, and methodology capabilities.",
+  "top_gaps": [
+   "Writes BRDs, SCDs, and Epic/Feature briefs",
+   "Validates delivery cost estimates (COGS)",
+   "Applies Agile/Scrum, waterfall, or iterative delivery methodologies"
+  ]
+ }
+}

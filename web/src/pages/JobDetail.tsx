@@ -179,7 +179,7 @@ function Review({ job, evidence, onAction }: { job: JobDetail; evidence: Record<
         <div>
           <label htmlFor="note">Send back with a note</label>
           <div className="row">
-            <input id="note" value={note} placeholder="e.g. Lead with the Fairman migration; drop the trading engine"
+            <input id="note" value={note} placeholder="e.g. Lead with the agent work; drop the trading engine"
               onChange={(e) => setNote(e.target.value)} />
             <button disabled={sending || !note.trim()} onClick={() => act({ action: "revise", note })}><Send size={14} />Send back</button>
           </div>

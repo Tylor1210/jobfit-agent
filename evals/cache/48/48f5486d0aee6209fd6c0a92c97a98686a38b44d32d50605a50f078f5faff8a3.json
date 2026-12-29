@@ -1,0 +1,50 @@
+{
+ "schema": "CoverLetterOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 8606,
+ "usage": {
+  "input_tokens": 3654,
+  "output_tokens": 2432,
+  "cache_read_tokens": 1232,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Job: Forward Deployed Engineer (Fort Lauderdale/Miami) at TribalScale\n<requirements>\n- (required) Professional experience building and deploying production-grad",
+ "output": {
+  "greeting": "Dear TribalScale Hiring Team,",
+  "paragraphs": [
+   {
+    "kind": "opening",
+    "text": "I am applying for the Forward Deployed Engineer role in Fort Lauderdale and Miami. Your posting asks for graph-based orchestration with human approvals, and I have built that. Job Fit Agent is a LangGraph agent that pulls job postings daily from public APIs, scores each one against my evidence base using RAG on pgvector, and drafts tailored documents behind a human approval step. I shipped it end to end, with FastAPI, Postgres, and Langfuse tracing.",
+    "evidence_ids": [
+     "exp.tycodes.7",
+     "sum.1"
+    ]
+   },
+   {
+    "kind": "evidence",
+    "text": "My eval suite is a gate. It uses record and replay tests in CI, and the build is blocked if a final draft has any unsupported claim or if either prompt injection test case fails. The app runs on FastAPI with Postgres, Langfuse tracing, a daily cost cap, and Docker, with 180+ tests and strict typing in GitHub Actions. In SpecCopilot, I made the model refuse to answer when no retrieved passage clears a confidence threshold, and stream grounded answers over Server-Sent Events.",
+    "evidence_ids": [
+     "exp.tycodes.8",
+     "exp.tycodes.9",
+     "exp.tycodes.13"
+    ]
+   },
+   {
+    "kind": "gap",
+    "text": "The gap is cloud platforms. Your posting lists AWS, Microsoft Azure, or Google Cloud, and I have not run production systems on any of them. My deployments so far run on Cloudflare Workers and Docker containers. My plan is to deploy one of my agent services to AWS in the first month, with Langfuse traces and the same eval gate wired in.",
+    "evidence_ids": [
+     "exp.tycodes.1",
+     "exp.tycodes.9"
+    ]
+   },
+   {
+    "kind": "closing",
+    "text": "I would like to talk through the Job Fit Agent and SpecCopilot builds, including where the approval steps and eval gates sit. Could we set up a short call this week?",
+    "evidence_ids": [
+     "exp.tycodes.7",
+     "exp.tycodes.8"
+    ]
+   }
+  ]
+ }
+}

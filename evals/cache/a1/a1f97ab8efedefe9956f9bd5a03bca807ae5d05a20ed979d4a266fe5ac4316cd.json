@@ -1,10 +1,10 @@
 {
  "schema": "MailClassOut",
  "model": "claude-haiku-5-5",
- "latency_ms": 1585,
+ "latency_ms": 1052,
  "usage": {
   "input_tokens": 124,
-  "output_tokens": 88,
+  "output_tokens": 87,
   "cache_read_tokens": 1268,
   "cache_write_tokens": 0
  },
@@ -13,7 +13,7 @@
   "kind": "application_received",
   "company": "Juniper Ridge Software",
   "role": "Full Stack Engineer (AI Products)",
-  "next_step": "Wait for the hiring team to review; they will respond within two weeks.",
+  "next_step": "Wait for hiring team review; they'll respond within two weeks.",
   "deadline": null,
   "confidence": 0.97
  }

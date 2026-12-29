@@ -1,7 +1,7 @@
 {
  "schema": "MailClassOut",
  "model": "claude-haiku-5-5",
- "latency_ms": 1513,
+ "latency_ms": 746,
  "usage": {
   "input_tokens": 107,
   "output_tokens": 62,
@@ -15,6 +15,6 @@
   "role": "Business Systems Analyst",
   "next_step": null,
   "deadline": null,
-  "confidence": 0.97
+  "confidence": 0.96
  }
 }

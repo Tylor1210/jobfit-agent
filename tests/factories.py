@@ -49,9 +49,9 @@ def resume(**overrides: object) -> ResumeOut:
                 job_id="exp.fairman",
                 bullets=[
                     DraftBulletOut(
-                        text="Built database-layer validation pipelines that eliminated "
-                        "98% of invoicing errors.",
-                        source_ids=["exp.fairman.2"],
+                        text="Built web pages and templates in JavaScript and Handlebars.js "
+                        "for the firm's web tools.",
+                        source_ids=["exp.fairman.3"],
                     ),
                 ],
             ),
@@ -71,9 +71,8 @@ _P2 = (
     "My main project, tycodes.app, turns a business URL into a live product demo in about 1 "
     "min. It runs a 6-stage agent pipeline on Cloudflare Workers and Workflows. Models invent "
     "prices when they are unsure, so I added a verify stage that stops unsupported claims "
-    "before anything is published. At Fairman & Associates I moved the team off legacy "
-    "desktop tools and built validation at the database layer that removed 98% of invoicing "
-    "errors."
+    "before anything is published. At Fairman & Associates I built and updated web pages and "
+    "templates in JavaScript and Handlebars.js for the tools the firm used on the web."
 )
 _P3 = (
     "Where I am thinner is Kubernetes. I have shipped on serverless platforms instead, so "
@@ -96,7 +95,7 @@ def letter(**overrides: object) -> CoverLetterOut:
             ParagraphOut(
                 kind="evidence",
                 text=_P2,
-                evidence_ids=["exp.tycodes.1", "exp.tycodes.1", "exp.fairman.2"],
+                evidence_ids=["exp.tycodes.1", "exp.tycodes.1", "exp.fairman.3"],
             ),
             ParagraphOut(kind="gap", text=_P3, evidence_ids=[]),
             ParagraphOut(kind="closing", text=_P4, evidence_ids=[]),
@@ -109,6 +108,6 @@ def plan() -> EmphasisOut:
     return EmphasisOut(
         angle="Agent engineer who ships verified pipelines for clients.",
         skill_ids=["skill.tool_calling", "skill.python"],
-        bullet_ids=["exp.tycodes.1", "exp.tycodes.1", "exp.fairman.2"],
+        bullet_ids=["exp.tycodes.1", "exp.tycodes.1", "exp.fairman.3"],
         posting_hooks=["AI agent workflows with tool calling", "enterprise clients"],
     )

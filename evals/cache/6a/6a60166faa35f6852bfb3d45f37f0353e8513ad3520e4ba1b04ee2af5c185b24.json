@@ -1,10 +1,10 @@
 {
  "schema": "RequirementsOut",
  "model": "claude-haiku-5-5",
- "latency_ms": 2405,
+ "latency_ms": 2377,
  "usage": {
   "input_tokens": 2365,
-  "output_tokens": 610,
+  "output_tokens": 554,
   "cache_read_tokens": 853,
   "cache_write_tokens": 0
  },
@@ -44,7 +44,7 @@
    {
     "text": "Identifies scope drift and delivery risk and translates findings into corrective action plans",
     "kind": "required",
-    "category": "technical_skill"
+    "category": "soft_skill"
    },
    {
     "text": "Working knowledge of loyalty marketing programs and mechanics",
@@ -62,12 +62,7 @@
     "category": "tool"
    },
    {
-    "text": "Ability and willingness to travel as needed, up to about once per quarter",
-    "kind": "required",
-    "category": "location"
-   },
-   {
-    "text": "Remote/hybrid work arrangement, headquarters in St. Petersburg, Florida",
+    "text": "Travel as needed, up to once per quarter",
     "kind": "required",
     "category": "location"
    }

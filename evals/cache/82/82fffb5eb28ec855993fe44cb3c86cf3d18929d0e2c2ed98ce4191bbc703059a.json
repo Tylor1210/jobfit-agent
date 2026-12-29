@@ -1,7 +1,7 @@
 {
  "schema": "ApplicationDraftOut",
  "model": "claude-haiku-5-5",
- "latency_ms": 1245,
+ "latency_ms": 740,
  "usage": {
   "input_tokens": 45,
   "output_tokens": 63,

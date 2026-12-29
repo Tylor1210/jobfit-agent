@@ -1,5 +1,4 @@
-# Master evidence base. Source of truth: reference/Tylor-C-Resume1110.pdf (replaced Resume1102
-# on 2026-11-10). IDs of facts that did not change were kept so citations stay stable.
+# Master evidence base. IDs stay the same when a fact does not change, so citations stay stable.
 # CONSTRAINT: every claim the agent generates must cite an `id` from this file.
 # CONSTRAINT: edit facts here only when they are true. The agent can never add to this file.
 # ID scheme: exp.<company>.<n>, mil.<unit>.<n>, skill.<slug>, edu.<slug>, cert.<slug>, proj.<slug>, sum.<n>
@@ -80,9 +79,7 @@ skills:
       - {id: skill.zod, name: zod schema validation, aliases: [zod, schema validation]}
       - {id: skill.google_sheets_api, name: Google Sheets API (serverless backend patterns), aliases: [Google Sheets API, Google Workspace APIs]}
       - {id: skill.google_places_api, name: Google Places API, aliases: [Google Places, Google Maps API]}
-      - {id: skill.etl, name: automated ETL/validation, aliases: [ETL, data pipelines, data validation]}
       - {id: skill.pytest, name: pytest, aliases: [unit testing, automated testing]}
-      # Added 2026-11-30 from Tylor directly: Sheets daily, Excel competent; Postman used, light.
       - {id: skill.spreadsheets, name: "Excel, Google Sheets", aliases: [Excel, Microsoft Excel, Google Sheets, spreadsheets]}
       - {id: skill.postman, name: Postman, aliases: [API testing, REST API testing]}
   # WHY: these appear only inside experience bullets, not the skills line. They are real (bullet-backed)
@@ -91,6 +88,7 @@ skills:
     render: false
     items:
       - {id: skill.tailwind, name: Tailwind CSS, aliases: [Tailwind], evidence: [exp.tycodes.5, exp.tycodes.11]}
+      - {id: skill.handlebars, name: Handlebars.js, aliases: [Handlebars], evidence: [exp.fairman.3]}
       - {id: skill.sse, name: Server-Sent Events streaming, aliases: [SSE, Server-Sent Events, streaming responses], evidence: [exp.tycodes.13]}
       - {id: skill.hono, name: Hono, evidence: [exp.tycodes.5]}
       - {id: skill.firecrawl, name: Firecrawl, evidence: [exp.tycodes.5]}
@@ -121,7 +119,7 @@ experience:
           prompt injection defense; an eval suite with record/replay gates CI on zero unsupported
           claims in final drafts and on passing both injection test cases.
         skills: [skill.llm_evals, skill.prompt_injection_defense, skill.structured_outputs, skill.github_actions]
-      # Test count updated 2026-11-28 from the repo itself (186 collected), not Resume1110 (70).
+      # Test count comes from the repo itself.
       - id: exp.tycodes.9
         text: >-
           Shipped the agent with FastAPI, a React/TypeScript dashboard, Postgres, Langfuse
@@ -135,9 +133,8 @@ experience:
           AI visibility into report cards, with a Google Sheets CRM and draft-only outreach behind
           human approval.
         skills: [skill.python, skill.icm, skill.google_places_api, skill.google_sheets_api, skill.crm, skill.human_in_the_loop]
-      # SpecCopilot added 2026-12-01, checked against the private repo (hybrid-rag-copilot).
-      # CONSTRAINT: keyword search is Postgres ts_rank_cd, not BM25; not deployed yet (deploy stubs
-      # only); its eval harness is a placeholder. Don't claim BM25, "deployed", or evals for it.
+      # CONSTRAINT: SpecCopilot bullets state only what its repo shows. Keyword search is Postgres
+      # full-text search (ts_rank_cd).
       - id: exp.tycodes.11
         text: >-
           Built SpecCopilot, a full-stack RAG workbench (FastAPI, PostgreSQL with pgvector,
@@ -177,10 +174,8 @@ experience:
           optimization.
         skills: [skill.python, skill.nlp_sentiment, skill.backtesting]
 
-  # CONSTRAINT: corrected by Tylor on 2026-11-30. The role is VIP Success Manager only.
-  # Resume1110's linkme.1-3 (architecting linkme-intops, the 30% data-pipeline claim, integration
-  # blueprints) overstated it and were removed; never reintroduce them. New IDs so old drafts
-  # that cite linkme.1-3 fail the verifier instead of silently passing.
+  # CONSTRAINT: IDs linkme.1-3 are retired. Never reuse them, so old drafts that cite them fail
+  # the verifier instead of silently passing.
   - id: exp.linkme
     company: Linkme
     title: VIP Success Manager
@@ -214,22 +209,18 @@ experience:
           benchmarks.
         skills: [skill.mentoring]
 
+  # CONSTRAINT: IDs fairman.1-2 are retired. Never reuse them.
   - id: exp.fairman
     company: Fairman & Associates
-    title: Lead Systems Architect (Contract)
+    title: Software Engineer (Contract)
     start: 2024-10
     end: 2025-02
     bullets:
-      - id: exp.fairman.1
+      - id: exp.fairman.3
         text: >-
-          Led end-to-end modernization from legacy desktop systems to cloud-native web
-          infrastructure, reducing manual data processing overhead by 68%.
-        skills: []
-      - id: exp.fairman.2
-        text: >-
-          Constructed database-layer automated data validation pipelines that eliminated 98% of
-          transactional and invoicing errors.
-        skills: [skill.etl]
+          Built and updated web pages and templates in JavaScript and Handlebars.js for the
+          firm's web tools.
+        skills: [skill.javascript, skill.handlebars]
 
 # WHY: projects point at the bullets that describe them instead of duplicating text, so there is
 # one fact per claim.
@@ -302,7 +293,6 @@ skill_history:
   - {source: hist.frontend, context: project, start: "2022-07", end: present, skills: [frontend]}
   - {source: hist.fullstack, context: coursework, start: "2026-01", end: present, skills: [fullstack]}
   - {source: hist.fairman, context: professional, observed: "2024-10/2025-02", skills: [html, css, handlebars.js, frontend]}
-  - {source: exp.fairman.2, context: professional, observed: "2024-10/2025-02", skills: [etl]}
   - {source: exp.tycodes.5, context: project, observed: "2026-03", skills: [react, typescript, frontend, cloudflare, cloud]}
   - {source: exp.tycodes.4, context: project, observed: "2026-08", skills: [python]}
   - {source: exp.tycodes.1, context: project, observed: "2026-10", skills: [cloudflare, cloud, agents]}

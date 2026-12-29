@@ -1,0 +1,51 @@
+{
+ "schema": "CoverLetterOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 15427,
+ "usage": {
+  "input_tokens": 2095,
+  "output_tokens": 3919,
+  "cache_read_tokens": 1232,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Job: Solutions Architect at Smartsheet\n<requirements>\n- (required) 3 years relevant work experience or equivalent combination of relevant experience and educati",
+ "output": {
+  "greeting": "Dear Smartsheet Hiring Team,",
+  "paragraphs": [
+   {
+    "kind": "opening",
+    "text": "I'm applying for the Solutions Architect role. Your posting asks for agent design patterns and AI-assisted development, and I build both myself. I am a Systems Architect focused on AI automation and agent engineering. I ship agent systems end to end, including LangGraph orchestration with human approval steps, RAG, LLM evals, and prompt injection defense.",
+    "evidence_ids": [
+     "sum.1",
+     "exp.tycodes.7"
+    ]
+   },
+   {
+    "kind": "evidence",
+    "text": "The Job Fit Agent is a LangGraph agent I built. It ingests job postings daily from public APIs, scores each against an evidence base with RAG on pgvector, and drafts tailored documents behind a human approval step. I shipped it with FastAPI, a React/TypeScript dashboard, Postgres, Langfuse tracing, Docker, and GitHub Actions CI covering linting, strict typing, and 180+ tests. Its verify loop enforces evidence-cited outputs, and the eval gate runs CI on zero unsupported claims. For data integration, tycodes-pipeline finds local businesses through Google Places, audits their sites, and feeds results into a Google Sheets CRM, with draft-only outreach behind human approval. On retrieval, SpecCopilot fuses Postgres full-text search and pgvector with Reciprocal Rank Fusion, then reranks with a FlashRank cross-encoder.",
+    "evidence_ids": [
+     "exp.tycodes.7",
+     "exp.tycodes.8",
+     "exp.tycodes.9",
+     "exp.tycodes.10",
+     "exp.tycodes.12"
+    ]
+   },
+   {
+    "kind": "gap",
+    "text": "The gap is enterprise SaaS and IPaaS work. I have not run an integration platform inside a large company, and my CRM pipeline is a Google Sheets build, not an enterprise system. My plan is to build a connector between a SaaS application and a business system using the same staged pattern as tycodes-pipeline, then document its authentication, retries, and failure handling. I would bring that working example to your team.",
+    "evidence_ids": [
+     "exp.tycodes.10"
+    ]
+   },
+   {
+    "kind": "closing",
+    "text": "I would like to set up a short conversation about the role. I can walk you through the Job Fit Agent's eval gate and how SpecCopilot refuses to answer when no passage clears its confidence threshold. Are you free to talk this week?",
+    "evidence_ids": [
+     "exp.tycodes.8",
+     "exp.tycodes.13"
+    ]
+   }
+  ]
+ }
+}

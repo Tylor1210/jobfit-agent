@@ -1,7 +1,7 @@
 {
  "schema": "MailClassOut",
  "model": "claude-haiku-5-5",
- "latency_ms": 1509,
+ "latency_ms": 918,
  "usage": {
   "input_tokens": 120,
   "output_tokens": 79,
@@ -13,7 +13,7 @@
   "kind": "interview_request",
   "company": "Halcyon Fintech",
   "role": "Automation Engineer",
-  "next_step": "Book a 20 minute phone screen slot via the scheduling link",
+  "next_step": "Book a 20 minute phone screen slot using the scheduling link",
   "deadline": null,
   "confidence": 0.95
  }

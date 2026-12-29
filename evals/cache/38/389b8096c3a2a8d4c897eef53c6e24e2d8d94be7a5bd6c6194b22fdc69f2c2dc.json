@@ -1,10 +1,10 @@
 {
  "schema": "MailClassOut",
  "model": "claude-haiku-5-5",
- "latency_ms": 1418,
+ "latency_ms": 992,
  "usage": {
   "input_tokens": 119,
-  "output_tokens": 76,
+  "output_tokens": 75,
   "cache_read_tokens": 1268,
   "cache_write_tokens": 0
  },
@@ -13,7 +13,7 @@
   "kind": "recruiter_outreach",
   "company": "Northwind Analytics",
   "role": "Platform Engineer",
-  "next_step": "Reply if interested in a chat about the opening.",
+  "next_step": "Reply if interested in chatting about the role.",
   "deadline": null,
   "confidence": 0.95
  }

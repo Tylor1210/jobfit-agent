@@ -1,0 +1,58 @@
+{
+ "schema": "ClaimCheckOut",
+ "model": "claude-sonnet-5-5",
+ "latency_ms": 3821,
+ "usage": {
+  "input_tokens": 5930,
+  "output_tokens": 524,
+  "cache_read_tokens": 808,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "[0] CLAIM: Systems architect with 4+ years of hands-on platform building, applying that to configuration work for CentralReach. Built a LangGraph agent with hum",
+ "output": {
+  "checks": [
+   {
+    "item": 0,
+    "supported": true,
+    "claim": "",
+    "reason": "Each element (4+ years, LangGraph with approval, evidence-checked outputs, CI evals, FastAPI/Postgres, Linkme profiles and demos, $100M+ Army inventory) appears in the evidence."
+   },
+   {
+    "item": 1,
+    "supported": true,
+    "claim": "",
+    "reason": "Evidence describes a staged Python pipeline that audits sites, uses a Google Sheets CRM, and has draft-only outreach behind human approval."
+   },
+   {
+    "item": 2,
+    "supported": true,
+    "claim": "",
+    "reason": "Restates the Linkme profile-building and maintenance evidence."
+   },
+   {
+    "item": 3,
+    "supported": true,
+    "claim": "",
+    "reason": "Restates creating product demos for outreach and live client demos."
+   },
+   {
+    "item": 4,
+    "supported": true,
+    "claim": "",
+    "reason": "Matches the 71lbs evidence on top-performer status, 50+ meetings, quota of 2, and the 120+ record."
+   },
+   {
+    "item": 5,
+    "supported": true,
+    "claim": "",
+    "reason": "Job Fit Agent details and end-to-end agent shipping are in the evidence; the posting statement is not a candidate claim."
+   },
+   {
+    "item": 6,
+    "supported": false,
+    "claim": "I wrote the evidence-cited verify loop and the eval suite.",
+    "reason": "Evidence says the candidate enforced evidence-cited outputs with a verify loop and eval suite, but 'wrote' them is plausible; however 'which means handling several configuration tasks at once' adds a claim of concurrent configuration multitasking not in the evidence."
+   }
+  ]
+ }
+}
