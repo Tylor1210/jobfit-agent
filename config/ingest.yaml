@@ -72,9 +72,12 @@ prefilter:
     - ai software
     - llm engineer
     - agent engineer
+    # Internships. Most already match above ("Software Engineer Intern").
+    - software intern
+    - software development intern
   # Any of these as a whole word in the title drops the job (too senior, or not a job).
   # "engineering management", not "management": "Software Engineer, Spend Management" is a real role.
-  title_exclude: [intern, internship, manager, engineering management, director, vice president, vp, head of, principal, staff]
+  title_exclude: [manager, engineering management, director, vice president, vp, head of, principal, staff]
   # Remote roles must be open to the US. On-site/hybrid roles must be in one of these places:
   # Broward, Miami-Dade and Palm Beach counties.
   # GOTCHA: plain substring match on title + location. Names that also exist elsewhere

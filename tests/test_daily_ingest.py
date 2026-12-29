@@ -50,13 +50,14 @@ def test_combined_titles_and_preview(job: JobPosting, deps: Deps) -> None:
         "Software Engineer, International",
         "Software Engineer - Database Engine Internals",
         "Integration Engineer, Active Directory",
+        "Software Engineer Intern",
+        "Software Engineering Internship",
+        "Software Intern (Summer 2027)",
     ]:
         assert title_ok(title, cfg)
     for title in [
         "Staff Software Engineer",
-        "Software Engineer Intern",
-        "Software Engineer (Interns, Summer)",
-        "Software Engineering Internship, Integration",
+        "Product Management Intern",
         "Vice-President, Integration",
         "Head-of-Implementation",
         "VP Integration",
