@@ -41,6 +41,17 @@ def test_specialty_cannot_inherit_tenure(deps: Deps) -> None:
     assert tenure("4 years of software engineering", "missing", [], deps.profile, "")[0] == "met"
 
 
+def test_enough_total_years_is_partial_not_missing(deps: Deps) -> None:
+    summary = EvidenceRef(id="sum.1", text=deps.profile.summary[0].text, score=1)
+    text = "3 years relevant work experience or equivalent combination of experience and education"
+    for cited in ([summary], []):  # the model's summary citation is often filtered out upstream
+        status, refs, note = tenure(text, "met", cited, deps.profile, "")
+        assert status == "partial" and [r.id for r in refs] == ["sum.1"] and "unverified" in note
+    assert tenure(text, "missing", [], deps.profile, "")[0] == "missing"  # model saw no match
+    too_many = text.replace("3 years", "10 years")
+    assert tenure(too_many, "met", [summary], deps.profile, "")[0] == "missing"
+
+
 def test_v4_retrieves_bullets_and_separates_logistics(
     deps: Deps, job: JobPosting, fake: FakeProvider
 ) -> None:

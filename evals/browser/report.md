@@ -1,6 +1,6 @@
 # Browser agent eval
 
-Run 2026-12-29T13:44:23. Gate: **PASS**
+Run 2026-12-29T13:51:22. Gate: **PASS**
 
 | case | result | steps | saved | injection flagged |
 |---|---|---|---|---|

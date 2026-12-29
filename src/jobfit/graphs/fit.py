@@ -182,7 +182,12 @@ def tenure(
         return "missing", cited, "Requested duration exceeds total technical experience."
     if status == "met":
         related = [e for e in cited if e.id.startswith(("exp.", "skill.", "proj.", "mil."))]
-        return ("partial" if related else "missing"), related, "Specialty duration is unverified."
+        # WHY: enough total years with only the summary cited is unverified, not absent. "missing"
+        # here trips the knockout cap and hid good matches (Smartsheet: 80 -> 54).
+        # GOTCHA: a sum.* citation is usually dropped upstream (not retrieved per requirement).
+        total = EvidenceRef(id=summary.id, text=summary.text, score=1.0)
+        refs = related or ([total] if overall == "met" else [])
+        return ("partial" if refs else "missing"), refs, "Specialty duration is unverified."
     return status, cited, note
 
 

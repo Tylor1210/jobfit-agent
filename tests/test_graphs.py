@@ -373,7 +373,7 @@ def test_scoring_ignores_logistics_and_halves_soft_skills() -> None:
     assert compute_score([*base, a("soft_skill", "missing")]) == round(100 * 9 / 10.5)
 
 
-def test_specialty_years_without_citation_stay_unverified(
+def test_specialty_years_without_citation_count_as_partial(
     deps: Deps, fake: FakeProvider, job: JobPosting
 ) -> None:
     reqs = RequirementsOut(
@@ -402,8 +402,8 @@ def test_specialty_years_without_citation_stay_unverified(
     fake.script(RequirementsOut, reqs).script(FitOut, no_cite)
     fit = run_fit(job, deps)["fit"]
     years = next(x for x in fit.assessments if x.requirement.category == "years_experience")
-    assert years.status == "missing" and not years.evidence
-    assert fit.fit_score <= KNOCKOUT_CAP
+    assert years.status == "partial" and [e.id for e in years.evidence] == ["sum.1"]
+    assert KNOCKOUT_CAP < fit.fit_score < 100  # unverified: no knockout, no full credit
 
 
 def test_claim_checker_counts_only_explicit_unsupported_verdicts(
