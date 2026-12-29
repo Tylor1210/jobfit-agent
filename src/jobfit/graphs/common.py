@@ -13,6 +13,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
+from jobfit.ingest.prefilter import ProfileMatcher
 from jobfit.llm.base import LLMError, QuotaExhausted
 from jobfit.llm.client import LLM
 from jobfit.llm.cost import CostCapExceeded
@@ -42,6 +43,10 @@ class Deps:
     render: Callable[..., tuple[str, str]] | None = None
     verify_with_llm: bool = True
     voice_samples: list[str] = field(default_factory=list)
+
+    @functools.cached_property
+    def matcher(self) -> ProfileMatcher:
+        return ProfileMatcher(self.profile, self.store.embedder)
 
 
 def node(name: str, deps: Deps, *, private: bool = False) -> Callable[[NodeFn], NodeFn]:

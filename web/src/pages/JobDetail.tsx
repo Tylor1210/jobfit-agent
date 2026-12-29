@@ -261,6 +261,13 @@ export default function JobDetailPage() {
           <div className="muted" style={{ marginTop: 2 }}>
             {job.company}{job.location ? ` · ${job.location}` : ""}{job.pay ? ` · ${job.pay}` : ""}
           </div>
+          {fit?.career_profile && (
+            <div className="small muted" style={{ marginTop: 8 }}>
+              {[fit.career_profile, fit.geography, fit.scorer_version?.toUpperCase()].filter(Boolean).join(" · ")}
+              {fit.technical_score != null && <span> · Technical skills {fit.technical_score}/100</span>}
+              {fit.experience_score != null && <span> · Experience {fit.experience_score}/100</span>}
+            </div>
+          )}
           {fit && <p style={{ margin: "10px 0 0" }}>{fit.verdict_line}</p>}
           <div className="row small faint" style={{ marginTop: 10, flexWrap: "wrap", gap: 14 }}>
             <span>{SOURCE_LABEL[job.source] ?? job.source}</span>
@@ -272,6 +279,25 @@ export default function JobDetailPage() {
           </div>
         </div>
       </div>
+
+      {!!fit?.core_gaps?.length && (
+        <div className="notice notice-warn">
+          <AlertTriangle size={16} />
+          <div>
+            <b>Required skills to verify</b>
+            <div>{fit.core_gaps.join(", ")}</div>
+            <small>Without supporting evidence, these requirements limit the fit score to 54.</small>
+          </div>
+        </div>
+      )}
+      {!!fit?.eligibility_checks?.length && (
+        <div className="panel panel-pad">
+          <b>Check before applying</b>
+          <ul className="small" style={{ margin: "6px 0 0", paddingLeft: 18 }}>
+            {fit.eligibility_checks.map((item, i) => <li key={i}>{item}</li>)}
+          </ul>
+        </div>
+      )}
 
       {fit && fit.injection_flags.length > 0 && (
         <div className="notice notice-warn">

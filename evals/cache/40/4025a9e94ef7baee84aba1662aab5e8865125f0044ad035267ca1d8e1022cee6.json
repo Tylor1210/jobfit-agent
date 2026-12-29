@@ -1,0 +1,159 @@
+{
+ "schema": "FitOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 14766,
+ "usage": {
+  "input_tokens": 6375,
+  "output_tokens": 3831,
+  "cache_read_tokens": 1160,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Role: Solutions Architect at Smartsheet\nCareer profile: Solutions engineering\nOverall technical experience: 4 years\n<requirements>\n[r1] (required, years_experie",
+ "output": {
+  "assessments": [
+   {
+    "req_id": "r1",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.71lbs.2",
+     "skill.mentoring",
+     "edu.bas_it"
+    ],
+    "note": "Mentoring and SDR work shown, but no explicit duration of relevant work; degree in progress."
+   },
+   {
+    "req_id": "r2",
+    "status": "met",
+    "evidence_ids": [
+     "skill.nodejs",
+     "skill.python",
+     "exp.tycodes.10"
+    ],
+    "note": "Node.js and Python are shown with project evidence."
+   },
+   {
+    "req_id": "r3",
+    "status": "met",
+    "evidence_ids": [
+     "sum.1",
+     "exp.tycodes.5"
+    ],
+    "note": "Summary and TYcodes work show shipped full-stack apps on Cloudflare and React."
+   },
+   {
+    "req_id": "r4",
+    "status": "met",
+    "evidence_ids": [
+     "skill.llm_evals",
+     "skill.prompt_engineering",
+     "sum.1",
+     "exp.tycodes.10"
+    ],
+    "note": "LLM evals, prompting, and API-integrated AI pipelines are shown."
+   },
+   {
+    "req_id": "r5",
+    "status": "met",
+    "evidence_ids": [
+     "skill.prompt_engineering",
+     "skill.tool_calling",
+     "sum.1",
+     "exp.tycodes.7"
+    ],
+    "note": "LangGraph agent with tool calling and prompting shown."
+   },
+   {
+    "req_id": "r6",
+    "status": "met",
+    "evidence_ids": [
+     "skill.claude_code"
+    ],
+    "note": "Claude Code orchestrator and sub-agent workflows listed as a skill."
+   },
+   {
+    "req_id": "r7",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.linkme.4",
+     "skill.crm"
+    ],
+    "note": "Enterprise account and CRM work shown, but no explicit SaaS or IPaaS application experience."
+   },
+   {
+    "req_id": "r8",
+    "status": "met",
+    "evidence_ids": [
+     "sum.1",
+     "exp.tycodes.12"
+    ],
+    "note": "Systems architect role and hybrid retrieval architecture design are shown."
+   },
+   {
+    "req_id": "r9",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.etl",
+     "exp.fairman.2"
+    ],
+    "note": "Validation pipelines shown, but no explicit large data volume practices."
+   },
+   {
+    "req_id": "r10",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.etl",
+     "skill.crm",
+     "exp.fairman.2",
+     "exp.tycodes.10"
+    ],
+    "note": "ETL and CRM integration shown, but no analytics or reporting integration evidence."
+   },
+   {
+    "req_id": "r11",
+    "status": "met",
+    "evidence_ids": [
+     "exp.linkme.4"
+    ],
+    "note": "Manages high-value enterprise accounts as a success manager."
+   },
+   {
+    "req_id": "r12",
+    "status": "met",
+    "evidence_ids": [
+     "exp.linkme.5"
+    ],
+    "note": "Creates product demos for outreach and live client presentations."
+   },
+   {
+    "req_id": "r13",
+    "status": "met",
+    "evidence_ids": [
+     "exp.tycodes.4",
+     "exp.fairman.2",
+     "cert.project_management"
+    ],
+    "note": "Founded and delivered engineering projects end to end; project management certification held."
+   },
+   {
+    "req_id": "r14",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence of willingness or past experience traveling for work."
+   },
+   {
+    "req_id": "r15",
+    "status": "partial",
+    "evidence_ids": [
+     "edu.bas_it"
+    ],
+    "note": "Bachelor of Applied Science in IT is in progress, not completed; related field."
+   }
+  ],
+  "verdict_line": "The candidate strongly matches the AI agent, full-stack, and Python or Node requirements, with gaps in travel willingness, explicit SaaS or IPaaS work, and a completed degree.",
+  "top_gaps": [
+   "Willing to travel periodically up to 15%",
+   "Experience with SaaS or IPaaS applications in an enterprise environment",
+   "Bachelor's degree in MIS, CIS, or CS completed"
+  ]
+ }
+}

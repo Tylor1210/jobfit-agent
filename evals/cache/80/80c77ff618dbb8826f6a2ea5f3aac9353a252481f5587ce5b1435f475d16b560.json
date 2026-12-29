@@ -1,0 +1,162 @@
+{
+ "schema": "FitOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 14469,
+ "usage": {
+  "input_tokens": 6437,
+  "output_tokens": 3585,
+  "cache_read_tokens": 1160,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Role: AI Engineer at OneStream\nCareer profile: AI engineering\nOverall technical experience: 4 years\n<requirements>\n[r1] (required, education) Bachelor's degree ",
+ "output": {
+  "assessments": [
+   {
+    "req_id": "r1",
+    "status": "partial",
+    "evidence_ids": [
+     "edu.bas_it",
+     "sum.1"
+    ],
+    "note": "Bachelor's is in progress, not completed; experience building platforms may partly substitute."
+   },
+   {
+    "req_id": "r2",
+    "status": "partial",
+    "evidence_ids": [
+     "edu.bas_it",
+     "cert.software_programming_specialist",
+     "sum.1"
+    ],
+    "note": "Degree is in progress and in IT, not CS/DS/EE/CE; related programming certification and experience."
+   },
+   {
+    "req_id": "r3",
+    "status": "partial",
+    "evidence_ids": [
+     "sum.1",
+     "exp.tycodes.4",
+     "exp.fairman.2"
+    ],
+    "note": "Shows agent, RAG, and NLP work, but no production ML deployment with explicit duration."
+   },
+   {
+    "req_id": "r4",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.python",
+     "exp.tycodes.4",
+     "exp.tycodes.7",
+     "exp.tycodes.10"
+    ],
+    "note": "Multiple Python systems built, but no explicit Python tenure duration stated."
+   },
+   {
+    "req_id": "r5",
+    "status": "met",
+    "evidence_ids": [
+     "skill.fastapi",
+     "exp.tycodes.9",
+     "exp.tycodes.11"
+    ],
+    "note": "Built FastAPI services in shipped agent and RAG projects."
+   },
+   {
+    "req_id": "r6",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.cloudflare",
+     "skill.wrangler",
+     "sum.1",
+     "edu.bas_it"
+    ],
+    "note": "Serverless and containerized deployment shown; no Azure or distributed cloud evidence."
+   },
+   {
+    "req_id": "r7",
+    "status": "met",
+    "evidence_ids": [
+     "sum.1",
+     "exp.tycodes.12",
+     "skill.claude_code"
+    ],
+    "note": "Designed hybrid retrieval and multi-agent orchestration systems end to end."
+   },
+   {
+    "req_id": "r8",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.git",
+     "exp.tycodes.8"
+    ],
+    "note": "Version control and CI eval gates shown; code cleanliness and documentation not directly evidenced."
+   },
+   {
+    "req_id": "r9",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.tycodes.11",
+     "exp.fairman.2",
+     "skill.postgresql"
+    ],
+    "note": "Full-stack and database work shown; specific debugging across layers not explicitly evidenced."
+   },
+   {
+    "req_id": "r10",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.linkme.5",
+     "exp.71lbs.2"
+    ],
+    "note": "Client demos and mentoring shown; no presentations to C-level executives evidenced."
+   },
+   {
+    "req_id": "r11",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.tycodes.12",
+     "exp.tycodes.4",
+     "skill.human_in_the_loop"
+    ],
+    "note": "Founder-led projects across several stacks suggest adaptability, but learning speed is not directly shown."
+   },
+   {
+    "req_id": "r12",
+    "status": "met",
+    "evidence_ids": [
+     "cert.project_management"
+    ],
+    "note": "Holds a Project Management certification and runs multiple concurrent projects."
+   },
+   {
+    "req_id": "r13",
+    "status": "partial",
+    "evidence_ids": [
+     "contact.location"
+    ],
+    "note": "Local residence supports geography only; travel requirements are not evidenced."
+   },
+   {
+    "req_id": "r14",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No work authorization evidence; residence does not establish legal authorization."
+   },
+   {
+    "req_id": "r15",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.nlp_sentiment",
+     "exp.tycodes.4"
+    ],
+    "note": "NLP sentiment work shown; no time series forecasting or anomaly detection evidence."
+   }
+  ],
+  "verdict_line": "The candidate shows strong agent engineering and Python project evidence, but work authorization is unproven and several requirements are only partially supported.",
+  "top_gaps": [
+   "Legal authorization to work without sponsorship is not evidenced",
+   "Azure and distributed cloud experience is not shown",
+   "Production ML deployment with 1-3 years of explicit duration is not shown"
+  ]
+ }
+}

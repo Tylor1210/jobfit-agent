@@ -1,0 +1,50 @@
+{
+ "schema": "CoverLetterOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 12342,
+ "usage": {
+  "input_tokens": 3488,
+  "output_tokens": 3407,
+  "cache_read_tokens": 1232,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Job: Forward Deployed Engineer (Fort Lauderdale/Miami) at TribalScale\n<requirements>\n- (required) Professional experience building and deploying production-grad",
+ "output": {
+  "greeting": "Dear TribalScale Hiring Team,",
+  "paragraphs": [
+   {
+    "kind": "opening",
+    "text": "I'm applying for the Forward Deployed Engineer role in Fort Lauderdale and Miami. Your posting asks for agent loops with human approval steps and graph-based orchestration. I built that in Job Fit Agent, a LangGraph agent that scores job postings against my evidence base and drafts tailored documents behind a human approval step. My background is as a Systems Architect focused on AI automation and agent engineering.",
+    "evidence_ids": [
+     "exp.tycodes.7",
+     "sum.1"
+    ]
+   },
+   {
+    "kind": "evidence",
+    "text": "Job Fit Agent's eval suite uses record/replay and gates CI on zero unsupported claims in final drafts and on passing both prompt injection test cases. The app runs on FastAPI, a React/TypeScript dashboard, Postgres, and Langfuse tracing, with a daily cost cap. GitHub Actions CI covers linting, strict typing, 180+ tests, and the eval gate. Your posting asks for evaluation systems and production tracing; Job Fit Agent has an eval suite and Langfuse tracing. For a customer-facing example, tycodes.app is a 6-stage agent pipeline on Cloudflare Workers, Workflows, R2, and D1. It turns a business URL into a shoppable 3D demo in about a minute and checks its own pricing and claims.",
+    "evidence_ids": [
+     "exp.tycodes.8",
+     "exp.tycodes.9",
+     "exp.tycodes.1"
+    ]
+   },
+   {
+    "kind": "gap",
+    "text": "The gap is cloud platforms. I have not deployed on AWS, Azure, or Google Cloud. I have built tycodes.dev on Cloudflare Workers with a Hono Worker running Firecrawl and OpenAI, and Job Fit Agent ships in Docker. My plan is to move the Job Fit Agent Docker image onto one of those clouds and write up the setup.",
+    "evidence_ids": [
+     "exp.tycodes.5",
+     "exp.tycodes.9"
+    ]
+   },
+   {
+    "kind": "closing",
+    "text": "I would like to talk through the documented work in Job Fit Agent and tycodes.app, including the approval step and the eval gate. Would you have time for a conversation this week?",
+    "evidence_ids": [
+     "exp.tycodes.7",
+     "exp.tycodes.8"
+    ]
+   }
+  ]
+ }
+}

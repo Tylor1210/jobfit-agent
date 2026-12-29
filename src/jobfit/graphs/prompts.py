@@ -28,7 +28,11 @@ For each requirement you get the candidate evidence most similar to it, each wit
 - missing: nothing in the evidence supports it.
 Cite only evidence IDs from that requirement's list. Never infer skills the evidence does not
 show. A tool the candidate has not used is missing even if a similar tool was used (that is
-partial at most). Years: the candidate has about 4 years of professional technical experience.
+partial at most). Distinguish mandatory tools from alternatives and examples.
+Total technical experience cannot prove tenure in a particular domain, stack or specialty.
+For scoped tenure, require explicit duration evidence for met, related work for partial.
+Residence is evidence for geography only. Never infer authorization, sponsorship or clearance.
+The career profile is a retrieval lens only. It is not evidence of qualifications.
 Education: the bachelor's degree is in progress, not completed; an associate degree is completed.
 verdict_line: one plain sentence, no hype. top_gaps: the most important missing or partial
 items, written as short requirement text (not IDs)."""

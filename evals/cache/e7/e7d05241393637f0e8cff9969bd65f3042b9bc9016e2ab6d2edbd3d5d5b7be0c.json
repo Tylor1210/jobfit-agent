@@ -1,0 +1,64 @@
+{
+ "schema": "ClaimCheckOut",
+ "model": "claude-sonnet-5-5",
+ "latency_ms": 6169,
+ "usage": {
+  "input_tokens": 8767,
+  "output_tokens": 577,
+  "cache_read_tokens": 808,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "[0] CLAIM: Agent engineer with 4+ years of building production AI systems. Built LangGraph agents with human approval steps, RAG on pgvector, and LLM evals. Shi",
+ "output": {
+  "checks": [
+   {
+    "item": 0,
+    "supported": true,
+    "claim": "",
+    "reason": "Every element (4+ years, LangGraph with approval, RAG on pgvector, evals, CI gate, Langfuse, cost cap, onboarding and client demos) appears in the evidence."
+   },
+   {
+    "item": 1,
+    "supported": true,
+    "claim": "",
+    "reason": "The evidence states the verify loop, layered injection defense, and the eval suite that gates CI on zero unsupported claims in final drafts."
+   },
+   {
+    "item": 2,
+    "supported": true,
+    "claim": "",
+    "reason": "The evidence matches: Cloudflare stack, 6-stage agent pipeline, URLs to 3D demos in ~1 min, and automated verification of pricing and claims."
+   },
+   {
+    "item": 3,
+    "supported": true,
+    "claim": "",
+    "reason": "The evidence covers the staged Python ICM pipeline, site audits, Google AI name tests, and draft-only outreach behind human approval."
+   },
+   {
+    "item": 4,
+    "supported": true,
+    "claim": "",
+    "reason": "The claim restates the Linkme evidence line in past tense."
+   },
+   {
+    "item": 5,
+    "supported": true,
+    "claim": "",
+    "reason": "Job Fit Agent, the LangGraph approval step, scoring against an evidence base, and the Systems Architect background are all in the evidence; the posting statements are ignored."
+   },
+   {
+    "item": 6,
+    "supported": true,
+    "claim": "",
+    "reason": "Record/replay eval gates, the stack, Langfuse, the cost cap, the CI details, and the tycodes.app description all match the evidence."
+   },
+   {
+    "item": 7,
+    "supported": true,
+    "claim": "",
+    "reason": "The claim only references documented work (Job Fit Agent, tycodes.app, approval step, eval gate) and requests a conversation, adding no unsupported facts."
+   }
+  ]
+ }
+}

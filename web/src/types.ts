@@ -63,6 +63,13 @@ export interface Assessment {
 }
 
 export interface Fit {
+  scorer_version?: string | null;
+  technical_score?: number | null;
+  experience_score?: number | null;
+  career_profile?: string | null;
+  geography?: string | null;
+  core_gaps?: string[];
+  eligibility_checks?: string[];
   fit_score: number;
   verdict: Verdict;
   verdict_line: string;

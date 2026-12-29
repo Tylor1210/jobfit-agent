@@ -53,6 +53,21 @@ def main(argv: list[str] | None = None) -> None:
     db = sub.add_parser("db").add_subparsers(dest="cmd", required=True)
     db.add_parser("migrate")
     ing = sub.add_parser("ingest")
+    modes = ing.add_mutually_exclusive_group()
+    modes.add_argument(
+        "--collect-only", action="store_true", help="save postings without AI dependencies"
+    )
+    modes.add_argument(
+        "--process-only", action="store_true", help="filter and score stored jobs without fetching"
+    )
+    modes.add_argument(
+        "--dry-run", action="store_true", help="read-only recheck of open rejected jobs"
+    )
+    ing.add_argument(
+        "--daily",
+        action="store_true",
+        help="with --collect-only, skip sources collected today (Eastern)",
+    )
     ing.add_argument("--source", action="append", help="limit to these sources (repeatable)")
     ing.add_argument("--no-score", action="store_true", help="skip the LLM fit step")
     ing.add_argument("--top", type=int, help="override score_top_n")
@@ -108,6 +123,12 @@ def main(argv: list[str] | None = None) -> None:
         _fit(args)
         return
     if args.group == "ingest":
+        if args.daily and (not args.collect_only or args.source):
+            ap.error("--daily requires --collect-only without --source")
+        if args.source and (args.dry_run or args.process_only):
+            ap.error("--source requires collection")
+        if (args.dry_run or args.collect_only) and (args.top is not None or args.no_score):
+            ap.error("--top and --no-score require processing")
         _ingest(args)
         return
     if args.group == "add":
@@ -301,6 +322,28 @@ def _ingest(args: argparse.Namespace) -> None:
     from jobfit.rag.embedder import get_embedder
 
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+    if args.dry_run:
+        from jobfit.ingest.prefilter import ProfileMatcher
+        from jobfit.ingest.recheck import preview, read_inventory
+
+        inventory = read_inventory(_dsn())
+        report = preview(
+            inventory,
+            load_ingest_config().prefilter,
+            ProfileMatcher(load_profile(), get_embedder()),
+        )
+        print(json.dumps(report, indent=2))
+        return
+    if args.collect_only:
+        from jobfit.ingest.daily import collect
+
+        result = collect(_dsn(), daily=args.daily, only=set(args.source) if args.source else None)
+        print(json.dumps(result, indent=2))
+        if result["status"] == "partial":
+            sys.exit(2)
+        return
+    if args.process_only:
+        _dsn()
     deps = build_deps(render=False)
     rep = run_ingest(
         deps,
@@ -310,6 +353,7 @@ def _ingest(args: argparse.Namespace) -> None:
         SourceKeys(),
         get_embedder(),
         only=set(args.source) if args.source else None,
+        sources=[] if args.process_only else None,
         score=not args.no_score,
         top_n=args.top,
     )
@@ -322,7 +366,7 @@ def _ingest(args: argparse.Namespace) -> None:
     for name, st in rep.per_source.items():
         for e in st.errors:
             print(f"error [{name}] {e}")
-    if rep.status == "failed":
+    if rep.status == "failed" or (args.process_only and rep.status == "partial"):
         sys.exit(1)
 
 

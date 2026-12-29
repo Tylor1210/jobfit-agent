@@ -1,0 +1,51 @@
+{
+ "schema": "CoverLetterOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 6095,
+ "usage": {
+  "input_tokens": 2475,
+  "output_tokens": 1555,
+  "cache_read_tokens": 1232,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Job: Configuration Specialist II at CentralReach\n<requirements>\n- (required) 1–3 years of experience in a technical configuration, implementation, or SaaS opera",
+ "output": {
+  "greeting": "Dear CentralReach Hiring Team,",
+  "paragraphs": [
+   {
+    "kind": "opening",
+    "text": "Your posting asks for someone who can turn business and implementation requirements into backend system configurations, workflows, and rule settings. I have built that layer myself, and I build and maintain enterprise account profiles on the Linkme platform.",
+    "evidence_ids": [
+     "exp.linkme.4",
+     "exp.fairman.2"
+    ]
+   },
+   {
+    "kind": "evidence",
+    "text": "In one previous role I built database-layer automated data validation pipelines that eliminated 98% of transactional and invoicing errors. I put the checks in the database layer so bad data was stopped before it reached the system. I also led a move from legacy desktop systems to cloud-native web infrastructure that cut manual data processing overhead by 68%. On the Linkme platform I build and maintain profiles for high-value enterprise accounts, and I create product demos for outreach and live client demos.",
+    "evidence_ids": [
+     "exp.fairman.2",
+     "exp.fairman.1",
+     "exp.linkme.4",
+     "exp.linkme.5"
+    ]
+   },
+   {
+    "kind": "gap",
+    "text": "The gap is autism and IDD care software and ABA therapy. I have not worked in that domain, and I will not claim otherwise. My plan is to spend my first two weeks with the onboarding documentation and a few live account setups, and to write down every term and rule I don't yet understand so I can review it with your team. I would also keep the habits I used on Job Fit Agent, where drafts wait behind a human approval step before they go anywhere. I already test outputs before they ship, with an eval suite that gates CI.",
+    "evidence_ids": [
+     "exp.tycodes.7",
+     "exp.tycodes.8"
+    ]
+   },
+   {
+    "kind": "closing",
+    "text": "Thank you for reading this. I would welcome a short conversation about my past documented work, including the Job Fit Agent build and the validation pipelines. Are you free for a call next week?",
+    "evidence_ids": [
+     "exp.tycodes.7",
+     "exp.fairman.2"
+    ]
+   }
+  ]
+ }
+}

@@ -100,6 +100,13 @@ class Assessment(BaseModel):
 
 
 class FitResult(BaseModel):
+    scorer_version: str | None = None
+    technical_score: int | None = None
+    experience_score: int | None = None
+    career_profile: str | None = None
+    geography: str | None = None
+    eligibility_checks: list[str] = Field(default_factory=list)
+    core_gaps: list[str] = Field(default_factory=list)
     fit_score: int
     verdict: Verdict
     verdict_line: str

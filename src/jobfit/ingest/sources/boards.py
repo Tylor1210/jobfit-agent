@@ -126,6 +126,14 @@ class Lever:
 # ---- Ashby -----------------------------------------------------------------------------------
 
 
+def _ashby_remote(raw: dict[str, Any], loc: str | None) -> bool:
+    # GOTCHA: Ashby sends isRemote=true for hybrid jobs too, so workplaceType wins when present.
+    # A hybrid job that also lists a "Remote (US)" location still counts as remote.
+    place = raw.get("workplaceType")
+    by_type = place == "Remote" if place else bool(raw.get("isRemote"))
+    return by_type or _is_remote(loc)
+
+
 def ashby_job(raw: dict[str, Any], board: Board) -> JobPosting:
     desc = raw.get("descriptionPlain") or html_to_text(raw.get("descriptionHtml"))
     locs = [raw.get("location")] + [s.get("location") for s in raw.get("secondaryLocations") or []]
@@ -146,7 +154,7 @@ def ashby_job(raw: dict[str, Any], board: Board) -> JobPosting:
         url=raw.get("jobUrl"),
         description=desc,
         pay=(re.sub(r"\s*[\u2013\u2014-]\s*", " to ", pay) if pay else None) or extract_pay(desc),
-        remote=bool(raw.get("isRemote")) or raw.get("workplaceType") == "Remote",
+        remote=_ashby_remote(raw, loc),
         posted_at=_dt(raw.get("publishedAt")),
     )
 

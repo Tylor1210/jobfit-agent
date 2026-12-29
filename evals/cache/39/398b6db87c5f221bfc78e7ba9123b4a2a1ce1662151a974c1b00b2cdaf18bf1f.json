@@ -1,0 +1,116 @@
+{
+ "schema": "FitOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 10666,
+ "usage": {
+  "input_tokens": 5018,
+  "output_tokens": 2679,
+  "cache_read_tokens": 1160,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Role: Solutions Architect at Kobie\nCareer profile: Solutions engineering\nOverall technical experience: 4 years\n<requirements>\n[r1] (required, years_experience) ",
+ "output": {
+  "assessments": [
+   {
+    "req_id": "r1",
+    "status": "partial",
+    "evidence_ids": [
+     "sum.1",
+     "exp.fairman.2",
+     "exp.tycodes.7"
+    ],
+    "note": "Architect roles and 4+ years building platforms shown, but no explicit solutions architecture or pre-sales tenure."
+   },
+   {
+    "req_id": "r2",
+    "status": "partial",
+    "evidence_ids": [
+     "cert.project_management",
+     "exp.tycodes.7"
+    ],
+    "note": "Project management certification and agent design work are adjacent; no BRD, SCD, or Epic brief authoring shown."
+   },
+   {
+    "req_id": "r3",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.fairman.2"
+    ],
+    "note": "Data validation pipelines are adjacent; no delivery cost estimate or COGS validation shown."
+   },
+   {
+    "req_id": "r4",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence of Agile, Scrum, waterfall, or iterative delivery methodology use."
+   },
+   {
+    "req_id": "r5",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.tycodes.1",
+     "skill.gemini_api"
+    ],
+    "note": "Built a demo generator product; no RFP, RFI, or proposal materials shown."
+   },
+   {
+    "req_id": "r6",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.linkme.4",
+     "exp.tycodes.10"
+    ],
+    "note": "Account management and pipeline work is related; no cross-workstream dependency coordination shown."
+   },
+   {
+    "req_id": "r7",
+    "status": "partial",
+    "evidence_ids": [
+     "exp.fairman.2"
+    ],
+    "note": "Error reduction via validation is adjacent; no scope drift or corrective action plans shown."
+   },
+   {
+    "req_id": "r8",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence of loyalty marketing programs or mechanics knowledge."
+   },
+   {
+    "req_id": "r9",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No retail, financial services, or travel delivery experience shown."
+   },
+   {
+    "req_id": "r10",
+    "status": "partial",
+    "evidence_ids": [
+     "skill.crm",
+     "exp.tycodes.10"
+    ],
+    "note": "CRM development and Google Sheets CRM are adjacent to MarTech; no MarTech platform shown."
+   },
+   {
+    "req_id": "r11",
+    "status": "missing",
+    "evidence_ids": [],
+    "note": "No evidence of travel experience or willingness to travel."
+   },
+   {
+    "req_id": "r12",
+    "status": "partial",
+    "evidence_ids": [
+     "contact.location"
+    ],
+    "note": "Residence in South Florida shows geography only; no remote or hybrid arrangement preference shown."
+   }
+  ],
+  "verdict_line": "The candidate has relevant architecture and sales development experience but lacks several required delivery methodology, documentation, and cost validation skills.",
+  "top_gaps": [
+   "Agile/Scrum, waterfall, and iterative delivery methodologies",
+   "BRD, SCD, and Epic/Feature brief documentation",
+   "Validates delivery cost estimates (COGS)"
+  ]
+ }
+}

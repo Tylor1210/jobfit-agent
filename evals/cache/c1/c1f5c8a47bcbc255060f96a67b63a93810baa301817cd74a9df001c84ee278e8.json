@@ -1,0 +1,52 @@
+{
+ "schema": "ClaimCheckOut",
+ "model": "claude-sonnet-5-5",
+ "latency_ms": 2802,
+ "usage": {
+  "input_tokens": 3712,
+  "output_tokens": 416,
+  "cache_read_tokens": 808,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "[0] CLAIM: Built and maintained profiles for high-value enterprise accounts on the Linkme platform.\nEVIDENCE: Linkme (VIP Success Manager): Build and maintain p",
+ "output": {
+  "checks": [
+   {
+    "item": 0,
+    "supported": true,
+    "claim": "",
+    "reason": "Restates the Linkme evidence about building and maintaining profiles for high-value enterprise accounts."
+   },
+   {
+    "item": 1,
+    "supported": true,
+    "claim": "",
+    "reason": "Matches the 71lbs evidence: 50+ meetings per month, top-performer status, and a 120+ meeting record at 15%+ conversion."
+   },
+   {
+    "item": 2,
+    "supported": true,
+    "claim": "",
+    "reason": "Matches the Army evidence on $100M+ inventory, 12 sites, 8,000+ personnel, 100% audit accuracy, and 35% faster processing."
+   },
+   {
+    "item": 3,
+    "supported": true,
+    "claim": "",
+    "reason": "The Linkme profile work and the backend validation pipelines are both in the evidence; the posting statement is ignored."
+   },
+   {
+    "item": 4,
+    "supported": true,
+    "claim": "",
+    "reason": "Every candidate claim (validation pipelines, modernization, Linkme demos, Job Fit Agent, verify loop, eval suite) appears in the evidence."
+   },
+   {
+    "item": 5,
+    "supported": true,
+    "claim": "",
+    "reason": "The Job Fit Agent and validation pipelines are documented; the remaining text is a courtesy and a call request, not candidate claims."
+   }
+  ]
+ }
+}

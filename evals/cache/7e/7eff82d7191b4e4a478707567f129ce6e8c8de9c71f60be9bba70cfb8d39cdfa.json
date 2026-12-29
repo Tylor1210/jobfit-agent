@@ -1,0 +1,58 @@
+{
+ "schema": "ClaimCheckOut",
+ "model": "claude-sonnet-5-5",
+ "latency_ms": 4875,
+ "usage": {
+  "input_tokens": 7595,
+  "output_tokens": 480,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 808
+ },
+ "prompt_head": "[0] CLAIM: Agent engineer with 4+ years of building production AI systems. Built LangGraph agents with human approval steps, RAG on pgvector, and LLM evals. Shi",
+ "output": {
+  "checks": [
+   {
+    "item": 0,
+    "supported": true,
+    "claim": "",
+    "reason": "Each statement matches the evidence: 4+ years, LangGraph with human approval, RAG on pgvector, evals, CI gate, Langfuse, cost cap, and client onboarding and demos."
+   },
+   {
+    "item": 1,
+    "supported": false,
+    "claim": "blocks CI on any unsupported claim",
+    "reason": "Evidence says the gate is on zero unsupported claims in final drafts, not any unsupported claim, which broadens the scope."
+   },
+   {
+    "item": 2,
+    "supported": true,
+    "claim": "",
+    "reason": "Matches the evidence on stack, ~1 min conversion, 6-stage agent pipeline, and automated pricing and claims verification."
+   },
+   {
+    "item": 3,
+    "supported": true,
+    "claim": "",
+    "reason": "Staged Python pipeline with ICM, site audits, Google AI name tests, and draft-only outreach behind human approval are all in the evidence."
+   },
+   {
+    "item": 4,
+    "supported": true,
+    "claim": "",
+    "reason": "Restates the Linkme evidence directly."
+   },
+   {
+    "item": 5,
+    "supported": true,
+    "claim": "",
+    "reason": "Job Fit Agent description and Systems Architect background match the evidence; posting statements are ignored."
+   },
+   {
+    "item": 6,
+    "supported": false,
+    "claim": "This is that, running on every change.",
+    "reason": "The evidence shows CI gating but does not state production tracing; the claim that it runs on every change is a stretch beyond the CI evidence."
+   }
+  ]
+ }
+}

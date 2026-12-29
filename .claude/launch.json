@@ -4,8 +4,22 @@
     {
       "name": "jobfit",
       "runtimeExecutable": ".venv/bin/jobfit",
-      "runtimeArgs": ["serve", "--port", "8000"],
+      "runtimeArgs": [
+        "serve",
+        "--port",
+        "8000"
+      ],
       "port": 8000
+    },
+    {
+      "name": "jobfit-8001",
+      "runtimeExecutable": ".venv/bin/jobfit",
+      "runtimeArgs": [
+        "serve",
+        "--port",
+        "8001"
+      ],
+      "port": 8001
     }
   ]
 }

@@ -1,0 +1,157 @@
+{
+ "schema": "ResumeOut",
+ "model": "claude-haiku-5-5",
+ "latency_ms": 17265,
+ "usage": {
+  "input_tokens": 4212,
+  "output_tokens": 4982,
+  "cache_read_tokens": 1752,
+  "cache_write_tokens": 0
+ },
+ "prompt_head": "Job: Solutions Architect at Smartsheet\n<requirements>\n- (required) 3 years relevant work experience or equivalent combination of relevant work experience and ed",
+ "output": {
+  "summary": "Systems architect with 4+ years of building full-stack platforms and AI agent workflows, shipped end to end. Built a LangGraph agent with RAG on pgvector and a human approval step, deployed with FastAPI, Postgres, Docker, and GitHub Actions CI. Built hybrid retrieval with Reciprocal Rank Fusion and a confidence threshold that refuses unsupported answers. Created live client demos and built database validation pipelines that eliminated 98% of transactional and invoicing errors.",
+  "summary_evidence_ids": [
+   "sum.1",
+   "exp.tycodes.7",
+   "exp.tycodes.9",
+   "exp.tycodes.12",
+   "exp.tycodes.13",
+   "exp.linkme.5",
+   "exp.fairman.2"
+  ],
+  "skill_rows": [
+   {
+    "label": "AI agent systems",
+    "skill_ids": [
+     "skill.langgraph",
+     "skill.rag",
+     "skill.tool_calling",
+     "skill.prompt_engineering",
+     "skill.llm_evals",
+     "skill.claude_code",
+     "skill.hybrid_search",
+     "skill.human_in_the_loop"
+    ]
+   },
+   {
+    "label": "Full-stack and APIs",
+    "skill_ids": [
+     "skill.python",
+     "skill.fastapi",
+     "skill.nodejs",
+     "skill.typescript",
+     "skill.react",
+     "skill.postgresql",
+     "skill.docker",
+     "skill.github_actions",
+     "skill.pytest"
+    ]
+   },
+   {
+    "label": "Data integration and CRM",
+    "skill_ids": [
+     "skill.etl",
+     "skill.crm",
+     "skill.google_sheets_api",
+     "skill.spreadsheets",
+     "skill.mentoring"
+    ]
+   }
+  ],
+  "jobs": [
+   {
+    "job_id": "exp.tycodes",
+    "bullets": [
+     {
+      "text": "Built tycodes-pipeline, a staged Python pipeline that finds businesses via Google Places, scores AI visibility, and runs a Google Sheets CRM with draft-only outreach behind human approval.",
+      "source_ids": [
+       "exp.tycodes.10"
+      ]
+     },
+     {
+      "text": "Built Job Fit Agent, a LangGraph agent that scores job postings against an evidence base using RAG on pgvector and drafts documents behind a human approval step.",
+      "source_ids": [
+       "exp.tycodes.7"
+      ]
+     },
+     {
+      "text": "Shipped the agent with FastAPI, a React/TypeScript dashboard, Postgres, Langfuse tracing, a daily cost cap, Docker, and GitHub Actions CI running 180+ tests and an eval gate.",
+      "source_ids": [
+       "exp.tycodes.9"
+      ]
+     },
+     {
+      "text": "Built SpecCopilot's hybrid retrieval, fusing Postgres full-text search and pgvector semantic search with Reciprocal Rank Fusion, then reranking with a FlashRank cross-encoder.",
+      "source_ids": [
+       "exp.tycodes.12"
+      ]
+     },
+     {
+      "text": "Made SpecCopilot refuse to answer when no retrieved passage clears a confidence threshold, and streamed grounded answers over Server-Sent Events.",
+      "source_ids": [
+       "exp.tycodes.13"
+      ]
+     },
+     {
+      "text": "Engineered tycodes.dev on edge infrastructure with Vite, React, TypeScript, and Tailwind on Cloudflare Workers, running a Hono Worker that calls Firecrawl and OpenAI for automated audits.",
+      "source_ids": [
+       "exp.tycodes.5"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "exp.linkme",
+    "bullets": [
+     {
+      "text": "Built and maintained profiles for high-value enterprise accounts on the Linkme platform.",
+      "source_ids": [
+       "exp.linkme.4"
+      ]
+     },
+     {
+      "text": "Created product demos for outreach and live client demos.",
+      "source_ids": [
+       "exp.linkme.5"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "exp.fairman",
+    "bullets": [
+     {
+      "text": "Led end-to-end modernization from legacy desktop systems to cloud-native web infrastructure, reducing manual data processing overhead by 68%.",
+      "source_ids": [
+       "exp.fairman.1"
+      ]
+     },
+     {
+      "text": "Constructed database-layer automated data validation pipelines that eliminated 98% of transactional and invoicing errors.",
+      "source_ids": [
+       "exp.fairman.2"
+      ]
+     }
+    ]
+   },
+   {
+    "job_id": "exp.71lbs",
+    "bullets": [
+     {
+      "text": "Mentored and onboarded incoming representatives to reach 15%+ conversion rate benchmarks.",
+      "source_ids": [
+       "exp.71lbs.2"
+      ]
+     },
+     {
+      "text": "Secured 50+ qualified meetings per month against a daily team quota of 2, and set an organizational record of 120+ booked meetings in one month.",
+      "source_ids": [
+       "exp.71lbs.1"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
