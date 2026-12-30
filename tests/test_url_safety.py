@@ -9,7 +9,13 @@ import httpx
 import pytest
 
 from jobfit.ingest.manual import ManualAddError, from_url
-from jobfit.ingest.url_safety import UnsafeURL, assert_safe_url, is_blocked_ip, safe_get
+from jobfit.ingest.url_safety import (
+    UnsafeURL,
+    assert_safe_url,
+    canonical_host,
+    is_blocked_ip,
+    safe_get,
+)
 
 POSTING_HTML = (
     "<html><title>AI Engineer</title><body>"
@@ -118,11 +124,40 @@ def test_dual_stack_is_rejected_if_any_address_is_private() -> None:
         assert_safe_url("https://evil.example/job", resolver=resolve_to("8.8.8.8", "10.0.0.1"))
 
 
-def test_safe_get_follows_relative_redirect_on_a_public_host() -> None:
-    hops: list[str] = []
+def test_canonical_host_matches_httpx_idna() -> None:
+    assert canonical_host("faß.de") == "xn--fa-hia.de"
+    assert canonical_host("faß.de") != "fass.de"
+
+
+def test_idna_resolver_sees_the_httpx_hostname() -> None:
+    seen: list[str] = []
+
+    def resolve(host: str) -> list[str]:
+        seen.append(host)
+        return ["8.8.8.8"]
+
+    assert_safe_url("https://faß.de/job", resolver=resolve)
+    assert seen == ["xn--fa-hia.de"]
+
+
+def test_safe_get_pins_the_checked_address() -> None:
+    seen: list[tuple[str, str | None, object]] = []
 
     def handler(req: httpx.Request) -> httpx.Response:
-        hops.append(str(req.url))
+        seen.append((str(req.url), req.headers.get("host"), req.extensions.get("sni_hostname")))
+        return httpx.Response(200, text=POSTING_HTML)
+
+    client = mock_html(handler)
+    r = safe_get(client, "https://jobs.example/roles/1", resolver=public)
+    assert r.status_code == 200
+    assert seen == [("https://8.8.8.8/roles/1", "jobs.example", "jobs.example")]
+
+
+def test_safe_get_follows_relative_redirect_on_a_public_host() -> None:
+    hops: list[tuple[str, str | None]] = []
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        hops.append((req.url.path, req.headers.get("host")))
         if req.url.path == "/old":
             return httpx.Response(302, headers={"Location": "/new"})
         return httpx.Response(200, text=POSTING_HTML)
@@ -130,7 +165,7 @@ def test_safe_get_follows_relative_redirect_on_a_public_host() -> None:
     client = mock_html(handler)
     r = safe_get(client, "https://jobs.example/old", resolver=public)
     assert r.status_code == 200
-    assert hops == ["https://jobs.example/old", "https://jobs.example/new"]
+    assert hops == [("/old", "jobs.example"), ("/new", "jobs.example")]
 
 
 def test_safe_get_rejects_redirect_to_metadata() -> None:
@@ -173,7 +208,8 @@ def test_from_url_maps_unsafe_url_to_manual_add_error() -> None:
 
 def test_from_url_fetches_public_html() -> None:
     def handler(req: httpx.Request) -> httpx.Response:
-        assert req.url.host == "jobs.example"
+        assert req.headers.get("host") == "jobs.example"
+        assert req.url.host == "8.8.8.8"
         return httpx.Response(200, text=POSTING_HTML)
 
     job = from_url("https://jobs.example/roles/1", client=mock_html(handler), resolver=public)
@@ -207,7 +243,8 @@ def test_from_url_greenhouse_still_uses_board_api() -> None:
     }
 
     def handler(req: httpx.Request) -> httpx.Response:
-        assert "boards-api.greenhouse.io/v1/boards/acme/jobs/101" in str(req.url)
+        assert req.headers.get("host") == "boards-api.greenhouse.io"
+        assert req.url.path == "/v1/boards/acme/jobs/101"
         return httpx.Response(200, json=payload)
 
     job = from_url(

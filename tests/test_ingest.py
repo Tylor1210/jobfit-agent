@@ -27,8 +27,10 @@ from jobfit.store.repo import InMemoryRepo
 
 def mock_client(routes: dict[str, Any], status: int = 200) -> httpx.Client:
     def handler(req: httpx.Request) -> httpx.Response:
+        host = req.headers.get("host") or (req.url.host or "")
+        target = f"{host}{req.url.path}"
         for frag, body in routes.items():
-            if frag in str(req.url):
+            if frag in str(req.url) or frag in target:
                 return httpx.Response(status, json=body)
         return httpx.Response(404, json={})
 
