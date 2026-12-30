@@ -346,7 +346,11 @@ def test_manual_add_rules() -> None:
     with pytest.raises(ManualAddError, match="Paste the posting text"):
         from_url("https://indeed.com/viewjob?jk=1")
     c = mock_client({"boards-api.greenhouse.io/v1/boards/acme/jobs/101": GREENHOUSE["jobs"][0]})
-    j = from_url("https://job-boards.greenhouse.io/acme/jobs/101", client=c)
+    j = from_url(
+        "https://job-boards.greenhouse.io/acme/jobs/101",
+        client=c,
+        resolver=lambda _host: ["8.8.8.8"],
+    )
     assert j.id == "greenhouse:101"
     with pytest.raises(ManualAddError, match="too short"):
         from_text("short", "Acme", "SE")
