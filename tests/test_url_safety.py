@@ -10,6 +10,7 @@ import pytest
 
 from jobfit.ingest.manual import ManualAddError, from_url
 from jobfit.ingest.url_safety import (
+    PinnedBackend,
     UnsafeURL,
     assert_safe_url,
     canonical_host,
@@ -127,6 +128,7 @@ def test_dual_stack_is_rejected_if_any_address_is_private() -> None:
 def test_canonical_host_matches_httpx_idna() -> None:
     assert canonical_host("faß.de") == "xn--fa-hia.de"
     assert canonical_host("faß.de") != "fass.de"
+    assert canonical_host("jobs_cdn.example") == "jobs_cdn.example"
 
 
 def test_idna_resolver_sees_the_httpx_hostname() -> None:
@@ -140,24 +142,48 @@ def test_idna_resolver_sees_the_httpx_hostname() -> None:
     assert seen == ["xn--fa-hia.de"]
 
 
-def test_safe_get_pins_the_checked_address() -> None:
-    seen: list[tuple[str, str | None, object]] = []
+def test_safe_get_keeps_the_logical_hostname() -> None:
+    seen: list[str] = []
 
     def handler(req: httpx.Request) -> httpx.Response:
-        seen.append((str(req.url), req.headers.get("host"), req.extensions.get("sni_hostname")))
+        seen.append(str(req.url))
         return httpx.Response(200, text=POSTING_HTML)
 
     client = mock_html(handler)
     r = safe_get(client, "https://jobs.example/roles/1", resolver=public)
     assert r.status_code == 200
-    assert seen == [("https://8.8.8.8/roles/1", "jobs.example", "jobs.example")]
+    assert seen == ["https://jobs.example/roles/1"]
+
+
+def test_pinned_backend_connects_to_checked_addresses(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen: list[str] = []
+
+    def fake_connect(
+        self: object,
+        host: str,
+        port: int,
+        timeout: float | None = None,
+        local_address: str | None = None,
+        socket_options: object = None,
+    ) -> object:
+        seen.append(host)
+        if host == "8.8.8.8":
+            from httpcore import ConnectError
+
+            raise ConnectError("first address down")
+        return object()
+
+    monkeypatch.setattr("httpcore._backends.sync.SyncBackend.connect_tcp", fake_connect)
+    backend = PinnedBackend({"jobs.example": ["8.8.8.8", "1.1.1.1"]})
+    backend.connect_tcp("jobs.example", 443)
+    assert seen == ["8.8.8.8", "1.1.1.1"]
 
 
 def test_safe_get_follows_relative_redirect_on_a_public_host() -> None:
     hops: list[tuple[str, str | None]] = []
 
     def handler(req: httpx.Request) -> httpx.Response:
-        hops.append((req.url.path, req.headers.get("host")))
+        hops.append((str(req.url), req.headers.get("host")))
         if req.url.path == "/old":
             return httpx.Response(302, headers={"Location": "/new"})
         return httpx.Response(200, text=POSTING_HTML)
@@ -165,7 +191,10 @@ def test_safe_get_follows_relative_redirect_on_a_public_host() -> None:
     client = mock_html(handler)
     r = safe_get(client, "https://jobs.example/old", resolver=public)
     assert r.status_code == 200
-    assert hops == [("/old", "jobs.example"), ("/new", "jobs.example")]
+    assert hops == [
+        ("https://jobs.example/old", "jobs.example"),
+        ("https://jobs.example/new", "jobs.example"),
+    ]
 
 
 def test_safe_get_rejects_redirect_to_metadata() -> None:
@@ -208,8 +237,7 @@ def test_from_url_maps_unsafe_url_to_manual_add_error() -> None:
 
 def test_from_url_fetches_public_html() -> None:
     def handler(req: httpx.Request) -> httpx.Response:
-        assert req.headers.get("host") == "jobs.example"
-        assert req.url.host == "8.8.8.8"
+        assert req.url.host == "jobs.example"
         return httpx.Response(200, text=POSTING_HTML)
 
     job = from_url("https://jobs.example/roles/1", client=mock_html(handler), resolver=public)
@@ -243,8 +271,7 @@ def test_from_url_greenhouse_still_uses_board_api() -> None:
     }
 
     def handler(req: httpx.Request) -> httpx.Response:
-        assert req.headers.get("host") == "boards-api.greenhouse.io"
-        assert req.url.path == "/v1/boards/acme/jobs/101"
+        assert "boards-api.greenhouse.io/v1/boards/acme/jobs/101" in str(req.url)
         return httpx.Response(200, json=payload)
 
     job = from_url(

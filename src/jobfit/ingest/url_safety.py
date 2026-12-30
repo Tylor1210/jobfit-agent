@@ -5,9 +5,9 @@ addresses are fetched. The same check runs on every redirect hop, because
 `make_client()` follows redirects and a public page can bounce to loopback,
 link-local metadata, or a private network.
 
-The host is encoded with the same IDNA rules httpx uses, then the request is
-pinned to a checked address so a second DNS lookup cannot swap in a private IP.
-Host and TLS SNI stay on the original name so certificate checks still work.
+The host is encoded with the same rules httpx uses, then the TCP connection is
+pinned to a checked address. The request URL stays on the logical hostname so
+cookies, TLS SNI, and connection pooling still key off that name.
 
 The careers browser (`sources/browser.py`) uses a different policy: stay on the
 start site plus known ATS hosts, obey robots.txt, and allow loopback fixtures.
@@ -19,11 +19,16 @@ from __future__ import annotations
 
 import ipaddress
 import socket
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterable, Mapping
+from typing import Any
 from urllib.parse import urljoin, urlparse, urlunparse
 
+import httpcore
 import httpx
 import idna
+from httpcore import ConnectError, ConnectTimeout
+from httpcore._backends.base import SOCKET_OPTION
+from httpcore._backends.sync import SyncBackend
 
 MAX_REDIRECTS = 5
 
@@ -44,7 +49,6 @@ BLOCKED_HOST_NAMES = frozenset(
 _EXTRA_BLOCKED_NETWORKS = (ipaddress.ip_network("192.88.99.0/24"),)
 
 _NAT64 = ipaddress.ip_network("64:ff9b::/96")
-_DEFAULT_PORTS = {"http": 80, "https": 443}
 
 Resolver = Callable[[str], list[str]]
 UrlCheck = Callable[[str], None]
@@ -92,16 +96,17 @@ def canonical_host(host: str) -> str:
     """Encode a hostname the same way httpx does before it connects.
 
     GOTCHA: `socket.getaddrinfo` applies IDNA 2003 (`faß.de` -> `fass.de`). httpx
-    uses the `idna` package (`faß.de` -> `xn--fa-hia.de`). Checking one name and
-    fetching the other would skip the address guard.
+    uses the `idna` package for non-ASCII names (`faß.de` -> `xn--fa-hia.de`) and
+    leaves ASCII names unchanged, including underscores.
     """
     host = host.strip("[]").lower().rstrip(".")
     try:
         return str(ipaddress.ip_address(host))
     except ValueError:
         pass
+    if host.isascii():
+        return host
     try:
-        # Match httpx._urlparse: idna.encode(host.lower()) with package defaults.
         return idna.encode(host).decode("ascii")
     except idna.IDNAError as e:
         raise UnsafeURL(
@@ -183,19 +188,71 @@ def _checked_ip(addr: str) -> str:
     return str(ip)
 
 
-def _host_header(host: str, scheme: str, port: int | None) -> str:
-    display = f"[{host}]" if ":" in host else host
-    if port is not None and port != _DEFAULT_PORTS.get(scheme):
-        return f"{display}:{port}"
-    return display
-
-
-def _pin_url(url: str, ip: str) -> str:
+def _with_host(url: str, host: str) -> str:
     parsed = urlparse(url)
-    pinned_host = f"[{ip}]" if ":" in ip else ip
-    netloc = pinned_host if parsed.port is None else f"{pinned_host}:{parsed.port}"
-    path = parsed.path or "/"
-    return urlunparse((parsed.scheme, netloc, path, parsed.params, parsed.query, ""))
+    display = f"[{host}]" if ":" in host else host
+    netloc = display if parsed.port is None else f"{display}:{parsed.port}"
+    return urlunparse((parsed.scheme, netloc, parsed.path, parsed.params, parsed.query, ""))
+
+
+class PinnedBackend(SyncBackend):
+    """Connect to a previously checked address for each hostname.
+
+    The pool still keys connections by the logical host, so TLS SNI and cookies
+    stay bound to that name. An unpinned host is refused.
+    """
+
+    def __init__(self, pins: dict[str, list[str]]) -> None:
+        super().__init__()
+        self.pins = pins
+
+    def connect_tcp(
+        self,
+        host: str,
+        port: int,
+        timeout: float | None = None,
+        local_address: str | None = None,
+        socket_options: Iterable[SOCKET_OPTION] | None = None,
+    ) -> Any:
+        addrs = self.pins.get(host.lower().rstrip("."))
+        if not addrs:
+            raise ConnectError(f"refusing unpinned host {host}")
+        last: Exception | None = None
+        for ip in addrs:
+            try:
+                return super().connect_tcp(
+                    ip,
+                    port,
+                    timeout=timeout,
+                    local_address=local_address,
+                    socket_options=socket_options,
+                )
+            except (ConnectError, ConnectTimeout) as e:
+                last = e
+        assert last is not None
+        raise last
+
+
+class PinnedTransport(httpx.HTTPTransport):
+    """HTTPTransport whose connections go through `PinnedBackend`."""
+
+    def __init__(self, pins: dict[str, list[str]]) -> None:
+        super().__init__(retries=2)
+        old = self._pool
+        self._pool = httpcore.ConnectionPool(
+            ssl_context=old._ssl_context,
+            max_connections=old._max_connections,
+            max_keepalive_connections=old._max_keepalive_connections,
+            keepalive_expiry=old._keepalive_expiry,
+            http1=True,
+            retries=2,
+            network_backend=PinnedBackend(pins),
+        )
+        old.close()
+
+
+def _mock_transport(client: httpx.Client) -> bool:
+    return isinstance(client._transport, httpx.MockTransport)
 
 
 def safe_get(
@@ -212,33 +269,40 @@ def safe_get(
     Per-request follow_redirects=False overrides a client that follows redirects
     by default (`make_client()`), so scheduled ingest is unchanged.
 
-    The request is sent to a checked IP. Host and TLS SNI stay on the canonical
-    hostname so a later DNS answer cannot redirect the connection.
+    Live fetches use a short-lived client whose sockets connect only to checked
+    addresses. Mock transports keep the caller's client so tests stay offline.
     """
     current = url
-    for _ in range(max_redirects + 1):
-        if check is not None:
-            check(current)
-        host, addrs = resolve_safe_url(current, resolver=resolver)
-        parsed = urlparse(current)
-        scheme = parsed.scheme.lower()
-        req_headers = dict(headers or {})
-        req_headers["Host"] = _host_header(host, scheme, parsed.port)
-        extensions: dict[str, str] = {}
-        if scheme == "https":
-            extensions["sni_hostname"] = host
-        response = client.get(
-            _pin_url(current, addrs[0]),
-            headers=req_headers,
-            extensions=extensions or None,
+    pins: dict[str, list[str]] = {}
+    own_pinned = not _mock_transport(client)
+    pinned: httpx.Client | None = None
+    if own_pinned:
+        pinned = httpx.Client(
+            timeout=client.timeout,
+            headers=client.headers,
+            transport=PinnedTransport(pins),
             follow_redirects=False,
         )
-        if response.is_redirect:
-            location = response.headers.get("Location")
-            if not location:
-                raise UnsafeURL("redirect was missing a Location header")
-            # Join against the logical URL. The response URL is the pinned IP.
-            current = urljoin(current, location)
-            continue
-        return response
-    raise UnsafeURL("too many redirects")
+    fetcher = pinned or client
+    try:
+        for _ in range(max_redirects + 1):
+            if check is not None:
+                check(current)
+            host, addrs = resolve_safe_url(current, resolver=resolver)
+            pins[host] = addrs
+            response = fetcher.get(
+                _with_host(current, host),
+                headers=headers,
+                follow_redirects=False,
+            )
+            if response.is_redirect:
+                location = response.headers.get("Location")
+                if not location:
+                    raise UnsafeURL("redirect was missing a Location header")
+                current = urljoin(current, location)
+                continue
+            return response
+        raise UnsafeURL("too many redirects")
+    finally:
+        if pinned is not None:
+            pinned.close()
