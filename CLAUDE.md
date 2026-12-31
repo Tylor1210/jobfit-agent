@@ -47,7 +47,7 @@ Vite + React + TS frontend. Everything must stay on free tiers.
 - `src/jobfit/render/` Jinja HTML/CSS + Playwright PDFs. Layout measured from `reference/layout/`.
 - `config/tech_lexicon.yaml` tech names the verifier rejects unless they appear in the profile.
 - `config/watchlist.yaml` company boards; `config/ingest.yaml` sources, prefilter, top N.
-- `src/jobfit/ingest/` source adapters, prefilter, pipeline, manual add. `store/ingest_store.py` closing rules.
+- `src/jobfit/ingest/` source adapters, prefilter, pipeline, manual add, public-URL fetch guard. `store/ingest_store.py` closing rules.
 - `.github/workflows/daily-ingest.yml` 11:00 UTC cron; secrets listed in its header.
 - `.github/workflows/ci.yml` lint, mypy, pytest (pgvector service + Chromium), eval gate (replay only,
   no API calls), web build,
@@ -68,6 +68,7 @@ Vite + React + TS frontend. Everything must stay on free tiers.
 - BAS in IT is "In progress". No bachelor's degree claims.
 - No em dashes in generated text. No banned phrases (constraints.yaml).
 - No LinkedIn/Indeed scraping. Only public job-board APIs. `ingest/manual.py` refuses those hosts.
+- Manual URL add (`from_url`) only fetches public http(s) destinations, including on every redirect hop.
 - Remotive / Remote OK terms: keep their job URL as the link and credit them as the source.
 - A failed fetch never closes jobs. Auto-close only moves New/Shortlisted cards to Closed.
 - `declined` stage = Tylor turned it down (`rejected` = the company did). Declined jobs are never scored

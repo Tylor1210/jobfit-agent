@@ -168,8 +168,9 @@ meaningful.
 
 **No LinkedIn or Indeed scraping.** Their terms prohibit it and they block it, so the agent only
 uses public job APIs. For those two sites the Add job page takes pasted text, and the API refuses
-their URLs with a message saying so. Remotive and Remote OK ask for credit and a link back; the
-dashboard shows "via Remotive" and links to their listing.
+their URLs with a message saying so. Other pasted URLs are fetched only when they resolve to a
+public internet address, including after redirects. Remotive and Remote OK ask for credit and a
+link back; the dashboard shows "via Remotive" and links to their listing.
 
 **Closing jobs carefully.** A company board fetch is a complete snapshot, so a job missing from it
 has closed. Search feeds aren't, so those jobs close by deadline or after 7 days unseen. A failed
