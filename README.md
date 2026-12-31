@@ -232,7 +232,7 @@ these triggers. The workflow serializes runs and uses `--collect-only --daily` t
 sources already collected that Eastern calendar day. Partial collections with usable feeds emit a
 warning. A complete outage or sync exception still fails the workflow. Scheduled runs
 retry incomplete providers on the next check, except Remotive and Remote OK which get
-one scheduled fetch per day. Manual dispatch forces a fresh collection.
+one scheduled fetch per day. Manual dispatch forces a fresh collection unless you select the daily recovery option.
 The database must already be migrated before scheduling (`make migrate` during deployment).
 
 The first usable collection requests one separate scoring and mail job. If scoring fails,
