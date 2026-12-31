@@ -15,6 +15,10 @@ on:
     - cron: "17 22 * * *"
   workflow_dispatch:
     inputs:
+      daily:
+        description: "Use scheduled recovery rules and skip feeds already collected today"
+        type: boolean
+        default: false
       top:
         description: "Override how many candidates to score (blank = config default)"
         required: false
@@ -51,20 +55,25 @@ jobs:
         run: uv sync --frozen --no-dev
       - name: Collect and persist postings
         id: fetch
+        env:
+          DAILY: ${{ inputs.daily }}
         run: |
           args=(--collect-only)
-          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then args+=(--daily); fi
+          if [[ "$GITHUB_EVENT_NAME" == schedule || "$DAILY" == true ]]; then args+=(--daily); fi
           rc=0
           uv run jobfit ingest "${args[@]}" > "$RUNNER_TEMP/collection.json" || rc=$?
           cat "$RUNNER_TEMP/collection.json"
           if [[ $rc == 0 || $rc == 2 ]]; then
+            if jq -e '.status == "partial"' "$RUNNER_TEMP/collection.json" >/dev/null; then
+              echo "::warning::Some job feeds failed. Saved available postings. See Ops for source errors."
+            fi
             jq -r '"process=\(.process)"' "$RUNNER_TEMP/collection.json" >> "$GITHUB_OUTPUT"
           fi
           exit "$rc"
 
   process:
     needs: collect
-    # Partial collection remains visible as a failure. Process successes and keep mail independent.
+    # Source warnings allow processing. Process successes and keep mail independent.
     if: ${{ !cancelled() && (needs.collect.outputs.process == 'true' || needs.collect.result == 'failure') }}
     runs-on: ubuntu-latest
     timeout-minutes: 45  # Groq free tier rate limits make scoring slow on purpose

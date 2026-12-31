@@ -4,7 +4,8 @@
 # `name` is the display name (optional; defaults to the API's company name or the token).
 
 greenhouse:
-  - {token: tribalscale, name: TribalScale}
+  # Disabled after repeated Greenhouse 404s. Recheck before enabling.
+  # - {token: tribalscale, name: TribalScale}
   - {token: centralreach, name: CentralReach}
   - {token: smartsheet, name: Smartsheet}
   - {token: canopyconnect, name: Canopy Connect}

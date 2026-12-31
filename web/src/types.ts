@@ -47,7 +47,7 @@ export interface Card {
   top_gap: string | null;
   tailor_status: string | null;
   task: Task | null;
-  /** Scored or added since the latest finished job check. Older New cards go under History. */
+  /** Awaiting explicit review in New, regardless of score or ingestion time. */
   fresh: boolean;
 }
 

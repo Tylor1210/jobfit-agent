@@ -83,7 +83,7 @@ client ID from step 1 and set it to **Trusted**.
 3. Add to `.env`:
    ```
    YAHOO_IMAP_USER=your-yahoo-address
-   YAHOO_APP_PASSWORD=the-app-password
+   YAHOO_APP_PASSWORD=<your Yahoo app password>
    ```
 
 The connector opens the inbox read-only (IMAP `EXAMINE`) and fetches with `BODY.PEEK[]`, so

@@ -77,6 +77,7 @@ export default function OpsPage() {
   if (error) return <div className="page"><div className="notice notice-bad">{error}</div></div>;
   if (!ops) return <div className="page muted">Loading…</div>;
   const last = ops.runs[0];
+  const collection = ops.runs.find((run) => Object.keys(run.stats).length > 0);
   return (
     <div className="page">
       <div className="page-head">
@@ -97,12 +98,14 @@ export default function OpsPage() {
           <h3>Last ingestion run</h3>
           {last && <span className="small muted">#{last.id} · {ago(last.started_at)} · <span className={`tag ${last.status === "ok" ? "tag-ok" : last.status === "partial" || last.status === "capped" ? "tag-warn" : "tag-bad"}`}>{last.status}</span></span>}
         </div>
-        {!last ? <p className="muted">No runs yet. The daily job runs at 11:00 UTC, or run <code>jobfit ingest</code>.</p> : (
+        {!last ? <p className="muted">No runs yet. Use Check for jobs on the pipeline or run <code>jobfit ingest</code>.</p> : (
           <>
+            {collection && <>
+            <p className="small muted">Source results from collection #{collection.id} · {collection.status} · {ago(collection.started_at)}</p>
             <table style={{ marginTop: 8 }}>
               <thead><tr><th>Source</th><th>Fetched</th><th>New</th><th>Reopened</th><th>Closed</th><th>Errors</th></tr></thead>
               <tbody>
-                {Object.entries(last.stats).map(([src, s]) => (
+                {Object.entries(collection.stats).map(([src, s]) => (
                   <tr key={src}>
                     <td>{src}</td><td className="num">{s.fetched}</td><td className="num">{s.new}</td>
                     <td className="num">{s.reopened}</td><td className="num">{s.closed}</td>
@@ -111,6 +114,7 @@ export default function OpsPage() {
                 ))}
               </tbody>
             </table>
+            </>}
             <div className="small muted" style={{ marginTop: 8 }}>
               Prefiltered <span className="num">{last.prefiltered}</span> · scored <span className="num">{last.scored}</span> · spent <span className="num">${Number(last.spend_usd).toFixed(4)}</span>
               {last.notes.filter((n) => !n.startsWith("prefilter")).map((n, i) => <div key={i} className="faint">{n}</div>)}

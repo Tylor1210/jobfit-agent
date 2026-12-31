@@ -34,6 +34,9 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
 let lastStage: Promise<unknown> = Promise.resolve();
 
 export const api = {
+  activity: () => call<{ collected: string | null; scored: string | null; latest_status: string | null }>("/ingest/activity"),
+  reviewCard: (id: string, reviewed: boolean) =>
+    call(`/jobs/${encodeURIComponent(id)}/reviewed`, { method: "PATCH", body: JSON.stringify({ reviewed }) }),
   jobs: () => call<Card[]>("/jobs"),
   job: (id: string) => call<JobDetail>(`/jobs/${encodeURIComponent(id)}`),
   evidence: () => call<Record<string, string>>("/evidence"),

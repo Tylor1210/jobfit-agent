@@ -193,7 +193,7 @@ docker compose run --rm app ingest   # pull and score today's jobs
 ```
 
 Without Docker (Python 3.12, [uv](https://docs.astral.sh/uv/), Node 22), also set
-`DATABASE_URL=postgresql://postgres:jobfit@localhost:54329/jobfit` in `.env`:
+`DATABASE_URL=postgresql://localhost:54329/jobfit?user=postgres&password=jobfit` in `.env`:
 
 ```bash
 make install && make db-up && make migrate && make index
@@ -217,13 +217,22 @@ uv run jobfit serve               # http://127.0.0.1:8000
 | `uv run jobfit mail backfill --days 90` | find applications in the last 90 days of mail ([MAIL_SETUP.md](MAIL_SETUP.md)) |
 | `uv run jobfit mail sync` | incremental mail sync (the daily run does this) |
 
+### Reviewing new jobs
+
+New shows every unreviewed board card, including low matches. Opening a card or
+running a check leaves it unread. Mark reviewed moves it into History, where Mark
+unread restores it. Existing cards start unread after migration 008. A posting that
+closes leaves New and comes back unread if it reopens. The pipeline shows the most
+recent complete collection and the last run that actually saved scores separately.
+
 ### Daily collection and recovery
 
 The scheduled workflow checks at 09:17, 15:37 and 22:17 UTC. GitHub can delay or miss
 these triggers. The workflow serializes runs and uses `--collect-only --daily` to skip
-sources already collected that Eastern calendar day. Partial runs report failure and
+sources already collected that Eastern calendar day. Partial collections with usable feeds emit a
+warning. A complete outage or sync exception still fails the workflow. Scheduled runs
 retry incomplete providers on the next check, except Remotive and Remote OK which get
-one scheduled fetch per day. Manual dispatch forces a fresh collection.
+one scheduled fetch per day. Manual dispatch forces a fresh collection unless you select the daily recovery option.
 The database must already be migrated before scheduling (`make migrate` during deployment).
 
 The first usable collection requests one separate scoring and mail job. If scoring fails,

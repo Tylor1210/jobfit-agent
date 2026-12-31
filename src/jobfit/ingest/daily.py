@@ -13,7 +13,7 @@ def daily_history(dsn: str) -> tuple[set[str], bool]:
     with connect(dsn) as conn:
         rows = conn.execute(
             """select stats, notes from ingest_runs where kind = 'jobs'
-               and status in ('ok', 'partial') and finished_at is not null
+               and status in ('ok', 'partial', 'failed') and finished_at is not null
                and notes @> '["daily collection"]'::jsonb
                and started_at >= (date_trunc('day', now() at time zone 'America/New_York')
                                   at time zone 'America/New_York')"""

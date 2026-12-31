@@ -28,6 +28,10 @@ WEB_DIST = ROOT / "web" / "dist"
 INGEST_KEY = "__ingest__"  # TaskRunner key for the dashboard's "Check for jobs" run
 
 
+class CardReviewIn(BaseModel):
+    reviewed: bool
+
+
 class StageIn(BaseModel):
     stage: Stage
     reason: DeclineReason | None = None  # only used when stage is "declined"
@@ -123,6 +127,16 @@ def create_app(
         # Stable sort: too-senior roles go below the other New cards, each part still by score.
         rows.sort(key=lambda r: r["stage"] == "new" and r["too_senior"])
         return rows
+
+    @app.get("/api/ingest/activity")
+    def ingestion_activity() -> dict[str, Any]:
+        return dash().ingestion_activity()
+
+    @app.patch("/api/jobs/{job_id}/reviewed")
+    def review_card(job_id: str, body: CardReviewIn) -> dict[str, bool]:
+        if not state["deps"].repo.set_reviewed(job_id, body.reviewed):
+            raise HTTPException(409, "Job is no longer in New. Refresh the board.")
+        return {"reviewed": body.reviewed}
 
     @app.patch("/api/jobs/{job_id}/stage")
     def set_stage(job_id: str, body: StageIn) -> dict[str, str]:

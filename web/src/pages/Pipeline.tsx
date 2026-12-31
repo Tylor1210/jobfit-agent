@@ -1,15 +1,11 @@
-// Kanban over the job stages. Drag a card to move it; the stage is saved optimistically and
-// rolled back if the API refuses. "Check for jobs" runs the ingest pipeline on the server; New
-// cards from earlier checks collapse into a History group at the bottom of the New column, and
-// cards scoring under LOW_MATCH go to a Low match group (the daily run never rescores those).
-// Declined cards leave the board for a Declined group there, where they can be restored.
+// All unreviewed New cards stay visible across checks, including low matches.
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   DndContext, DragOverlay, PointerSensor, useDraggable, useDroppable, useSensor, useSensors,
   type DragEndEvent, type DragStartEvent,
 } from "@dnd-kit/core";
-import { ArrowDownCircle, Ban, ChevronDown, ChevronRight, History, Loader2, RefreshCw, RotateCcw } from "lucide-react";
+import { Check, Ban, ChevronDown, ChevronRight, History, Loader2, RefreshCw, RotateCcw } from "lucide-react";
 import { api, useData } from "../api";
 import { ScoreRing, SOURCE_LABEL } from "../components/ui";
 import { UndoBar, declineLabel } from "../components/decline";
@@ -29,6 +25,26 @@ const LABEL: Record<Stage, string> = {
 
 /** Moves a card to another stage; provided by the page, used by the buttons on each card. */
 const MoveCard = createContext<(card: Card, to: Stage) => void>(() => {});
+
+const ReviewCard = createContext<(card: Card) => Promise<void>>(async () => {});
+
+function ReviewAction({ card }: { card: Card }) {
+  const review = useContext(ReviewCard);
+  const [busy, setBusy] = useState(false);
+  const label = card.fresh ? "Mark reviewed" : "Mark unread";
+  return (
+    <button className="card-action" disabled={busy}
+      aria-label={`${label} · ${card.title} at ${card.company}`}
+      onPointerDown={(e) => e.stopPropagation()}
+      onClick={(e) => {
+        e.stopPropagation();
+        setBusy(true);
+        void review(card).finally(() => setBusy(false));
+      }}>
+      {card.fresh ? <Check size={12} /> : <RotateCcw size={12} />}{label}
+    </button>
+  );
+}
 
 function CardAction({ card }: { card: Card }) {
   const move = useContext(MoveCard);
@@ -73,6 +89,8 @@ function JobCard({ card, overlay = false }: { card: Card; overlay?: boolean }) {
       <ScoreRing score={card.fit_score} verdict={card.verdict} />
       <div className="card-foot">
         <div className="chips">
+          {card.stage === "new" && card.fresh && <span className="tag tag-accent">Unread</span>}
+          {card.stage === "new" && card.fit_score !== null && card.fit_score < LOW_MATCH && <span className="tag">Low match</span>}
           {card.stage === "declined" && card.decline_reason && <span className="tag">{declineLabel(card.decline_reason)}</span>}
           {card.too_senior && card.stage === "new" && <span className="tag tag-warn" title="The title names a senior level">Too senior</span>}
           {card.top_gap && <span className="tag" title={`Top gap: ${card.top_gap}`}>Gap: {card.top_gap}</span>}
@@ -83,6 +101,7 @@ function JobCard({ card, overlay = false }: { card: Card; overlay?: boolean }) {
         </div>
         {!overlay && <CardAction card={card} />}
       </div>
+      {!overlay && card.stage === "new" && <ReviewAction card={card} />}
     </div>
   );
 }
@@ -104,13 +123,9 @@ function Group({ label, icon, cards }: { label: string; icon: ReactNode; cards: 
 
 function Column({ stage, cards, declined }: { stage: Stage; cards: Card[]; declined: Card[] }) {
   const { setNodeRef, isOver } = useDroppable({ id: stage });
-  // Only the New column splits: low matches go to their own group, and the rest that weren't
-  // scored in the latest check are history, not news.
   const isNew = stage === "new";
-  const low = isNew ? cards.filter((c) => c.fit_score !== null && c.fit_score < LOW_MATCH) : [];
-  const rest = isNew ? cards.filter((c) => !low.includes(c)) : cards;
-  const current = isNew ? rest.filter((c) => c.fresh) : cards;
-  const past = isNew ? rest.filter((c) => !c.fresh) : [];
+  const current = isNew ? cards.filter((c) => c.fresh) : cards;
+  const past = isNew ? cards.filter((c) => !c.fresh) : [];
   return (
     <section ref={setNodeRef} className={`col ${isOver ? "over" : ""}`} aria-label={LABEL[stage]}>
       <div className="col-head">
@@ -119,11 +134,8 @@ function Column({ stage, cards, declined }: { stage: Stage; cards: Card[]; decli
       </div>
       <div className="col-body">
         {current.length ? current.map((c) => <JobCard key={c.id} card={c} />)
-          : <div className="empty-col">{stage === "new" ? "Nothing new since the last check" : "Drop here"}</div>}
+          : <div className="empty-col">{stage === "new" ? "No jobs awaiting review" : "Drop here"}</div>}
         {past.length > 0 && <Group label="History" icon={<History size={14} />} cards={past} />}
-        {low.length > 0 && (
-          <Group label="Low match" icon={<ArrowDownCircle size={14} />} cards={low} />
-        )}
         {isNew && declined.length > 0 && <Group label="Declined" icon={<Ban size={14} />} cards={declined} />}
       </div>
     </section>
@@ -178,6 +190,8 @@ export default function Pipeline() {
   const [moveError, setMoveError] = useState<string | null>(null);
   const [undo, setUndo] = useState<{ card: Card; reason: DeclineReason | null } | null>(null);
   const check = useJobCheck(reload);
+  const activity = useData(api.activity, [check.task?.status]);
+  const when = (value: string | null) => value ? new Date(value).toLocaleString() : "Never";
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }));
 
   const columns = useMemo(() => {
@@ -190,8 +204,17 @@ export default function Pipeline() {
   // Functional updates, so a quick second move isn't undone when an earlier one fails.
   const patch = (id: string, p: Partial<Card>) =>
     setData((d) => (d ?? []).map((c) => (c.id === id ? { ...c, ...p } : c)));
+  const review = async (card: Card) => {
+    try {
+      await api.reviewCard(card.id, card.fresh);
+      patch(card.id, { fresh: !card.fresh });
+      setMoveError(null);
+    } catch (err) {
+      setMoveError(`Could not update review for ${card.company}: ${err instanceof Error ? err.message : err}`);
+    }
+  };
   const move = async (card: Card, to: Stage, reason: DeclineReason | null = null) => {
-    patch(card.id, { stage: to, decline_reason: reason });
+    patch(card.id, { stage: to, fresh: to === "new", decline_reason: reason });
     try {
       await api.setStage(card.id, to, reason);
       setMoveError(null);
@@ -199,7 +222,7 @@ export default function Pipeline() {
       if (card.stage === "declined" && to !== "declined") void reload();
       return true;
     } catch (err) {
-      patch(card.id, { stage: card.stage, decline_reason: card.decline_reason });
+      patch(card.id, { stage: card.stage, fresh: card.fresh, decline_reason: card.decline_reason });
       setMoveError(`Could not move ${card.company}: ${err instanceof Error ? err.message : err}`);
       return false;
     }
@@ -239,6 +262,12 @@ export default function Pipeline() {
           <p>
             {data ? `${data.length - columns.declined.length} jobs, ${scored} scored. ` : ""}Drag cards between stages. Click a card for detail.
           </p>
+          {activity.data && <p className="muted">
+            Last full collection {when(activity.data.collected)} · Last job scored {when(activity.data.scored)}
+            {activity.data.latest_status === "partial" && " · Some feeds unavailable. See Ops."}
+            {activity.data.latest_status === "failed" && " · Ingestion failed. See Ops."}
+          </p>}
+          {activity.error && <p>Ingestion history unavailable</p>}
         </div>
         <div style={{ display: "flex", gap: 8 }}>
           <button onClick={check.start} disabled={check.running} title="Fetch every source and score the best matches">
@@ -255,6 +284,7 @@ export default function Pipeline() {
       {moveError && <div className="notice notice-bad" style={{ marginBottom: 12 }}>{moveError}</div>}
       {!data && !error && <div className="muted">Loading…</div>}
       {data && (
+        <ReviewCard.Provider value={review}>
         <MoveCard.Provider value={moveFromButton}>
         <DndContext sensors={sensors} onDragStart={onStart} onDragEnd={onEnd} onDragCancel={() => setDragging(null)}>
           <div className="board">
@@ -263,6 +293,7 @@ export default function Pipeline() {
           <DragOverlay>{dragging ? <JobCard card={dragging} overlay /> : null}</DragOverlay>
         </DndContext>
         </MoveCard.Provider>
+        </ReviewCard.Provider>
       )}
       {undo && (
         <UndoBar

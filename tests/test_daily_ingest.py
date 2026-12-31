@@ -148,3 +148,26 @@ def test_postgres_preview_and_daily_history(
         finally:
             c.execute("delete from jobs where id='preview:test'")
             c.execute("""delete from ingest_runs where notes @> '["preview:test"]'::jsonb""")
+
+
+def test_total_outage_is_a_failure() -> None:
+    store = InMemoryIngestStore(InMemoryRepo())
+    result = pipeline.collect_only(
+        store,
+        load_ingest_config(),
+        [Feed("lever", [], "unavailable")],
+        [],
+        request_processing=True,
+    )
+    assert result.status == "failed"
+    assert "process requested" not in result.notes
+
+
+def test_collect_exit_status(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(cli, "_dsn", lambda: "fake")
+    monkeypatch.setattr(daily, "collect", lambda *a, **kw: {"status": "partial"})
+    cli.main(["ingest", "--collect-only"])
+    monkeypatch.setattr(daily, "collect", lambda *a, **kw: {"status": "failed"})
+    with pytest.raises(SystemExit) as error:
+        cli.main(["ingest", "--collect-only"])
+    assert error.value.code == 2

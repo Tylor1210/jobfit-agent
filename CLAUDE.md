@@ -11,7 +11,7 @@ Vite + React + TS frontend. Everything must stay on free tiers.
 ## Commands
 - `make install` / `make check` (ruff, ruff format --check, mypy strict, pytest)
 - `make db-up && make migrate && make index` local pgvector at localhost:54329
-  (`DATABASE_URL=postgresql://postgres:jobfit@localhost:54329/jobfit`)
+  (`DATABASE_URL=postgresql://localhost:54329/jobfit?user=postgres&password=jobfit`)
 - `uv run jobfit profile validate|index|search "query"`
 - `uv run jobfit ingest [--source greenhouse] [--no-score] [--top N]` daily pipeline
 - `uv run jobfit add URL` or `add --text FILE --company X --title Y` manual posting + score
