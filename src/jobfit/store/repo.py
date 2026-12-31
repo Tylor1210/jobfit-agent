@@ -22,6 +22,7 @@ class Repo(Protocol):
     def get_job(self, job_id: str) -> JobPosting | None: ...
     def save_fit(self, job_id: str, fit: FitResult) -> None: ...
     def get_fit(self, job_id: str) -> FitResult | None: ...
+    def set_reviewed(self, job_id: str, reviewed: bool) -> bool: ...
     def set_stage(self, job_id: str, stage: Stage, reason: str | None = None) -> None: ...
     def save_tailor(self, job_id: str, thread_id: str, status: str, **fields: Any) -> None: ...
     def save_pdf(self, job_id: str, kind: str, filename: str, data: bytes) -> None: ...
@@ -40,6 +41,7 @@ class InMemoryRepo:
         self.tailor: dict[str, dict[str, Any]] = {}
         self.pdfs: dict[tuple[str, str], tuple[str, bytes]] = {}
         self.declines: dict[str, tuple[str | None, datetime]] = {}  # job id -> reason, when
+        self.reviewed: set[str] = set()
         self.restored: set[str] = set()  # once restored, never auto-declined as a repost
 
     def upsert_job(self, job: JobPosting) -> None:
@@ -54,7 +56,14 @@ class InMemoryRepo:
     def get_fit(self, job_id: str) -> FitResult | None:
         return self.fits.get(job_id)
 
+    def set_reviewed(self, job_id: str, reviewed: bool) -> bool:
+        if job_id not in self.jobs or self.jobs[job_id].stage != "new":
+            return False
+        (self.reviewed.add if reviewed else self.reviewed.discard)(job_id)
+        return True
+
     def set_stage(self, job_id: str, stage: Stage, reason: str | None = None) -> None:
+        self.reviewed.discard(job_id)
         old = self.jobs[job_id]
         self.jobs[job_id] = old.model_copy(update={"stage": stage})
         if stage == "declined":
@@ -128,6 +137,17 @@ class PgRepo:
             row = c.execute("select fit from jobs where id = %s", (job_id,)).fetchone()
         return FitResult.model_validate(row["fit"]) if row and row["fit"] else None
 
+    def set_reviewed(self, job_id: str, reviewed: bool) -> bool:
+        with self._conn() as c:
+            return (
+                c.execute(
+                    """update jobs set reviewed_at = case when %s then coalesce(reviewed_at, now())
+                   else null end where id = %s and stage = 'new'""",
+                    (reviewed, job_id),
+                ).rowcount
+                == 1
+            )
+
     def set_stage(self, job_id: str, stage: Stage, reason: str | None = None) -> None:
         with self._conn() as c, c.transaction():
             if stage == "declined":
@@ -145,7 +165,7 @@ class PgRepo:
             # WHY: restoring a role also frees the reposts that were declined on its behalf.
             # declined_at is kept: it marks a restored job, which decline_reposts then skips.
             c.execute(
-                """update jobs r set stage = 'new', decline_reason = null
+                """update jobs r set stage = 'new', reviewed_at = null, decline_reason = null
                    from jobs j where j.id = %s and j.stage = 'declined' and r.id <> j.id
                      and j.decline_reason is distinct from r.decline_reason
                      and r.stage = 'declined' and r.decline_reason = %s
@@ -154,7 +174,8 @@ class PgRepo:
                 (job_id, REPOST),
             )
             c.execute(
-                "update jobs set stage = %s, decline_reason = null where id = %s",
+                "update jobs set stage = %s, reviewed_at = null, decline_reason = null "
+                "where id = %s",
                 (stage, job_id),
             )
 

@@ -176,3 +176,34 @@ def test_job_check_runs_in_background(client: Any) -> None:
     assert t["status"] == "done" and t["result"]["new"] == 3
     jobs = client.get("/api/jobs").json()
     assert all("fresh" in j for j in jobs)
+
+
+def test_review_survives_empty_checks(client: Any) -> None:
+    from jobfit.store.db import connect
+
+    body = {"text": POSTING, "company": "PytestCo", "title": "Review Engineer"}
+    jid = client.post("/api/jobs", json=body).json()["id"]
+    _wait(client, jid, lambda d: d["fit"] is not None)
+    url = f"/api/jobs/{jid}/reviewed"
+
+    def unread() -> bool:
+        return next(bool(j["fresh"]) for j in client.get("/api/jobs").json() if j["id"] == jid)
+
+    def check() -> None:
+        with connect(os.environ["DATABASE_URL"]) as conn:
+            conn.execute("""insert into ingest_runs (status,finished_at,stats)
+                            values ('ok',now(),'{"lever":{}}')""")
+
+    check()
+    assert unread()
+    assert client.get("/api/ingest/activity").json()["collected"]
+    assert client.patch(url, json={"reviewed": True}).status_code == 200
+    check()
+    assert not unread()
+    assert client.patch(url, json={"reviewed": False}).status_code == 200
+    assert unread()
+    client.patch(url, json={"reviewed": True})
+    client.patch(f"/api/jobs/{jid}/stage", json={"stage": "shortlisted"})
+    assert client.patch(url, json={"reviewed": True}).status_code == 409
+    client.patch(f"/api/jobs/{jid}/stage", json={"stage": "new"})
+    assert unread()

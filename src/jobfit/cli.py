@@ -339,7 +339,7 @@ def _ingest(args: argparse.Namespace) -> None:
 
         result = collect(_dsn(), daily=args.daily, only=set(args.source) if args.source else None)
         print(json.dumps(result, indent=2))
-        if result["status"] == "partial":
+        if result["status"] == "failed":
             sys.exit(2)
         return
     if args.process_only:

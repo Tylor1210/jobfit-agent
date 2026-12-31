@@ -255,6 +255,8 @@ class PgIngestStore:
                           pay = excluded.pay, remote = excluded.remote,
                           closes_at = excluded.closes_at, board = excluded.board,
                           last_seen = now(), status = 'open', closed_at = null,
+                          reviewed_at = case when jobs.status = 'closed' and jobs.stage = 'closed'
+                                        then null else jobs.reviewed_at end,
                           stage = case when jobs.status = 'closed' and jobs.stage = 'closed'
                                   then 'new' else jobs.stage end
                         returning (xmax = 0) as inserted,

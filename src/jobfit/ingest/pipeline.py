@@ -34,6 +34,7 @@ SEARCH_SOURCES = ("remotive", "remoteok", "usajobs", "adzuna")
 class IngestReport:
     run_id: int
     status: str = "ok"
+    sync_failed: bool = False
     per_source: dict[str, SyncStats] = field(default_factory=dict)
     prefilter: dict[str, int] = field(default_factory=dict)  # verdict -> count
     scored: list[tuple[str, int, str]] = field(default_factory=list)  # (job id, score, verdict)
@@ -53,6 +54,7 @@ def _collect(store: IngestStore, cfg: IngestConfig, srcs: list[Source], rep: Ing
                 if src.name in SEARCH_SOURCES and not total.errors:
                     total.closed += store.close_stale(src.name, cfg.stale_days)
             except Exception as e:  # DB hiccup on one source: log it, keep going
+                rep.sync_failed = True
                 log.exception("%s sync failed", src.name)
                 total.errors.append(f"sync failed: {type(e).__name__}: {str(e)[:200]}")
             rep.per_source[src.name] = total
@@ -75,7 +77,10 @@ def collect_only(
     rep = IngestReport(store.start_run(), notes=notes)
     try:
         _collect(store, cfg, sources, rep)
-        if request_processing and any(not s.errors or s.fetched for s in rep.per_source.values()):
+        usable = any(not s.errors or s.fetched for s in rep.per_source.values())
+        if not usable or rep.sync_failed:
+            rep.status = "failed"
+        if request_processing and usable:
             rep.notes.append("process requested")
     except Exception:
         rep.status = "failed"
